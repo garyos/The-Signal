@@ -1,6 +1,80 @@
 {
-  "fetched_at": "2026-11-29T17:22:42.474519+00:00",
+  "fetched_at": "2026-11-30T12:47:22.670583+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10196",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10196",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10196.mp3",
+      "title": "Backdoored PHP Obfuscator; RealVNC RCE (CVE-2026-137738); 1Password, pCloud Attacks (Nov 30th 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Backdoored PHP Obfuscator; RealVNC RCE (CVE-2026-137738); 1Password, pCloud Attacks (Nov 30th 2026)",
+      "show_notes": [
+        {
+          "heading": "A backdoored PHP obfuscator at obfuscator.tools plants a file-upload web shell, RealVNC patches a critical pre-auth RCE in UDP connections (CVE-2026-137738), and 1Password and pCloud report password-manager security incidents.",
+          "links": []
+        },
+        {
+          "heading": "Backdoored PHP Obfuscator",
+          "links": []
+        },
+        {
+          "heading": "Patrick Scholing of dnsbunker.org found that the PHP obfuscation site obfuscator.tools returns code that reports the backdoor's URL to the attacker and adds a simple file-upload feature that writes mrz.php. The command-and-control site looks like a construction-company template and may be compromised or a decoy.",
+          "links": [
+            "https://isc.sans.edu/diary/33556"
+          ]
+        },
+        {
+          "heading": "RealVNC Pre-Authentication RCE (CVE-2026-137738)",
+          "links": []
+        },
+        {
+          "heading": "RealVNC patched a critical pre-authentication memory-safety vulnerability (CVE-2026-137738, CVSS 9.8) in UDP-based connections that can allow remote code execution or a crash in both the server and the client. The company is not aware of exploitation in the wild; TCP-only direct connections are not exposed, and updates are available for Viewer, Server, and related apps.",
+          "links": [
+            "https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability"
+          ]
+        },
+        {
+          "heading": "Password Manager Attacks",
+          "links": []
+        },
+        {
+          "heading": "1Password says an attacker accessed backend systems and copied names and email addresses for a subset of customers; customer vaults were not affected. pCloud confirmed a cyberattack on pCloud Pass that exposed some user email addresses and led to login attempts, which triggered automatic new-device notifications, including for some users who use multi-factor authentication; the company says stored passwords were not compromised.",
+          "links": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident",
+            "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+            "https://www.reddit.com/r/pcloud/comments/1y6emos/got_a_new_device_connected_to_pcloud_pass_email/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-11-30T02:00:02+00:00",
+      "duration_seconds": 474,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10196.mp3",
+      "audio_length_bytes": 6646899,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10196",
+      "categories": [
+        "1password",
+        "pcloud",
+        "realvnc",
+        "cve-2026-137738",
+        "php",
+        "obfuscator",
+        "udp",
+        "backdoor",
+        "password manager"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10196",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Monday, November 30th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Master's Degree Program in Information\n Security Engineering. So glad to have everybody back and\n well if you see and hear this then well the internet is\n still there and we have survived a long weekend. With\n that I hope you had some rest and let's see what we got in\n diaries. Well the first story just came in as I sort of got\n ready into looking what to talk about today and this came\n from Patrick at dnsbunker.org. He alerted us of a PHP\n obfuscation website that does more than simply obfuscate\n your PHP code. Now this is a little bit of story of\n attackers attacking attackers. PHP code there's usually not a\n lot of good reasons to obfuscate PHP code because\n well if you're doing it right then really only authorized\n people are supposed to see your source code. A little bit\n different with JavaScript. JavaScript you often sort of\n try to hide sometimes a little bit what you're doing in a\n particular part of your code and users will always see your\n JavaScript. So there are sometimes some reasonably good\n reasons why JavaScript obfuscation makes sense but\n really can't come up with a great reason to do it for PHP.\n Anyway there are a number of websites out there that will\n obfuscate your code no matter what the language. Now what\n Patrick found here was a website called obfuscator\n .tools. If you are pasting your PHP code into their\n website it comes back well as expected obfuscated. Now the\n obfuscated code is quite a bit longer than the original code\n which again is not necessarily suspicious and in my case my\n test case actually I used a very very short PHP code where\n it is a little bit more obvious than it would be for a\n longer PHP snippet but obfuscated code is often\n longer than non-obfuscated code. Well what does this\n obfuscated code do? It's pretty easy to de-obfuscate\n and it first of all whenever you hit that PHP code it will\n basically send the URL where this backdoor is running on to\n the attacker. The attacker's website is it\n looks sort of a little bit like a construction website\n but I think it's really just of a boilerplate website could\n be just you know some web designer put it up there and\n maybe forgot about it so it could be a compromised site\n could also be that this construction kind of template\n was put up there to make this site look less harmful. Either\n way so the location of the backdoor is reported to the\n attacker and then it also implements a simple file\n upload tool that can then be used to upload a file called\n mrz.php. The file name is fixed here at least in the\n version that I found possible that this changes over time\n but definitely something to look for in this file name if\n you're worried that maybe one of your developers has used\n this obfuscation tool but as always this is really sort of\n one of those very ephemeral indicators of compromise I\n would really just look for anything sort of new uploaded\n to the site and of course it really shouldn't be possible\n for someone to upload files via the web server into your\n document root which is necessary in order for this\n particular exploit here to work. I sent of course a URL\n to the attacker so far I haven't seen it being hit it\n was about seven hours ago or so that I sent the URL to the\n attacker I'll update the diary if I find any access to it and\n then maybe we'll figure out a little bit more about what is\n being uploaded here I suspect just some form of web shell\n but well we also have new vulnerabilities to talk about\n first one is RealVNC. RealVNC still popular for remote\n access particular sort of more in the Linux world I believe\n but either way there is a critical vulnerability in the\n server as well as the client component CVSS score of 9.8\n does not require authentication and can\n essentially lead to executing arbitrary code via memory\n allocation vulnerability I haven't seen any exploits for\n it not sure how likely we'll see an exploit for this but\n either way probably you want to update it and this is again\n one of those things you probably want to run across\n VPN it shouldn't really come as a surprise to anybody but\n password managers are under attack we have two stories\n that are sort of related in that respect one is that 1Password\n is reporting an incident involving their back\n -end systems that's sort of how they describe that breach\n no customer vaults were affected so that's the good\n news here apparently email addresses names and such for\n customers may have been leaked then there's also an attack\n against pCloud now pCloud usually does more sort of\n encrypted file storage but they also have a password\n manager component that apparently was attacked now in\n this case so that's the case some users reported they\n basically got sort of new failed login attempt messages\n and such even though they used multi-factor authentication\n well I think the way they're configured I'm not a user of\n their system, but it's not unusual that you may get these\n failed password attempts just failed, based on the user playing\n with the username or the user password without even sort of\n getting to the second factor part here but either way yeah\n be careful it's a hard way to protect yourself from I\n mentioned it in the past that one of the problems with\n password managers has become that they all have a cloud\n component in order to sync your passwords old old\n versions of 1Password sort of had a little peer-to-peer\n sync uh setup that I kind of like because that didn't\n expose your passwords to the cloud but yeah that's gone\n because yeah that's how they charge you your subscription\n and that's uh how they make more money by basically\n providing a less secure service well and that's it for\n today so thanks for listening thanks for liking thanks for\n subscribing to this podcast and talk to you again tomorrow\n Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10194",
       "show": "stormcast",
@@ -4248,67 +4322,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10086",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Wednesday, September 9th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich and today I'm recording from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in\n Cybersecurity Fundamentals. Well today of course it's\n patched Tuesday and as you probably have heard there are\n a lot of vulnerabilities that got addressed today. So before\n I start diving into the individual vendors and what\n they reported I just want to sort of put out here that\n don't get despaired over all these different\n vulnerabilities and the numbers around them. What you\n really should be looking at is how many products that I\n actually run need patches. And then don't worry about\n individual patches, how severe they are, how likely they're\n going to get exploited. I think your time is really\n better spent to essentially just patch. And don't worry\n about all of these details because if you do you won't\n patch and that's really the last thing you want to do at\n this point given that we will likely talk tomorrow or later\n this week about first exploits being reported for the\n vulnerabilities being patched today. Including of course a\n couple of these surveys that we may talk about today. I'm\n trying to keep this podcast short and really focus just on\n a big picture here. We'll see where it turns out. I'm just\n starting to record it so I don't really know yet what\n I'll be exactly talking about. So of course we have to start\n with Microsoft patched Tuesday and Microsoft got a record 973\n different vulnerabilities that they patched. 113 of them are\n rated critical. Interestingly there are only nine that don't\n require any user action. So these are these cloud\n vulnerabilities that Microsoft has already patched. Again big\n picture here a lot of office vulnerabilities. Outlook has a\n good number of critical remote code execution vulnerabilities\n here. There is a webp that image format vulnerability.\n That's something that shows up everywhere. Very big attack\n surface. So these are certainly some of the things\n that you want to focus on. But I think from a patch point of\n view you definitely want to patch office. You always patch\n office on patch Tuesday. So nothing really all that new\n here. And then look at the various services that are\n being patched here. I think I saw something with like the\n DNS service. That's always kind of interesting. But\n overall office is really sort of I think the focus here. The\n chromium vulnerabilities in Microsoft Edge. Well they\n already got patched beforehand. And well as long\n as you just update Edge you'll be good here. And we got\n Adobe. And with Adobe we got patches for 170\n vulnerabilities. Which I think is also a record for Adobe.\n One of the vulnerabilities I talked about yesterday. And\n that's a vulnerability in Adobe Commerce. That one has\n already been exploited since late last week. And is now\n being patched. There's also a remote code execution\n vulnerability in Adobe ColdFusion. So that's the\n other product that's often exposed. And that's why I\n mentioned it here. We do have patches for Adobe Acrobat and\n Reader. But they are not code execution vulnerabilities. The\n most severe one is a privilege escalation issue. So I would\n rate that definitely lower. And again Adobe Acrobat and\n Reader. Big attack surface here. Because people often use\n it to open untrusted PDFs. The others are basically your\n Illustrator, Photoshop and similar products. If you run\n them, patch them. But I don't think the attack surface there\n is terribly large. So definitely not your top\n priority. If you need to prioritize. And Ivanti joined\n our patch Tuesday cycle here. There are two products really.\n The Endpoint Manager. And that particular vulnerability does\n require authentication. More critical are the\n vulnerabilities in neurons for ITSM. The \"SM\", I believe, stands for\n security management here. These vulnerabilities do allow\n remote code execution via deserialization. Some of these\n vulnerabilities do not require any authentication. And the\n issue with deserialization vulnerabilities is that it's\n often relatively easy to adapt old exploits to these new\n vulnerabilities. Once you have the gadget. Once you have it\n all set up for a particular product. Often it's really\n just a different endpoint that you need to reach. So\n definitely get this patched or at least make sure that the\n product isn't easily reachable. I don't run ITSM.\n So not sure exactly how exposed it usually is\n configured. And then we got Fortinet. Fortinet did address\n a single vulnerability in its Zerotrust product, ZTNA. And\n the reason I mention it is not because it's terribly severe.\n It's a machine in the middle issue due to bad certificate\n validation. But I mention it because, well, first of all,\n it's a security product. So you would expect a little bit\n better. And secondly, that kind of trust establishment.\n Well, that's sort of what Zerotrust is all about. So if\n Zerotrust doesn't validate certificates correctly, then I\n guess you shouldn't trust your Zerotrust product. And well,\n that's it for today. So let me know if you like that little\n bit more compressed format for these vulnerabilities. Or if\n you would like more details about specific vulnerabilities\n as they come up. I'm sure tomorrow we'll have additional\n bulletins and such that did not get covered today. Just\n because I didn't run into them. And secondly, well, we\n sort of run out of time. Thanks and talk to you again\n tomorrow. Bye. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10084",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10084",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10084.mp3",
-      "title": "SANS Stormcast Tuesday, September 8th, 2026: numbat; MicroTik and Magento (Adobe Commerce) 0-Day",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Tuesday, September 8th, 2026: numbat; MicroTik and Magento (Adobe Commerce) 0-Day",
-      "show_notes": [
-        {
-          "heading": "numbat - AI agent observability",
-          "links": [
-            "https://isc.sans.edu/diary/numbat%20-%20AI%20agent%20observability/33312"
-          ]
-        },
-        {
-          "heading": "MicroTik SSH 0-Day Exploited",
-          "links": [
-            "https://mikrotik.com/supportsec/september-2026-vulnerability/",
-            "https://cert.pl/en/posts/2026/09/vulnerabilities-in-mikrotik-routeros-actively-exploited/"
-          ]
-        },
-        {
-          "heading": "Adobe Commerce - Magento - 0-Day Exploited",
-          "links": [
-            "https://sansec.io/research/stylesmuggler-0day"
-          ]
-        },
-        {
-          "heading": "N-Able 4th Hotpatch",
-          "links": [
-            "https://documentation.n-able.com/N-central/Release_Notes/GA/Content/N-central_2026.3_HF4_Release_Notes.htm"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-08T02:00:02+00:00",
-      "duration_seconds": 342,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10084.mp3",
-      "audio_length_bytes": 4796497,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10084",
-      "categories": [
-        "n-able",
-        "hotpatch",
-        "adobe",
-        "commerce",
-        "magento",
-        "microtik",
-        "numbat"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10084",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Tuesday, September 8, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in\n Cybersecurity Fundamentals. Well, to start out with, we\n have a diary from Russ about a new tool that Russ discovered,\n Numbat. Numbat was released as open source by Perplexity.\n It's a Go executable, can be downloaded for macOS, Windows\n and Linux. And its main purpose is to monitor what\n your AI agents are up to. So in its simplest form, when you\n start it up, it will enumerate first of all, what AI agents\n are running on a particular system. And then it can log\n what these AI agents are doing. There's also a rule\n language that you can use to further restrict, for example,\n what AI agents are allowed to do or define certain alerts.\n Pretty useful. And Russ is going here through a little\n example where an AI agent runs Nmap. And well, that flags one\n of the rule as the AI agent using a reconnaissance tool.\n Of course, what you consider here a problem or not depends\n on how you're using these AI agents. And the rules are also\n very customizable. So you can adjust them to your own needs.\n But I find just the identifying of the AI agents\n that are running on a particular system, and then\n just logging what they're doing already goes a long way\n to really bring a little bit more accountability to AI\n agents and how they're being used. And late last week or\n this weekend, a new Saturday attack emerged against a micro\n tik routers. A router OS includes, as it turns out, a\n custom SSH daemon. This SSH daemon does not properly\n verify SSH keys. So if you're authenticating with keys,\n you're able to essentially spoof a key and gain access to\n any user's account. This is a pretty odd vulnerability and\n probably, well, you know, one of those reasons that you\n shouldn't code your own crypto. There are sort of\n these two big open source routers, SSH implementations,\n dropbear and openSSH on routers like micro tick\n devices, you often see drop bear, but apparently micro\n tik here went their own way and implemented SSH\n themselves. And that will lead now to this vulnerability\n that's actively being exploited. There is a patch\n available from micro tick as of this weekend. So definitely\n apply it with that patch. You also get some detection\n whether or not your device is already compromised. Micro\n tik implements in the router OS this flagged mechanism. And\n what this refers to is that on boot up MicroTik checks or\n the operating system checks whether or not it was already\n compromised. Of course, it uses sort of some standard\n signatures for that. And if it finds evidence of a\n compromise, it puts the router into the flagged mode, which\n you can then check and basically get used as an alert\n that this device has been compromised. One of the\n commonly noted indicators of compromise for these early\n attacks was the addition of a user account called OPS. OPS.\n So that's also a quick check that you may want to take a\n look at. But of course, that's bound to change. There are no\n public exploits available. So this is only going to get\n worse. And by the time you're listening to this, again,\n assume compromise. But sadly, this is a multi-Saraday\n weekend, not just a long weekend. Style Smuggler is a\n vulnerability that the Sansac has written up on Saturday. It\n affects Magento and Adobe Commerce. This particular\n vulnerability has not been patched yet by Adobe. Now\n there is on Tuesday an upcoming patch Tuesday where\n they may patch it. But this particular vulnerability has\n been exploited at least since Friday, according to Sansac.\n And again, no published patch for this, just some\n workarounds, filters and such that Sansac mentions in their\n blog post. And the noteworthy patch, even though this is not\n yet exploited, the N-Able released the fourth hotfix for\n N-Central. This, I think, the fourth hotfix in a couple\n weeks. And yes, it fixes a critical vulnerability. So\n please get it patched before we have an exploit for this as\n well. N-Central has been a target in the past. So\n definitely something to keep an eye out and also get it\n patched. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for recommending this\n podcast. And talk to you again tomorrow. Bye.",
       "transcript_checked": true
     }
   ]

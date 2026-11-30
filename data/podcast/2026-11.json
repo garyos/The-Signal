@@ -2,6 +2,80 @@
   "month": "2026-11",
   "episodes": [
     {
+      "id": "stormcast-10196",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10196",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10196.mp3",
+      "title": "Backdoored PHP Obfuscator; RealVNC RCE (CVE-2026-137738); 1Password, pCloud Attacks (Nov 30th 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Backdoored PHP Obfuscator; RealVNC RCE (CVE-2026-137738); 1Password, pCloud Attacks (Nov 30th 2026)",
+      "show_notes": [
+        {
+          "heading": "A backdoored PHP obfuscator at obfuscator.tools plants a file-upload web shell, RealVNC patches a critical pre-auth RCE in UDP connections (CVE-2026-137738), and 1Password and pCloud report password-manager security incidents.",
+          "links": []
+        },
+        {
+          "heading": "Backdoored PHP Obfuscator",
+          "links": []
+        },
+        {
+          "heading": "Patrick Scholing of dnsbunker.org found that the PHP obfuscation site obfuscator.tools returns code that reports the backdoor's URL to the attacker and adds a simple file-upload feature that writes mrz.php. The command-and-control site looks like a construction-company template and may be compromised or a decoy.",
+          "links": [
+            "https://isc.sans.edu/diary/33556"
+          ]
+        },
+        {
+          "heading": "RealVNC Pre-Authentication RCE (CVE-2026-137738)",
+          "links": []
+        },
+        {
+          "heading": "RealVNC patched a critical pre-authentication memory-safety vulnerability (CVE-2026-137738, CVSS 9.8) in UDP-based connections that can allow remote code execution or a crash in both the server and the client. The company is not aware of exploitation in the wild; TCP-only direct connections are not exposed, and updates are available for Viewer, Server, and related apps.",
+          "links": [
+            "https://help.realvnc.com/hc/en-us/articles/40824627217949-Security-Advisory-UDP-based-connection-vulnerability"
+          ]
+        },
+        {
+          "heading": "Password Manager Attacks",
+          "links": []
+        },
+        {
+          "heading": "1Password says an attacker accessed backend systems and copied names and email addresses for a subset of customers; customer vaults were not affected. pCloud confirmed a cyberattack on pCloud Pass that exposed some user email addresses and led to login attempts, which triggered automatic new-device notifications, including for some users who use multi-factor authentication; the company says stored passwords were not compromised.",
+          "links": [
+            "https://1password.com/blog/update-on-nov-2026-security-incident",
+            "https://www.bleepingcomputer.com/news/security/pcloud-confirms-password-manager-hack-after-suspicious-login-alerts/",
+            "https://www.reddit.com/r/pcloud/comments/1y6emos/got_a_new_device_connected_to_pcloud_pass_email/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-11-30T02:00:02+00:00",
+      "duration_seconds": 474,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10196.mp3",
+      "audio_length_bytes": 6646899,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10196",
+      "categories": [
+        "1password",
+        "pcloud",
+        "realvnc",
+        "cve-2026-137738",
+        "php",
+        "obfuscator",
+        "udp",
+        "backdoor",
+        "password manager"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10196",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Monday, November 30th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Master's Degree Program in Information\n Security Engineering. So glad to have everybody back and\n well if you see and hear this then well the internet is\n still there and we have survived a long weekend. With\n that I hope you had some rest and let's see what we got in\n diaries. Well the first story just came in as I sort of got\n ready into looking what to talk about today and this came\n from Patrick at dnsbunker.org. He alerted us of a PHP\n obfuscation website that does more than simply obfuscate\n your PHP code. Now this is a little bit of story of\n attackers attacking attackers. PHP code there's usually not a\n lot of good reasons to obfuscate PHP code because\n well if you're doing it right then really only authorized\n people are supposed to see your source code. A little bit\n different with JavaScript. JavaScript you often sort of\n try to hide sometimes a little bit what you're doing in a\n particular part of your code and users will always see your\n JavaScript. So there are sometimes some reasonably good\n reasons why JavaScript obfuscation makes sense but\n really can't come up with a great reason to do it for PHP.\n Anyway there are a number of websites out there that will\n obfuscate your code no matter what the language. Now what\n Patrick found here was a website called obfuscator\n .tools. If you are pasting your PHP code into their\n website it comes back well as expected obfuscated. Now the\n obfuscated code is quite a bit longer than the original code\n which again is not necessarily suspicious and in my case my\n test case actually I used a very very short PHP code where\n it is a little bit more obvious than it would be for a\n longer PHP snippet but obfuscated code is often\n longer than non-obfuscated code. Well what does this\n obfuscated code do? It's pretty easy to de-obfuscate\n and it first of all whenever you hit that PHP code it will\n basically send the URL where this backdoor is running on to\n the attacker. The attacker's website is it\n looks sort of a little bit like a construction website\n but I think it's really just of a boilerplate website could\n be just you know some web designer put it up there and\n maybe forgot about it so it could be a compromised site\n could also be that this construction kind of template\n was put up there to make this site look less harmful. Either\n way so the location of the backdoor is reported to the\n attacker and then it also implements a simple file\n upload tool that can then be used to upload a file called\n mrz.php. The file name is fixed here at least in the\n version that I found possible that this changes over time\n but definitely something to look for in this file name if\n you're worried that maybe one of your developers has used\n this obfuscation tool but as always this is really sort of\n one of those very ephemeral indicators of compromise I\n would really just look for anything sort of new uploaded\n to the site and of course it really shouldn't be possible\n for someone to upload files via the web server into your\n document root which is necessary in order for this\n particular exploit here to work. I sent of course a URL\n to the attacker so far I haven't seen it being hit it\n was about seven hours ago or so that I sent the URL to the\n attacker I'll update the diary if I find any access to it and\n then maybe we'll figure out a little bit more about what is\n being uploaded here I suspect just some form of web shell\n but well we also have new vulnerabilities to talk about\n first one is RealVNC. RealVNC still popular for remote\n access particular sort of more in the Linux world I believe\n but either way there is a critical vulnerability in the\n server as well as the client component CVSS score of 9.8\n does not require authentication and can\n essentially lead to executing arbitrary code via memory\n allocation vulnerability I haven't seen any exploits for\n it not sure how likely we'll see an exploit for this but\n either way probably you want to update it and this is again\n one of those things you probably want to run across\n VPN it shouldn't really come as a surprise to anybody but\n password managers are under attack we have two stories\n that are sort of related in that respect one is that 1Password\n is reporting an incident involving their back\n -end systems that's sort of how they describe that breach\n no customer vaults were affected so that's the good\n news here apparently email addresses names and such for\n customers may have been leaked then there's also an attack\n against pCloud now pCloud usually does more sort of\n encrypted file storage but they also have a password\n manager component that apparently was attacked now in\n this case so that's the case some users reported they\n basically got sort of new failed login attempt messages\n and such even though they used multi-factor authentication\n well I think the way they're configured I'm not a user of\n their system, but it's not unusual that you may get these\n failed password attempts just failed, based on the user playing\n with the username or the user password without even sort of\n getting to the second factor part here but either way yeah\n be careful it's a hard way to protect yourself from I\n mentioned it in the past that one of the problems with\n password managers has become that they all have a cloud\n component in order to sync your passwords old old\n versions of 1Password sort of had a little peer-to-peer\n sync uh setup that I kind of like because that didn't\n expose your passwords to the cloud but yeah that's gone\n because yeah that's how they charge you your subscription\n and that's uh how they make more money by basically\n providing a less secure service well and that's it for\n today so thanks for listening thanks for liking thanks for\n subscribing to this podcast and talk to you again tomorrow\n Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10194",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
