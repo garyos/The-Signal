@@ -1,6 +1,90 @@
 {
-  "fetched_at": "2026-12-03T10:54:23.627078+00:00",
+  "fetched_at": "2026-12-04T03:48:22.666739+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10204",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10204",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10204.mp3",
+      "title": "Cowrie Honeypot Fingerprints; Countering AI with AI; Linux PMTU DoS; vBulletin RCE (Dec 4th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Cowrie Honeypot Fingerprints; Countering AI with AI; Linux PMTU DoS; vBulletin RCE (Dec 4th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Trevor Renner documents attackers fingerprinting Cowrie SSH honeypots; Cisco Talos uses AI to reconstruct UAT-10147's attack chain from an exposed server; a forged ICMP path-MTU message can deny service on Linux routers; and unauthenticated remote code execution in vBulletin now has a public proof of concept.",
+          "links": []
+        },
+        {
+          "heading": "Shell probes exposed a potential honeypot fingerprint",
+          "links": []
+        },
+        {
+          "heading": "SANS.edu intern Trevor Renner describes attackers probing a DShield Cowrie SSH honeypot to determine whether their commands are running in a decoy, including shell arithmetic, process-ID checks, and a file upload followed by a failed permission change. A newer version of Cowrie already answers some of these probes correctly; a semi-interactive honeypot only needs to be good enough, and Cowrie's author continues to release updates.",
+          "links": [
+            "https://isc.sans.edu/diary/%5BGuest%20Diary%5D%20Shell%20probes%20exposed%20a%20potential%20honeypot%20fingerprint/33546"
+          ]
+        },
+        {
+          "heading": "Countering AI with AI: Reconstructing UAT-10147 s observed operational attack chain",
+          "links": []
+        },
+        {
+          "heading": "Cisco's Talos research team recovered an open directory left behind by UAT-10147, a persistent but not highly sophisticated group whose scanning, including GeoServer and .env requests, matches patterns seen in honeypots. They organized about 15 GB of evidence and over 6,000 files with the help of AI tools; the activity was broad exposure scanning with limited confirmed outcomes.",
+          "links": [
+            "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+          ]
+        },
+        {
+          "heading": "Linux kernel >= 4.16 IPv4 forwarding: forged ICMP PMTU below min_pmtu is honoured by routers (remote DoS of forwarded DF traffic); GRE silently drops IPv6 below 1280",
+          "links": []
+        },
+        {
+          "heading": "A denial-of-service against Linux routers abuses path MTU (Maximum Transmission Unit) discovery: a spoofed ICMP fragmentation-required message advertising an MTU below 552 bytes is processed even when the packet is only being forwarded, after which the router refuses to send larger packets. Fixes have been posted to the Linux netdev list, and lowering the route minimum PMTU setting can keep the forged messages from being honored; this affects routers, not necessarily endpoints.",
+          "links": [
+            "https://seclists.org/oss-sec/2026/q4/989"
+          ]
+        },
+        {
+          "heading": "Unauthenticated RCE via PHP Insecure Deserialization in vBulletin (CVE-2026-137330)",
+          "links": []
+        },
+        {
+          "heading": "Unauthenticated remote code execution (RCE) in vBulletin, a commercial PHP bulletin board, is a relatively straightforward deserialization vulnerability. It was patched on November 19, about two weeks before this episode, and a complete write-up with proof-of-concept exploits is now public.",
+          "links": [
+            "https://vbulletin2shell.com/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-04T02:30:12+00:00",
+      "duration_seconds": 655,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10204.mp3",
+      "audio_length_bytes": 9186773,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10204",
+      "categories": [
+        "cowrie",
+        "honeypot",
+        "talos",
+        "uat-10147",
+        "linux",
+        "pmtu",
+        "icmp",
+        "vbulletin",
+        "cve-2026-137330",
+        "rce",
+        "php"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10204",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Friday, December 4th, 2026\n edition of the SANS and Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu, Graduate Certificate Program in Cloud\n Security. Well, today we do have another guest diary by\n one of our undergraduate interns, Trevor Renner. Trevor\n is writing about some interesting attack\n observations where the attacker did attempt, and in\n some cases successfully, to figure out if the commands\n they're running are actually running into a honeypot. So\n this is a little bit of that cat-mouse game that we're\n always playing with the attacker. We are using Cowrie\n here. There's actually a newer version of Cowrie that already\n has some of these issues fixed and will basically properly\n respond to some of the probes that Trevor observed here. So\n first of all, there was sort of a fairly straightforward\n attempt where the attacker uploaded a file to the\n honeypot, and that sort of appears to work for the\n honeypot, but then the attacker is attempting to\n change the permissions on the file. And that's essentially,\n you know, where the file is then not found, even though it\n appears that the attacker was actually able to retrieve the\n file into the current directory. But there were also\n a couple other things. These are sort of patterns that we\n have often seen where they're basically running some shell\n commands, like, for example, some arithmetic and such,\n checking the process ID. And they're doing so in sort of\n the non-standard way with sort of random strings attached to\n it that you can sort of do a simple pattern match.\n Basically, you always return the same response to the\n attacker. So that's another way how they're identifying\n whether or not they're running in a honeypot in this case.\n I've seen a couple other tips in the past or tricks in the\n past, and tables have written about it. For example, one I\n remember is where the attacker did attempt to install a\n package that obviously didn't exist. And, well, Cowrie,\n basically, no matter what package you install, always\n told you that the install was successful. So when they are\n trying to install a package that doesn't exist and it\n claims to be successful, then, of course, the attacker knows\n that they're in a honeypot. It was pretty obvious the name of\n the package was actually sort of a little slur against Cowrie\n or honeypots. And that sort of made that pretty easy then\n also for us as defenders to identify and properly respond\n to. So anyway, really the point of a honeypot, in\n particular, sort of a semi -interactive honeypot like\n Cowrie, is not to be like 100% perfect. It's really to be\n good enough. And, well, yes, you know, we are sort of\n improving this. And the author of Cowrie also keeps releasing\n updates to respond to some of these attacks. On talking more\n about learning how attackers operate, Cisco's Talos\n research team has an interesting blog post. They\n came across an open directory left behind by attackers. And\n they consider these attackers part of the UAT-10147 group.\n Not a super sophisticated, so not a state actor or anything\n like this. But still, you know, very persistent, sort of\n this not so advanced persistent threat that we\n have. And really sort of matching a lot of the attack\n patterns that we are seeing in our honeypots. So, for\n example, requests for GeoServer, requests for .env\n files and the like. That's basically what these attackers\n did. So they're one of the groups that sort of follows\n that pattern that we really see very commonly being used.\n Now, one of the outcomes here was that, first of all, Cisco\n was stuck with a ton of evidence. Several gigabytes of\n evidence, 15 gigabytes, I think it was, and over 6,000\n different files. So they actually used some AI tools in\n order to help them organize the evidence. They're talking\n a little bit about how they did that. So that's, I think,\n quite interesting. But they also, I think, what I kind of\n like is a little bit of thought process of some of\n these attackers. So, for example, what IP address\n ranges they were scanning, what they potentially like,\n and also excluded from their scans. And I find, based on\n what I've seen in the past from attackers like this,\n that's somewhat personalized based on what that particular\n attack group believes, where the victims are, and how they\n did their scans. Nothing really all that terribly\n sophisticated. And then also stating that, yeah, it was\n broad exposure scanning, but limited confirmed outcomes.\n And that's the part I'm always surprised about. Why are\n attackers, for example, still scanning for things like\n ThinkPHP, which, yeah, it was a big vulnerability way back\n in the day. But all of these systems probably have been\n exploited a thousand times over. So, some password\n guessing they also found against like RDP, for example.\n But mostly sort of your standard vulnerability\n scanning and basically well -known vulnerabilities.\n Nothing really too exciting, too sophisticated. Really, you\n know, basically what we sort of notice always as background\n noise. So, interesting kind of blog post here. And I like in\n particular sort of how they went about analyzing the data,\n make that a little bit more scalable. Because really with\n groups like this, you should have more data than you really\n sort of have time to really analyze. Well, we got a couple\n of TCP IP vulnerabilities in Linux today. Now, nothing too\n exciting. There is one vulnerability that sort of\n allows some firewall bypass with fragments. The second one\n that I thought was a little bit more interesting is a\n denial of service against routers. So, the way this\n works is it essentially exploits path MTU discovery.\n Modern operating systems will send packets with the Do Not\n Fragment flag set. So, what happens now is if a router\n receives the packet and it can't forward it because the\n MTU of the next link is too small, it will send a\n fragmentation required ICMP error back to the sender by\n informing the sender that they need to send smaller packets.\n And that prevents a lot of fragmentation on the internet.\n Now, the packet being returned from that router to the\n original source of the traffic is just forwarded by other\n routers. And these other routers really shouldn't worry\n about the content of that packet. But, well, there's\n another little quirk to this. So, these packets have been\n abused in the past by essentially advertising an\n extremely small MTU. An MTU that's smaller than 500 and\n something bytes. So, Linux kernels did limit the MTU to\n 552 bytes. Anything smaller and they'll just ignore the\n error message. But that's where it gets interesting. So,\n when a router receives one of those ICMP errors, it checks,\n is this directed at me? No, it's going to just forward the\n packet. But then it also checks when the packet is\n directed at itself, whether or not that packet has an MTU\n advertised that's less than 552 bytes. The tricky part is,\n if it is actually smaller than 552 bytes, then even the\n forwarded packet is being processed by the router. Which\n is a real sort of weird bug here. And the end result is\n that the attacker can spoof these packets. They don't need\n to spoof their IP address. Because the router doesn't\n really know what the source IP is supposed to be. That could\n be any router out on the internet. And they just set a\n small enough MTU, like 10 bytes, 50 bytes, something\n like this. And then the end result is that now this router\n will essentially refuse to send larger packets. And,\n well, that will then lead to the denial of service. So,\n interesting vulnerability. Yes, a patch is available.\n This is a setting here in the router where basically this\n 552 bytes magic number is being set. The route minimum\n PMTU setting. So, you could reduce that to a smaller\n setting. And with that, basically, you know, avoid the\n packets being processed. But, overall, this is probably\n something where you just want to check the updates. To check\n for updates. And, yes, these are routers that you have to\n worry about. Not necessarily endpoints. And then, of\n course, today we still had a lot of chatter about various\n encryption issues. But I want to focus on something that's,\n well, current and exploitable. And that's an unauthenticated\n remote code execution vulnerability in vBulletin.\n vBulletin is a commercial bulletin board system written\n in PHP. And this particular vulnerability is sort of one\n of those relatively straightforward\n deserialization vulnerabilities. It has been\n patched in vBulletin on November 19th. So, that's\n about two weeks ago. But now we do have the complete write\n -up, including proof of concept, exploits. So,\n exploitation of this vulnerability should certainly\n be imminent. And if you think I just two stories ago talked\n about sort of these groups that basically try these\n simple type of vulnerabilities and just sprayed in it with\n it. That would definitely be a vulnerability for them. But\n don't get any ideas if you're working for one of those\n groups and listening to this podcast. Well, and this is it\n for today. So, thanks for listening. Thanks for liking.\n Thanks for recommending this podcast. Any feedback, as\n always, very, very appreciated. And talk to you\n again on Monday. Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10202",
       "show": "stormcast",
@@ -4303,69 +4387,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10096",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Wednesday, September 16th,\n 2026 edition of the SANS Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in Applied\n Cyber Security. Well, it's a little addition to yesterday's\n Apple update. I did today something I haven't done in a\n while and that's just record the traffic that you should\n expect from a system as you're booting it up for the first\n time until you log in. Well, in this particular case, no\n big surprises. Actually, what surprised me a little bit was\n how similar it was to the last few versions of macOS. Really,\n very little has changed, if anything, really has changed.\n Makes passive operating fingerprinting maybe a little\n bit more difficult for me as a packet geek. Now, in the post,\n I focused on some of the features that may be less\n known, but again, nothing really new. First of all, the\n way IPv6 duplicate address discovery is working here,\n there is sort of an ICMPv6 option, a nonce, a little\n random byte sequence is being added here to prevent some of\n the spoofing and denial of service attacks. DNS traffic,\n nothing really too exciting again, but what we see here\n is, for example, attempting to discover secure DNS servers\n like DNS over HTTPS. Also, one very important host name that\n you have to be a little bit careful with as an Apple user,\n albert.apple.com. That particular host is used to\n verify the association of the device with an Apple ID\n account. So basically, device lock, device activation is\n being done via this account, so don't block it. Also, you\n can't do TLS interception on it because it does TLS\n certificate pinning a couple other host names like this. As\n far as TCP goes, it still uses a fairly conservative Windows\n scale and then just four connections overall. Again, a\n TLS connection to this albert host, the online certificate\n status protocol to verify the certificate for this\n particular host and then two TLS connections to essentially\n set up the push messaging and such in macOS. What surprises\n me actually, the one thing that still hasn't changed is\n when Apple originally switched from Intel to its own ARM\n processors, they did not change the user agent string\n in Safari. Actually, other browsers like Google Chrome\n also haven't changed it. They still say Intel. Apparently,\n that's sort of to provide compatibility issues with some\n websites. And yep, it still says Intel. Now, I think we're\n about sort of six years later. Well, if you're using Cisco's\n secure email gateway, there is a SQL injection vulnerability\n that Cisco patched yesterday. And this vulnerability is\n already being exploited to make things more interesting.\n Everything of course runs as root. And with this SQL\n injection vulnerability, an attacker is able to gain\n arbitrary code execution on your secure email gateway by\n just sending you an email that as Cisco states includes SQL\n code. Now, they also do post some indicators of compromise\n here how you can check your logs for any essentially the\n SQL snippets that you may find there. And they give you a\n couple examples how to do that and what particular sort of\n SQL code to look for. Be a little bit flexible there as\n you're doing the search. That's likely based on the\n current available exploit that they have seen being used in\n the wild. Wouldn't be surprised if there are a\n couple other things that you can do with this vulnerability\n that may not necessarily get caught by the simple crap\n patterns that they have included in the advisory. So\n yeah, get it patched because this does not require access\n to any control plane or such. It just requires sending an\n email, which of course, the secure email gateway has to\n process. So we have another one of those sort of\n authoritative documents that some of the cybersecurity\n agencies worldwide sometimes get together and come up with.\n I'm linking to the CISA version here. But overall, I\n think the other agencies will have their own copy of this\n document. This time, it's about detecting and mitigating\n Active Directory compromises. Yes, Active Directory, I hear\n it's still a thing. In particular, of course, for\n lateral movement, it sort of tends to be one of the\n favorite tools attackers are using. And this document,\n again, very authoritative, very exhaustive, is going over\n all the various misconfigurations that are\n being exploited by these attackers. I think it's about\n 70 pages. It talks about the vulnerabilities, how to\n prevent them, and then also how to detect a compromise,\n which I think is always a real helpful section here to tell\n you what to look for in your logs to see if you have been\n compromised. Because after all, it can get quite tedious\n and difficult to actually enforce all of the right\n configuration of options in Active Directory. Talking\n about government issued recommendations, we also got a\n new interagency communications, as they call\n it from NIST, that talks about how to protect tokens and\n assertions from forgery, theft, and misuse. What this\n really about is, well, this big problem that we are having\n with sort of a proving identity, and particular sort\n of the non-human identities like API access and such, how\n you're going to manage all of the access tokens and such\n that are involved in that very detailed document. Sometimes\n these NIST documents are a little bit too wordy for my\n taste, but I think lots of good points being made and a\n good checklist you can build from this. Technically, these\n documents are really only applying to the US federal\n government, but a lot of other private sector companies,\n governments and other countries and such often use\n them as a guideline to sort of develop their own rules how to\n deal with various security issues. And I think this is\n sort of a real good sort of starting point to build your\n own policies around these ID tokens and assertions. Well,\n this is it for today. So, thanks for listening. Thanks\n for liking. Thanks for recommending and subscribing\n and whatever else this podcast and talk to you again\n tomorrow. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10094",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10094",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10094.mp3",
-      "title": "SANS Stormcast Tuesday, September 15th, 2026: Apple Updates; Homebrew Update; MSFT OOB Patch; Telegram Vuln",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Tuesday, September 15th, 2026: Apple Updates; Homebrew Update; MSFT OOB Patch; Telegram Vuln",
-      "show_notes": [
-        {
-          "heading": "Apple Updates Everything",
-          "links": [
-            "https://isc.sans.edu/diary/Apple%20Updates%20Everything/33336"
-          ]
-        },
-        {
-          "heading": "Homebrew 7 Released",
-          "links": [
-            "https://brew.sh/2026/09/13/homebrew-7.0.0/"
-          ]
-        },
-        {
-          "heading": "Microsoft Out-of-Band Patch",
-          "links": [
-            "https://support.microsoft.com/en-us/servicing/os/windows-11/2026/09/kb5129195-windows-11-24h2-25h2-security-update"
-          ]
-        },
-        {
-          "heading": "Telegram XSS Vulnerability",
-          "links": [
-            "https://expatch.com/writeups/telegram-html-export-xss.html"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-15T02:25:12+00:00",
-      "duration_seconds": 476,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10094.mp3",
-      "audio_length_bytes": 6662731,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10094",
-      "categories": [
-        "telegram",
-        "microsoft",
-        "rds",
-        "homebrew",
-        "apple",
-        "macos",
-        "ios",
-        "ipadod",
-        "watchos",
-        "tvos"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10094",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Tuesday, September 15th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in Cloud\n Security. Well, today was one of the few days where we knew\n there was a big Apple update going to come. It was Apple's\n sort of annual big update where they released the next\n major version of their operating systems. This time\n we are up for iOS and macOS 27. With that, of course, we\n also got, aside from a lot of features, we got fixes for\n vulnerabilities. 261 vulnerabilities. Now, overall,\n this isn't sort of terribly out of range for Apple. It is\n a record, but we had like, you know, around 200 before. Well,\n on average, I would say more like around 100. So definitely\n more than normal, even though not an explosion like we have\n seen like with Microsoft and Oracle. As far as the\n vulnerabilities go, nothing that sort of terribly sticks\n out here. Nothing that was already exploited before\n today. Now, for everybody who isn't willing to make the leap\n to the 27 version of the operating system, there is\n also a 26.7 version that is just a bug fix, security fix\n release, and does not include any new features. So\n definitely consider that if you want to hold off a little\n bit. And that's usually recommended with any major\n update like this. As far as sort of known issues go, well,\n if you use Little Snitch, the third-party firewall for\n macOS, they released an update a couple weeks ago that\n specifically stated you should apply it before upgrading to\n 27. Objective-C, they have a couple of additional utilities\n like BlockBlock, for example, is one that came out with a\n new release that improved macOS 27 compatibility. So\n definitely something that you also want to apply. I applied\n it after upgrading and haven't seen any bad effects there\n yet. Other issues, haven't really seen any sort of\n specific issues. There may be a problem with some of the\n Microsoft single sign-on handovers. I've run into it\n with one particular site where Safari is having issues. Other\n browsers after upgrading have not had any issues. Of course,\n Safari also was updated as part of this release. So\n again, this affects all the operating systems from Apple\n iOS, macOS, iPadOS, VisionOS, watchOS, all of them, and tvOS\n all got updates. So apply them. But like I said, you can\n still sort of go with the 26.7 version if you want to stay a\n little bit on the safe end. And with the new version of\n macOS, we also got a new version of Homebrew. Homebrew\n is a system, so much like apt, yum, and some of these package\n managers that you're familiar with in the Linux world to\n install various open source packages. And as any of these\n ecosystems, of course, they're battling with supply chain\n issues. Well, this new version, version 7, has some\n specific fixes kind of that make it easier, for example,\n to scan for dependencies and also a new feed being offered\n by Homebrew that can be used to essentially identify\n malicious or backdoored or compromised, I should probably\n say, dependencies. So definitely a step forward.\n There's also now a GUI for those of you who like it,\n haven't looked at the GUI myself yet. There are a couple\n similar projects, of course, out there. I think Homebrew is\n probably the biggest one. What I sort of always liked about\n Homebrew is that it usually does not require you to run\n commands as root, just in very few exceptions where root\n access is required. Another related issue is now sometimes\n when you're downloading a package from Homebrew, it\n needs to be compiled. So you need to have a compiler,\n typically Xcode. I have not seen sort of a simple update\n yet for Xcode 27. The latest in the App Store is still 26.\n I believe there is one if you need it for download from the\n developer website with Apple. Not sure how long it'll take\n for the sort of official Xcode update to show up in the App\n Store. And Microsoft today released an out-of-band\n update. Now there is a security issue being addressed\n here, but that isn't really what makes this particular\n update interesting. It fixes two complaints users had with\n last Tuesday's patch Tuesday update. Apparently for some\n users, remote desktop services was unstable. So that's one of\n the fixes. The other fix that's being addressed here is\n audio issues that came up on some Windows systems. So\n definitely that's sort of why this particular update was\n released. The security update is a refinement of a patch\n that was released I think back in March to patch a particular\n case that wasn't covered by the earlier patch. So really\n just sort of completing the patch from back then. And yes,\n that's this Windows user mode power service is the elevation\n of privilege issue that is being addressed here. And then\n we got an interesting write-up by XPatch.com releasing some\n details regarding a telegram vulnerability that was patched\n back in July. What makes this noteworthy is, well, not that\n we now have sort of an exploit for it, but that you may still\n be exposed to this vulnerability even after you\n patch telegram. The problem here is if you're exporting\n the HTML of a message that you received in telegram, well,\n due to this vulnerability, it was possible for an attacker\n to embed JavaScript in that export. Now, if you later open\n that HTML file, now it's being opened from the local file\n system. So it's running in a different trust scope of the\n browser and the JavaScript can execute and even access the\n local system. So the problem here is if in the past you\n exported chats from telegram as an HTML archive, those HTML\n archives may still contain JavaScript, even if you now\n patched a telegram. Not sure how and if that had been\n exploited, but the sounds like this kind of vulnerability is\n relatively straightforward actually to exploit. So even\n after the patch was released, if you were late patching, you\n may have had a window there where you were exposed to\n exploits. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for subscribing to this\n podcast and talk to you again tomorrow. Bye.",
       "transcript_checked": true
     }
   ]

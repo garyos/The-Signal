@@ -2,6 +2,90 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10204",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10204",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10204.mp3",
+      "title": "Cowrie Honeypot Fingerprints; Countering AI with AI; Linux PMTU DoS; vBulletin RCE (Dec 4th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Cowrie Honeypot Fingerprints; Countering AI with AI; Linux PMTU DoS; vBulletin RCE (Dec 4th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Trevor Renner documents attackers fingerprinting Cowrie SSH honeypots; Cisco Talos uses AI to reconstruct UAT-10147's attack chain from an exposed server; a forged ICMP path-MTU message can deny service on Linux routers; and unauthenticated remote code execution in vBulletin now has a public proof of concept.",
+          "links": []
+        },
+        {
+          "heading": "Shell probes exposed a potential honeypot fingerprint",
+          "links": []
+        },
+        {
+          "heading": "SANS.edu intern Trevor Renner describes attackers probing a DShield Cowrie SSH honeypot to determine whether their commands are running in a decoy, including shell arithmetic, process-ID checks, and a file upload followed by a failed permission change. A newer version of Cowrie already answers some of these probes correctly; a semi-interactive honeypot only needs to be good enough, and Cowrie's author continues to release updates.",
+          "links": [
+            "https://isc.sans.edu/diary/%5BGuest%20Diary%5D%20Shell%20probes%20exposed%20a%20potential%20honeypot%20fingerprint/33546"
+          ]
+        },
+        {
+          "heading": "Countering AI with AI: Reconstructing UAT-10147 s observed operational attack chain",
+          "links": []
+        },
+        {
+          "heading": "Cisco's Talos research team recovered an open directory left behind by UAT-10147, a persistent but not highly sophisticated group whose scanning, including GeoServer and .env requests, matches patterns seen in honeypots. They organized about 15 GB of evidence and over 6,000 files with the help of AI tools; the activity was broad exposure scanning with limited confirmed outcomes.",
+          "links": [
+            "https://blog.talosintelligence.com/countering-ai-with-ai-reconstructing-uat-10147s-observed-operational-attack-chain/"
+          ]
+        },
+        {
+          "heading": "Linux kernel >= 4.16 IPv4 forwarding: forged ICMP PMTU below min_pmtu is honoured by routers (remote DoS of forwarded DF traffic); GRE silently drops IPv6 below 1280",
+          "links": []
+        },
+        {
+          "heading": "A denial-of-service against Linux routers abuses path MTU (Maximum Transmission Unit) discovery: a spoofed ICMP fragmentation-required message advertising an MTU below 552 bytes is processed even when the packet is only being forwarded, after which the router refuses to send larger packets. Fixes have been posted to the Linux netdev list, and lowering the route minimum PMTU setting can keep the forged messages from being honored; this affects routers, not necessarily endpoints.",
+          "links": [
+            "https://seclists.org/oss-sec/2026/q4/989"
+          ]
+        },
+        {
+          "heading": "Unauthenticated RCE via PHP Insecure Deserialization in vBulletin (CVE-2026-137330)",
+          "links": []
+        },
+        {
+          "heading": "Unauthenticated remote code execution (RCE) in vBulletin, a commercial PHP bulletin board, is a relatively straightforward deserialization vulnerability. It was patched on November 19, about two weeks before this episode, and a complete write-up with proof-of-concept exploits is now public.",
+          "links": [
+            "https://vbulletin2shell.com/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-04T02:30:12+00:00",
+      "duration_seconds": 655,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10204.mp3",
+      "audio_length_bytes": 9186773,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10204",
+      "categories": [
+        "cowrie",
+        "honeypot",
+        "talos",
+        "uat-10147",
+        "linux",
+        "pmtu",
+        "icmp",
+        "vbulletin",
+        "cve-2026-137330",
+        "rce",
+        "php"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10204",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Friday, December 4th, 2026\n edition of the SANS and Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu, Graduate Certificate Program in Cloud\n Security. Well, today we do have another guest diary by\n one of our undergraduate interns, Trevor Renner. Trevor\n is writing about some interesting attack\n observations where the attacker did attempt, and in\n some cases successfully, to figure out if the commands\n they're running are actually running into a honeypot. So\n this is a little bit of that cat-mouse game that we're\n always playing with the attacker. We are using Cowrie\n here. There's actually a newer version of Cowrie that already\n has some of these issues fixed and will basically properly\n respond to some of the probes that Trevor observed here. So\n first of all, there was sort of a fairly straightforward\n attempt where the attacker uploaded a file to the\n honeypot, and that sort of appears to work for the\n honeypot, but then the attacker is attempting to\n change the permissions on the file. And that's essentially,\n you know, where the file is then not found, even though it\n appears that the attacker was actually able to retrieve the\n file into the current directory. But there were also\n a couple other things. These are sort of patterns that we\n have often seen where they're basically running some shell\n commands, like, for example, some arithmetic and such,\n checking the process ID. And they're doing so in sort of\n the non-standard way with sort of random strings attached to\n it that you can sort of do a simple pattern match.\n Basically, you always return the same response to the\n attacker. So that's another way how they're identifying\n whether or not they're running in a honeypot in this case.\n I've seen a couple other tips in the past or tricks in the\n past, and tables have written about it. For example, one I\n remember is where the attacker did attempt to install a\n package that obviously didn't exist. And, well, Cowrie,\n basically, no matter what package you install, always\n told you that the install was successful. So when they are\n trying to install a package that doesn't exist and it\n claims to be successful, then, of course, the attacker knows\n that they're in a honeypot. It was pretty obvious the name of\n the package was actually sort of a little slur against Cowrie\n or honeypots. And that sort of made that pretty easy then\n also for us as defenders to identify and properly respond\n to. So anyway, really the point of a honeypot, in\n particular, sort of a semi -interactive honeypot like\n Cowrie, is not to be like 100% perfect. It's really to be\n good enough. And, well, yes, you know, we are sort of\n improving this. And the author of Cowrie also keeps releasing\n updates to respond to some of these attacks. On talking more\n about learning how attackers operate, Cisco's Talos\n research team has an interesting blog post. They\n came across an open directory left behind by attackers. And\n they consider these attackers part of the UAT-10147 group.\n Not a super sophisticated, so not a state actor or anything\n like this. But still, you know, very persistent, sort of\n this not so advanced persistent threat that we\n have. And really sort of matching a lot of the attack\n patterns that we are seeing in our honeypots. So, for\n example, requests for GeoServer, requests for .env\n files and the like. That's basically what these attackers\n did. So they're one of the groups that sort of follows\n that pattern that we really see very commonly being used.\n Now, one of the outcomes here was that, first of all, Cisco\n was stuck with a ton of evidence. Several gigabytes of\n evidence, 15 gigabytes, I think it was, and over 6,000\n different files. So they actually used some AI tools in\n order to help them organize the evidence. They're talking\n a little bit about how they did that. So that's, I think,\n quite interesting. But they also, I think, what I kind of\n like is a little bit of thought process of some of\n these attackers. So, for example, what IP address\n ranges they were scanning, what they potentially like,\n and also excluded from their scans. And I find, based on\n what I've seen in the past from attackers like this,\n that's somewhat personalized based on what that particular\n attack group believes, where the victims are, and how they\n did their scans. Nothing really all that terribly\n sophisticated. And then also stating that, yeah, it was\n broad exposure scanning, but limited confirmed outcomes.\n And that's the part I'm always surprised about. Why are\n attackers, for example, still scanning for things like\n ThinkPHP, which, yeah, it was a big vulnerability way back\n in the day. But all of these systems probably have been\n exploited a thousand times over. So, some password\n guessing they also found against like RDP, for example.\n But mostly sort of your standard vulnerability\n scanning and basically well -known vulnerabilities.\n Nothing really too exciting, too sophisticated. Really, you\n know, basically what we sort of notice always as background\n noise. So, interesting kind of blog post here. And I like in\n particular sort of how they went about analyzing the data,\n make that a little bit more scalable. Because really with\n groups like this, you should have more data than you really\n sort of have time to really analyze. Well, we got a couple\n of TCP IP vulnerabilities in Linux today. Now, nothing too\n exciting. There is one vulnerability that sort of\n allows some firewall bypass with fragments. The second one\n that I thought was a little bit more interesting is a\n denial of service against routers. So, the way this\n works is it essentially exploits path MTU discovery.\n Modern operating systems will send packets with the Do Not\n Fragment flag set. So, what happens now is if a router\n receives the packet and it can't forward it because the\n MTU of the next link is too small, it will send a\n fragmentation required ICMP error back to the sender by\n informing the sender that they need to send smaller packets.\n And that prevents a lot of fragmentation on the internet.\n Now, the packet being returned from that router to the\n original source of the traffic is just forwarded by other\n routers. And these other routers really shouldn't worry\n about the content of that packet. But, well, there's\n another little quirk to this. So, these packets have been\n abused in the past by essentially advertising an\n extremely small MTU. An MTU that's smaller than 500 and\n something bytes. So, Linux kernels did limit the MTU to\n 552 bytes. Anything smaller and they'll just ignore the\n error message. But that's where it gets interesting. So,\n when a router receives one of those ICMP errors, it checks,\n is this directed at me? No, it's going to just forward the\n packet. But then it also checks when the packet is\n directed at itself, whether or not that packet has an MTU\n advertised that's less than 552 bytes. The tricky part is,\n if it is actually smaller than 552 bytes, then even the\n forwarded packet is being processed by the router. Which\n is a real sort of weird bug here. And the end result is\n that the attacker can spoof these packets. They don't need\n to spoof their IP address. Because the router doesn't\n really know what the source IP is supposed to be. That could\n be any router out on the internet. And they just set a\n small enough MTU, like 10 bytes, 50 bytes, something\n like this. And then the end result is that now this router\n will essentially refuse to send larger packets. And,\n well, that will then lead to the denial of service. So,\n interesting vulnerability. Yes, a patch is available.\n This is a setting here in the router where basically this\n 552 bytes magic number is being set. The route minimum\n PMTU setting. So, you could reduce that to a smaller\n setting. And with that, basically, you know, avoid the\n packets being processed. But, overall, this is probably\n something where you just want to check the updates. To check\n for updates. And, yes, these are routers that you have to\n worry about. Not necessarily endpoints. And then, of\n course, today we still had a lot of chatter about various\n encryption issues. But I want to focus on something that's,\n well, current and exploitable. And that's an unauthenticated\n remote code execution vulnerability in vBulletin.\n vBulletin is a commercial bulletin board system written\n in PHP. And this particular vulnerability is sort of one\n of those relatively straightforward\n deserialization vulnerabilities. It has been\n patched in vBulletin on November 19th. So, that's\n about two weeks ago. But now we do have the complete write\n -up, including proof of concept, exploits. So,\n exploitation of this vulnerability should certainly\n be imminent. And if you think I just two stories ago talked\n about sort of these groups that basically try these\n simple type of vulnerabilities and just sprayed in it with\n it. That would definitely be a vulnerability for them. But\n don't get any ideas if you're working for one of those\n groups and listening to this podcast. Well, and this is it\n for today. So, thanks for listening. Thanks for liking.\n Thanks for recommending this podcast. Any feedback, as\n always, very, very appreciated. And talk to you\n again on Monday. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10202",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
