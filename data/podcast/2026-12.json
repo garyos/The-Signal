@@ -2,6 +2,82 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10206",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10206",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10206.mp3",
+      "title": "Keycloak Honeypot; G.SKILL Compromise; Crypto Updates for Chrome and OpenSSH (Dec 07th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Keycloak Honeypot; G.SKILL Compromise; Crypto Updates for Chrome and OpenSSH (Dec 07th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes reports results from a Java4Shell-vulnerable Keycloak honeypot, a compromise of official G.SKILL software downloads, Chrome's plan to distrust ECDSA P-256 certificate authority keys on March 15, 2027, and OpenSSH's change of default ssh-keygen key type from Ed25519 to ECDSA P-384.",
+          "links": []
+        },
+        {
+          "heading": "Exposing a Vulnerable Keycloak Server to the Internet",
+          "links": []
+        },
+        {
+          "heading": "Johannes exposed a fully installed, Java4Shell-vulnerable Keycloak authentication server to the internet for nearly two weeks. Of about 30,000 requests, none attempted to exploit Java4Shell (CVE-2026-114938); only four were Keycloak login attempts, and the most common attack targeted a long-exploited ASUS router flaw instead.",
+          "links": [
+            "https://isc.sans.edu/forums/diary/Exposing+a+Vulnerable+Keycloak+Server+to+the+Internet/33576/"
+          ]
+        },
+        {
+          "heading": "G.SKILL website hacked to distribute malware in software downloads",
+          "links": []
+        },
+        {
+          "heading": "A trojanized version of G.SKILL's Trident Z / Ripjaws RGB lighting utility was offered for download on the official G.SKILL website late last week. The company has not issued a statement and the utility is no longer available; download links had been pointed at gskill.cfd, serving an unsigned MSI that runs a JavaScript backdoor through a legitimately signed Twake.exe.",
+          "links": [
+            "https://www.bleepingcomputer.com/news/security/gskill-website-hacked-to-distribute-malware-in-software-downloads/",
+            "https://www.reddit.com/r/cybersecurity/comments/1ycwdnt/official_gskill_serves_hijackloader_malware_as_of/"
+          ]
+        },
+        {
+          "heading": "Crypto Updates",
+          "links": []
+        },
+        {
+          "heading": "Google announced that starting March 15, 2027, Chrome will stop trusting certificate authority keys that use elliptic-curve DSA P-256, which Johannes reads as a hard deadline even for certificates issued before that date. In the OpenSSH development tree, the default ssh-keygen key type has changed from Ed25519 to ECDSA and the default ECDSA size has been raised from 256 to 384 bits; this is not in the current 10.6p2 release.",
+          "links": [
+            "https://blog.google/security/keeping-https-connections-safe-in-chrome/",
+            "https://github.com/openssh/openssh-portable/commit/5b63da24d393ec5f08ec4371e09b692fc86587a8",
+            "https://x.com/IntCyberDigest/status/2129580872013844522"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-07T02:15:11+00:00",
+      "duration_seconds": 480,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10206.mp3",
+      "audio_length_bytes": 6733324,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10206",
+      "categories": [
+        "keycloak",
+        "java4shell",
+        "cve-2026-114938",
+        "g.skill",
+        "chrome",
+        "ecdsa",
+        "p-256",
+        "openssh",
+        "ed25519",
+        "p-384"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10206",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Monday, December 7th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu graduate certificate program in cloud\n security. In Diaries this weekend on Friday, I wrote up\n some initial results from a Keycloak honeypot that I put\n up. Keycloak is a Java-based authentication server,\n frequently used sort of in various web applications,\n particularly sort of with web services. It's quite popular.\n And yes, it's vulnerable to the Java4Shell\n vulnerability, at least the version that I deployed. Now,\n usually when we're talking about honeypots here, we are\n talking about our semi-interactive honeypots, which\n basically just pretend to be a vulnerable system. In this\n case, I actually set up a full install of Keycloak that was\n actually vulnerable. Well, how much Java4Shell did we see?\n And the quick answer is none. Absolutely no attacks trying\n to exploit Java4Shell. Instead, what we had was a\n bunch of generic stuff that's not necessarily sort of\n related to a particular exploit, like just\n fingerprinting for your robots.txt file and things like\n that. Vulnerability scans from well-known sort of research\n vulnerability scanners. The most specific and most common\n specific vulnerability that attackers attempted to exploit\n was actually a vulnerability for ASUS routers that has been\n going all around for quite a while. Interesting\n vulnerability. But yeah, of course, our honeypot wasn't\n vulnerable. Also wasn't vulnerable for like Citrix,\n Fortinet, Exchange, some of these sort of VPN servers.\n That was sort of another one of the sort of top four\n categories of attacks that we have seen. And the specific\n Keycloak attacks we have seen were, again, more specific\n fingerprinting, where they were looking at version\n numbers and the like. A couple of login attempts. But that\n was really just four out of 30,000 requests that were actual\n attacks that tried to take advantage of Keycloak. So what\n does this tell us? Well, attackers are lazy. They keep\n using these very widely known and well-known vulnerabilities\n as long as they turn enough systems into crypto miners or\n whatever they're after. And yes, there's some of these\n more difficult to exploit vulnerabilities like Java4\n Shell. They may be exploited in more sort of targeted\n attacks, but definitely not yet being used by sort of\n these internet-wide scanners. And this honeypot was now up\n for about two weeks almost. I have it up pretty much ever\n since Java4Shell was discovered and patched. Now, a\n problem that does keep me awake is always these supply\n chain issues that we run into. The latest example is a\n compromise of the G.SKILL website. G.SKILL makes memory.\n And on their website, they offer a number of utilities to\n download. In particular, their latest Trident Z5 Ripjaws.\n Well, it's memory that actually comes with RGB\n lighting. And they distribute a utility that allows you to\n adjust these lights. Sadly, late last week, this utility\n was compromised. A Trojan version of this utility was\n offered for download on the official G.SKILL website. I'll\n link in the show note to a respective Reddit thread about\n these issues. I couldn't find any official statement from G.\n SKILL at this point. However, the utility is no longer\n available for download. There's only a PDF with a\n manual. But really no explanation or so what\n happened yet. So if you're using this utility, definitely\n be careful. I don't think you even need the utility. Some of\n the motherboard RGB utilities apparently can do the same\n thing. But anyway, I'm not really into sort of the RGB\n trend in memory. I'm happy if I just can get some decent\n fast memory for my systems. And then regarding all of the\n talk about the cryptocalypse in the last couple of weeks, we\n do have two additional sort of new announcements here. The\n first one, I think that's sort of the most significant one,\n is that Google announced that Google Chrome starting in\n March 15th, 2027, will stop trusting certificate authority keys\n using elliptic curve DSA P-256. So that is a fairly short\n timeline. So certificate authorities must update by\n then. There certainly is a chance there will be some sort\n of mad dash kind of to get this all implemented early\n next year because certificate authorities definitely aren't\n sort of 100% ready for this yet. And we'll see how this\n all works. The other thing I sort of found interesting\n about this is that they say you must replace certificates\n before March 15th next year. So in five months, basically\n you have to do this. In the past, whenever sort of a\n crypto algorithm or so was deprecated by browsers and\n sort of by TLS standards, what usually happened is that any\n certificate created before the certificate algorithm sort of\n was no longer suitable, were still being accepted. But it\n looks like here they're sort of having that hard deadline.\n And it's not that any certificate issued before\n March 15th, 2027 will be still valid. That's at least sort of\n what I'm reading in this announcement. Please read it\n yourself or let me know if you find any other update\n regarding this. The second update, and I think that's a\n little bit of a lesser update, is the International Cyber Digest\n sort of posted about this. There were a couple very\n subtle changes made to OpenSSH, basically just\n changing the default algorithms in OpenSSH. First\n of all, for key types, instead of the good old Ed25519, we\n now have Elliptic Curve DSA. And also for Elliptic Curve\n DSA, they upgraded it from 256 to 384 bits. I doubt this is\n based on any very specific sort of intelligence or so\n that OpenSSH may have regarding this. But it's a\n sensible change because everything sort of looks like\n Elliptic Curve may be weaker than expected. So increasing\n key sizes could certainly mitigate some of these issues.\n Well, and that's it for today. So thanks again for listening.\n Thanks for liking. Thanks for recommending. And as always,\n special thanks for any feedback. And talk to you\n again tomorrow. Bye. Bye. Bye. Bye. Bye.\n Bye. Bye. Thank you.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10204",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
