@@ -1,6 +1,88 @@
 {
-  "fetched_at": "2026-12-07T22:23:11.807052+00:00",
+  "fetched_at": "2026-12-08T13:51:46.583606+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10208",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10208",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10208.mp3",
+      "title": "Agentic AI Attacks; Exchange 0-Day; Stolen HashiCorp Keys; p7zip Vulnerabilities (Dec 08th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Agentic AI Attacks; Exchange 0-Day; Stolen HashiCorp Keys; p7zip Vulnerabilities (Dec 08th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes discusses Kevin Tackett's ISC diary on why agentic AI attacks are mostly the same old attacks done faster, the exploited Exchange Server zero-day CVE-2026-145693 in Outlook Web Access, the stolen HashiCorp release keys, and six memory-safety bugs in the p7zip port of 7-Zip.",
+          "links": []
+        },
+        {
+          "heading": "One Does Not Simply Panic About Agentic AI",
+          "links": []
+        },
+        {
+          "heading": "In his diary, Kevin Tackett argues that attacks assisted by agentic AI systems are not fundamentally different from the attacks we have always seen; they mostly automate recon, enumeration and testing known weaknesses, just faster and noisier, so defenders should know their network better than the attacker. He focuses on SaaS products that employees sign up for without approval and recommends using certificate transparency logs and other open-source OSINT tools to inventory external assets, including SaaS tenants, and assign them owners.",
+          "links": [
+            "https://isc.sans.edu/diary/33582"
+          ]
+        },
+        {
+          "heading": "Exchange Server December 2026 0-Day vulnerability CVE-2026-145693",
+          "links": []
+        },
+        {
+          "heading": "Microsoft disclosed CVE-2026-145693, a cross-site scripting (XSS) vulnerability in Outlook Web Access that is being exploited: an attacker sends a crafted email, and if the user opens it in OWA and certain interaction conditions are met, arbitrary JavaScript runs in the browser. There is no permanent patch yet; the mitigation is the same as for CVE-2026-42897 (May 2026) and is applied by the Exchange Emergency Mitigation Service or the EOMT script, but it can break OWA Print Calendar, inline images and published calendars.",
+          "links": [
+            "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+          ]
+        },
+        {
+          "heading": "Stolen HashiCorp release keys",
+          "links": []
+        },
+        {
+          "heading": "Aikido reports that on December 5 two HashiCorp bot accounts pushed branches with secret-stealing GitHub Actions workflows and Go tests to 12 hashicorp repositories, and CI/CD credentials, including release and signing-service keys, left at least six of them (Vault, Packer, the developer portal and the AWS, Google and Azure Terraform providers). No malicious code was found in any default or release branch or release, but until HashiCorp confirms the exposed credentials are rotated, Aikido advises users to pin versions and avoid automatic upgrades.",
+          "links": [
+            "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+            "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+          ]
+        },
+        {
+          "heading": "p7zip Memory Safety Bugs CVE-2026-138296, CVE-2026-139947 to CVE-2026-139951",
+          "links": []
+        },
+        {
+          "heading": "Researcher Sujit Jaunjal reports that 7-Zip silently fixed six memory-safety bugs over the years without advisories or CVEs, but the Unix port p7zip 16.02, which several distributions still ship, and the p7zip-project fork's 17.x releases never received those fixes. VulnCheck assigned a CVE to each bug, including heap buffer overflows in the SquashFS and Qcow handlers; the post attaches backport patches for p7zip, and current 7-Zip (24.05 and later) is not affected.",
+          "links": [
+            "https://seclists.org/oss-sec/2026/q4/1022"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-08T02:00:02+00:00",
+      "duration_seconds": 419,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10208.mp3",
+      "audio_length_bytes": 5886317,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10208",
+      "categories": [
+        "agentic ai",
+        "exchange server",
+        "cve-2026-145693",
+        "0-day",
+        "hashicorp",
+        "release keys",
+        "github actions",
+        "p7zip"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10208",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Tuesday, December 8, 2026\n edition of the SANS and Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in\n Cybersecurity Engineering. Today's diary comes from Kevin\n Tackett and well, this diary covers a real current topic\n that I hear a lot of talk about. That's how you deal\n with all of these attacks that are coming from agentic AI\n systems or probably better described that are assisted by\n agentic AI systems. Well, what Kevin states here and I fully\n agree with this is that these attacks are actually not that\n different in the sense they still run the same attacks as\n attackers have always run. In so far, one of the big\n advantages that you have is that you should know your\n network better than the attacker. The attacker first\n has to essentially waste a lot of time and create a lot of\n noise just trying to enumerate and explore your network. Now,\n Kevin is focusing here on one part that's particularly\n difficult and that's all of these software as a service\n products that your employees may be signing up for without\n going through any kind of proper approval. Often they're\n cheap enough where it's just not worth the headache to go\n through the procurement process. Now, something that\n Kevin doesn't mention here, which I think should be\n mentioned, is that maybe your procurement processes are too\n complex, if that's the case, for these relatively small\n amounts. And sometimes it's better to know what people are\n doing than just focus sort of on controlling the budget\n here. But there are a couple of good insights into how to\n find these services. One I like is certificate transparency\n lists. If there is a hostname associated with your\n organization that receives a publicly usable TLS\n certificate, well, it should show up in the certificate\n transparency lists. And I think that's always a great\n thing to look at and keep a tab on. Also, just to make\n sure that there are no bad certificates being issued. And\n imagine that we do have a new vulnerability in Microsoft\n Exchange Server. That is currently being exploited. And\n there is no sort of official permanent patch available for\n this yet. Now, in order to exploit the vulnerability, an\n attacker has to, of course, send a crafted email. And the\n victim must then open this email in Outlook Web Access.\n And certain conditions have to be met. So certain\n interactions have to happen. So apparently some kind of\n cross-site scripting vulnerability does involve\n JavaScript that can then be executed. I assume that it's\n some kind of mouse over or such. So the user probably has\n to move the mouse over a particular part of the email\n in order to trigger the exploit JavaScript here. One\n interesting side note here from Microsoft is that the\n mitigation for this December 2026 vulnerability, as they're\n calling it, is exactly the same as the one for the May\n 2026 vulnerability. So you can just re-enable that\n mitigation again. Maybe you still have it in place. Then,\n of course, you are all set. They also released a script\n with the Exchange Emergency Mitigation Service. So that's\n also an option that you have available to you. They do\n describe a little bit more what you can do here in order\n to mitigate this vulnerability. Again, this is\n not a patch, just a mitigation. Also, if you apply\n this mitigation, well, Outlook Web Access, print calendar\n functionality may not work. Inline images may not be\n displayed correctly. So, yeah, like I said, probably some\n kind of style or so cross-site scripting vulnerability that\n is some image attribute or such that is being exploited\n here in this particular attack. Also, published\n calendars might give you a 500 error. I mean, to address this\n permanently, we should receive a patch from Microsoft. Of\n course, only for currently supported versions of\n Microsoft Exchange. And in today's supply chain security\n news, we got news from HashiCorp that release keys\n used for Terraform and Vault have been stolen, putting\n respective users at risk of malicious updates. So\n apparently what happened, and I'm looking here at the Aikido\n blog, they have a pretty good write-up of this is that\n HashiCorp did publish some malicious dependencies that\n then enabled some malicious GitHub action workflows that\n then stole CI CD secrets. So a very common kind of attack in\n that sense that we have a supply chain issue. We have\n malicious libraries dependencies being installed\n that then trigger code and steal secrets. We have seen\n this now hundreds, thousands of times. And sadly, there's\n still no sort of great solution to prevent this. So\n the famous 7-zip algorithm comes kind of in two flavors.\n There is 7-zip, that's the original. And then there is P7\n -zip, an older port that's particularly used sort of in\n the Unix, Linux community. Well, it turns out that\n recently 7-zip has fixed a number of memory safety bugs,\n but they never really labeled them as security issues. So\n now P7-zip, after discovering this, has fixed those same\n vulnerabilities. Yet another reason why these silent\n security patches are risky in itself and probably shouldn't\n be performed like this. Well, and this is it for today. So\n thanks again for listening. Thanks for liking. Thanks for\n subscribing. And special thanks for any feedback. And\n talk to you again tomorrow. Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10206",
       "show": "stormcast",
@@ -4332,79 +4414,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10100",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Friday, September 18th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in\n Penetration Testing and Ethical Hacking. In diaries\n today, we have Jan analyze some interesting piece of\n malware that led him to an instance of loss of loader.\n What happened here was, first of all, a somewhat targeted\n email arriving. Luckily, the email was detected by anti\n -malware and also would have been blocked by, well, your\n usual DKM and SPF precautions, which the sender domain had\n enabled properly. But where it got interesting was when Jan\n actually analyzed the malware itself. And there are two\n components to the malware that are playing together. The\n first component is obfuscated JavaScript. And Jan does a\n great job in sort of showing how to de-obfuscate this\n JavaScript. And then some PowerShell is being called.\n But the JavaScript and the PowerShell are exchanging\n information via environment variables. So this certainly\n sort of throws a wrench into a lot of reverse engineering\n pipelines and such. Because first, you need to go through\n the JavaScript, which actually will then create an encryption\n key that is used to then decrypt part of the\n PowerShell. Well, yesterday I talked about tags and scans\n for a fairly obscure PBX control framework. Today we\n have news of a much more popular framework, the ISSABEL\n framework, which is used to control PBXs, basically phone\n systems, via web applications. Well, this particular\n framework contained a hard -coded JWT key, so basically\n the secret key being used to sign these JSON web tokens.\n With that key, it was possible to essentially bypass\n authentication. The result was that you could actually\n execute arbitrary code on any kind of asterisk server that\n was linked to an ISSABEL framework frontend. A patch\n has been submitted to this, but exploitation has already\n been observed in the wild by the Shadowserver Foundation.\n And one of my favorite things in security and defense, of\n course, is deception with honeypots, honey tokens, or,\n well, any number of decoys. CISA published an interesting\n document about using cyber decoys to strengthen detection\n and response. That's the title of the document. And what it\n essentially does is it sort of goes through the process that\n you should follow if you're planning to deploy decoys.\n Now, again, I'm a huge fan of this concept overall. The part\n that has often been missing is sort of an enterprise-wide\n framework, particularly for larger organizations, for\n enterprises, to deploy these kind of decoys. And there have\n been a number of products that try to do this. None of them,\n I think, really sort of took off. My personal opinion is\n always that one reason why decoys are often not deployed\n or then discontinued after they're being deployed is,\n well, two little false positives. You don't really\n see them working unless they actually get hit by an attack.\n But either way, if you're interested in decoys, if you\n want to sort of have a more structured process in\n deploying them, well, this document really has some nice\n ideas and sort of frameworks to actually follow. And we\n have another victim of the ever-increasing number of\n vulnerabilities. CISA decided to sunset its weekly\n vulnerability bulletin. This was a list basically of all\n vulnerabilities. And, well, that, of course, has become\n rather unwieldy lately. So what CISA is now saying is,\n well, they're no longer going to publish this. The final one\n will be on September 28th, so end of the month. And beyond\n that, they're referring to the more risk-based approaches\n like the known exploit list and other feats, of course,\n that CISA publishes to essentially identify\n vulnerabilities that matter. Interesting approach, of\n course, and I completely understand why a list of all\n these vulnerabilities may no longer really be all that\n feasible. Since, of course, we still have our at-risk\n newsletter, and we intend to continue to maintain that for\n now. We have sort of made some adjustments to it over the\n last year to, again, try to prioritize rank\n vulnerabilities better to sort of have the ones that matter\n sort of bubble more to the top. And Unbound fixed two\n heap-based buffer overflows in its software. One of them may\n lead to unauthenticated remote code execution. Both of these\n vulnerabilities are related to DNSSEC, and the first one that\n may lead to remote code execution is one of those\n decompression issues where you have these compressed records.\n If they're pointing to themselves, you actually can\n end up with an overly large record that then fills the\n buffer. Sounds a little bit similar to like an older\n Microsoft DNS vulnerability that was like in a SICK\n record. I think not the DNSSEC, but sort of a\n precursor record. So maybe a little bit related to that.\n Either way, try to get this patched. Unbound is a DNS\n resolver often used sort of in small gateways and such. So\n IoT-style devices. That's where you often find Unbound.\n As a result, some of these devices don't always have\n strong protections against the exploitation of buffer\n overflows like address space, random layouts, and things\n like this. So that's why you really want to patch this and\n make sure that you are up to date, that your firmware for\n your router is up to date. Well, and that's it for today.\n Thanks for listening. Thanks for liking. Thanks for\n recommending. Thanks for subscribing. Next week, I'll\n be in Vegas at our science conference. I'll be teaching\n our Defending Web Application class. Actually, completely\n newly redone version of that class. So hope to see some of\n you there. I'll have plenty of stickers with me. Also spread\n some of them around. And we'll, as always, talk to you\n again on Monday. Bye. overall Thank you.\n Bye. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10098",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10098",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10098.mp3",
-      "title": "SANS Stormcast Thursday, September 17th, 2026: Hospitality Scans; Cisco, Acronis, and Pixel 0-Day; Dynamic Incident Response",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Thursday, September 17th, 2026: Hospitality Scans; Cisco, Acronis, and Pixel 0-Day; Dynamic Incident Response",
-      "show_notes": [
-        {
-          "heading": "Scans Targeting Hospitality Applications",
-          "links": [
-            "https://isc.sans.edu/diary/Scans%20Targeting%20Hospitality%20Applications/33344"
-          ]
-        },
-        {
-          "heading": "Cisco Identity Services Engine Authentication Bypass Vulnerability CVE-2026-76460",
-          "links": [
-            "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-ISE-ABP-VNSW7Tn5"
-          ]
-        },
-        {
-          "heading": "Acronis Local privilege escalation due to insecure file permissions CVE-2026-87886",
-          "links": [
-            "https://security-advisory.acronis.com/advisories/SEC-10986"
-          ]
-        },
-        {
-          "heading": "Pixel Update Bulletin September 2026",
-          "links": [
-            "https://source.android.com/docs/security/bulletin/pixel/2026/2026-09-01"
-          ]
-        },
-        {
-          "heading": "Dynamic Incident Response (Free E-Book)",
-          "links": [
-            "https://dynamicincidentresponse.com"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-17T02:00:03+00:00",
-      "duration_seconds": 384,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10098.mp3",
-      "audio_length_bytes": 5378911,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10098",
-      "categories": [
-        "dynamic",
-        "incided",
-        "response",
-        "ir",
-        "pixel",
-        "google",
-        "update",
-        "patch",
-        "0-day",
-        "acronis",
-        "plex",
-        "cpanel",
-        "cisco",
-        "hospitality"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10098",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Thursday, September 17, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in Cyber\n Defense Operations. The last couple days our honeypots got\n hit with a set of requests all coming from the same source\n that indicate a little bit more coordinated but very odd\n attack that targets the hospitality industry. So\n hotels and the like. There's also sort of a little bit\n focus on PBX, so phone systems. The URL that sort of\n made it stick out to me is for a product called PBX in a\n flash hospitality management system. Doesn't really look\n like much like a product when you look at the GitHub repo\n last update about 14 years ago. I think 10 years ago the\n license was updated but none of the code and the code looks\n maybe more like a proof of concept or such because it\n doesn't do any kind of input validation. So lots of SQL\n injection, pretty much any SQL statement in the code base\n that I sort of looked at was suffering from SQL injection.\n I also don't really see any authentication or access\n control in this product. But the intent of the product is\n to help you basically manage PBXs for hotels. There are a\n couple other URLs that are sort of a little bit related\n like UCP and HMS and well slash hotel. Also some more\n standard admin URLs that are being probed by this\n particular actor. What's also unique is the user agent\n phares-sorter. Haven't really seen that one before either.\n So I think right now it's really just odd and sort of\n caught my curiosity. So if anybody has any details about\n these attacks, maybe any insight into what products may\n actually be attacked here. There was also a bug report or\n vulnerability report, I should say, for this PBX in a flash\n product that dated from July. So maybe that sort of got them\n to scan for it. They really don't know. So if you have any\n ideas, please help me out. And Cisco today released an\n advisory alerting its customers that they patched a\n CVSS score 10 vulnerability in the Cisco identity services\n engine. It's an authentication bypass vulnerability. In this\n particular case, the API is not checking all of its\n endpoints, which is a very common problem, of course,\n with APIs. We have had issues like this with Cisco before.\n The identity service engine, as the name implies, it's used\n to essentially manage access to your network devices. So a\n vulnerability here could have far-reaching impact. And that\n also probably justifies the CVSS score of 10. This\n vulnerability has already been exploited. So that makes it\n even worse. As always, don't expose these APIs to the\n public and assume compromise. At this point, Cisco has added\n some indicators of compromise and ways to verify if you were\n attacked to its bulletin. And Acronis, the maker of backup\n software recently published an update fixing some\n vulnerabilities. One of these vulnerabilities is now being\n exploited in the wild. It's a privilege escalation\n vulnerability in their plugin for cPanel and Blesk.\n Privilege escalation vulnerabilities are usually\n not at the top of the list. And I often don't even mention\n them here. But in particular, with cPanel and Blesk, that's\n sort of the systems that you're using to administer\n sort of shared systems that customers may have access to.\n So privilege escalation is certainly a problem for a\n product like this, in particular, if it's already\n being exploited. So make sure you update the updates were\n released five days ago. Well, today's really one of those\n zero days, we do have another one this time in Google's\n Pixel phones. Google did publish its Pixel update\n bulletin for September today. And this update does include a\n fix for their modem code that does prevent an elevation of\n privilege of vulnerability. This includes also the\n September Android updates that were published last week. But\n always a week later, we get then the Pixel specific\n version, which of course does include some of the more\n hardware specific patches like vulnerabilities in the modems\n and other sort of specific hardware devices. Well, if\n you're in instant response, there is a great new free\n ebook that Josh Wright published for SANS. Josh, if\n you're not familiar with him, a great person and great\n instant responses. He's also responsible for our SEC 504\n class that deals a lot with some of the instant response\n aspects. But this particular ebook also introduces some of\n the more modern concepts when it comes to instant response.\n Very well done. And lots of great things that you have\n here. Also lots of contributions from the\n community in this book. So take a look. It's free and the\n link will be in the show notes. Well, and this is it\n for today. So thanks for listening. Thanks for liking.\n Thanks for recommending this podcast and talk to you again\n tomorrow. Bye.",
       "transcript_checked": true
     }
   ]

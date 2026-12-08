@@ -2,6 +2,88 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10208",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10208",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10208.mp3",
+      "title": "Agentic AI Attacks; Exchange 0-Day; Stolen HashiCorp Keys; p7zip Vulnerabilities (Dec 08th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Agentic AI Attacks; Exchange 0-Day; Stolen HashiCorp Keys; p7zip Vulnerabilities (Dec 08th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes discusses Kevin Tackett's ISC diary on why agentic AI attacks are mostly the same old attacks done faster, the exploited Exchange Server zero-day CVE-2026-145693 in Outlook Web Access, the stolen HashiCorp release keys, and six memory-safety bugs in the p7zip port of 7-Zip.",
+          "links": []
+        },
+        {
+          "heading": "One Does Not Simply Panic About Agentic AI",
+          "links": []
+        },
+        {
+          "heading": "In his diary, Kevin Tackett argues that attacks assisted by agentic AI systems are not fundamentally different from the attacks we have always seen; they mostly automate recon, enumeration and testing known weaknesses, just faster and noisier, so defenders should know their network better than the attacker. He focuses on SaaS products that employees sign up for without approval and recommends using certificate transparency logs and other open-source OSINT tools to inventory external assets, including SaaS tenants, and assign them owners.",
+          "links": [
+            "https://isc.sans.edu/diary/33582"
+          ]
+        },
+        {
+          "heading": "Exchange Server December 2026 0-Day vulnerability CVE-2026-145693",
+          "links": []
+        },
+        {
+          "heading": "Microsoft disclosed CVE-2026-145693, a cross-site scripting (XSS) vulnerability in Outlook Web Access that is being exploited: an attacker sends a crafted email, and if the user opens it in OWA and certain interaction conditions are met, arbitrary JavaScript runs in the browser. There is no permanent patch yet; the mitigation is the same as for CVE-2026-42897 (May 2026) and is applied by the Exchange Emergency Mitigation Service or the EOMT script, but it can break OWA Print Calendar, inline images and published calendars.",
+          "links": [
+            "https://techcommunity.microsoft.com/blog/exchange/addressing-the-exchange-server-december-2026-vulnerability-cve-2026-145693/4579588"
+          ]
+        },
+        {
+          "heading": "Stolen HashiCorp release keys",
+          "links": []
+        },
+        {
+          "heading": "Aikido reports that on December 5 two HashiCorp bot accounts pushed branches with secret-stealing GitHub Actions workflows and Go tests to 12 hashicorp repositories, and CI/CD credentials, including release and signing-service keys, left at least six of them (Vault, Packer, the developer portal and the AWS, Google and Azure Terraform providers). No malicious code was found in any default or release branch or release, but until HashiCorp confirms the exposed credentials are rotated, Aikido advises users to pin versions and avoid automatic upgrades.",
+          "links": [
+            "https://www.aikido.dev/blog/stolen-hashicorp-release-keys-users-at-risk",
+            "https://www.bleepingcomputer.com/news/security/hashicorp-github-breach-exposes-keys-used-to-publish-software/"
+          ]
+        },
+        {
+          "heading": "p7zip Memory Safety Bugs CVE-2026-138296, CVE-2026-139947 to CVE-2026-139951",
+          "links": []
+        },
+        {
+          "heading": "Researcher Sujit Jaunjal reports that 7-Zip silently fixed six memory-safety bugs over the years without advisories or CVEs, but the Unix port p7zip 16.02, which several distributions still ship, and the p7zip-project fork's 17.x releases never received those fixes. VulnCheck assigned a CVE to each bug, including heap buffer overflows in the SquashFS and Qcow handlers; the post attaches backport patches for p7zip, and current 7-Zip (24.05 and later) is not affected.",
+          "links": [
+            "https://seclists.org/oss-sec/2026/q4/1022"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-08T02:00:02+00:00",
+      "duration_seconds": 419,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10208.mp3",
+      "audio_length_bytes": 5886317,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10208",
+      "categories": [
+        "agentic ai",
+        "exchange server",
+        "cve-2026-145693",
+        "0-day",
+        "hashicorp",
+        "release keys",
+        "github actions",
+        "p7zip"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10208",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Tuesday, December 8, 2026\n edition of the SANS and Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in\n Cybersecurity Engineering. Today's diary comes from Kevin\n Tackett and well, this diary covers a real current topic\n that I hear a lot of talk about. That's how you deal\n with all of these attacks that are coming from agentic AI\n systems or probably better described that are assisted by\n agentic AI systems. Well, what Kevin states here and I fully\n agree with this is that these attacks are actually not that\n different in the sense they still run the same attacks as\n attackers have always run. In so far, one of the big\n advantages that you have is that you should know your\n network better than the attacker. The attacker first\n has to essentially waste a lot of time and create a lot of\n noise just trying to enumerate and explore your network. Now,\n Kevin is focusing here on one part that's particularly\n difficult and that's all of these software as a service\n products that your employees may be signing up for without\n going through any kind of proper approval. Often they're\n cheap enough where it's just not worth the headache to go\n through the procurement process. Now, something that\n Kevin doesn't mention here, which I think should be\n mentioned, is that maybe your procurement processes are too\n complex, if that's the case, for these relatively small\n amounts. And sometimes it's better to know what people are\n doing than just focus sort of on controlling the budget\n here. But there are a couple of good insights into how to\n find these services. One I like is certificate transparency\n lists. If there is a hostname associated with your\n organization that receives a publicly usable TLS\n certificate, well, it should show up in the certificate\n transparency lists. And I think that's always a great\n thing to look at and keep a tab on. Also, just to make\n sure that there are no bad certificates being issued. And\n imagine that we do have a new vulnerability in Microsoft\n Exchange Server. That is currently being exploited. And\n there is no sort of official permanent patch available for\n this yet. Now, in order to exploit the vulnerability, an\n attacker has to, of course, send a crafted email. And the\n victim must then open this email in Outlook Web Access.\n And certain conditions have to be met. So certain\n interactions have to happen. So apparently some kind of\n cross-site scripting vulnerability does involve\n JavaScript that can then be executed. I assume that it's\n some kind of mouse over or such. So the user probably has\n to move the mouse over a particular part of the email\n in order to trigger the exploit JavaScript here. One\n interesting side note here from Microsoft is that the\n mitigation for this December 2026 vulnerability, as they're\n calling it, is exactly the same as the one for the May\n 2026 vulnerability. So you can just re-enable that\n mitigation again. Maybe you still have it in place. Then,\n of course, you are all set. They also released a script\n with the Exchange Emergency Mitigation Service. So that's\n also an option that you have available to you. They do\n describe a little bit more what you can do here in order\n to mitigate this vulnerability. Again, this is\n not a patch, just a mitigation. Also, if you apply\n this mitigation, well, Outlook Web Access, print calendar\n functionality may not work. Inline images may not be\n displayed correctly. So, yeah, like I said, probably some\n kind of style or so cross-site scripting vulnerability that\n is some image attribute or such that is being exploited\n here in this particular attack. Also, published\n calendars might give you a 500 error. I mean, to address this\n permanently, we should receive a patch from Microsoft. Of\n course, only for currently supported versions of\n Microsoft Exchange. And in today's supply chain security\n news, we got news from HashiCorp that release keys\n used for Terraform and Vault have been stolen, putting\n respective users at risk of malicious updates. So\n apparently what happened, and I'm looking here at the Aikido\n blog, they have a pretty good write-up of this is that\n HashiCorp did publish some malicious dependencies that\n then enabled some malicious GitHub action workflows that\n then stole CI CD secrets. So a very common kind of attack in\n that sense that we have a supply chain issue. We have\n malicious libraries dependencies being installed\n that then trigger code and steal secrets. We have seen\n this now hundreds, thousands of times. And sadly, there's\n still no sort of great solution to prevent this. So\n the famous 7-zip algorithm comes kind of in two flavors.\n There is 7-zip, that's the original. And then there is P7\n -zip, an older port that's particularly used sort of in\n the Unix, Linux community. Well, it turns out that\n recently 7-zip has fixed a number of memory safety bugs,\n but they never really labeled them as security issues. So\n now P7-zip, after discovering this, has fixed those same\n vulnerabilities. Yet another reason why these silent\n security patches are risky in itself and probably shouldn't\n be performed like this. Well, and this is it for today. So\n thanks again for listening. Thanks for liking. Thanks for\n subscribing. And special thanks for any feedback. And\n talk to you again tomorrow. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10206",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
