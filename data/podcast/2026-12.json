@@ -2,6 +2,77 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10210",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10210",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10210.mp3",
+      "title": "Microsoft Patch Tuesday; IIS2Bleed HTTP.sys Memory Leak; Linux TCP Port Hijack (Dec 09th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Microsoft Patch Tuesday; IIS2Bleed HTTP.sys Memory Leak; Linux TCP Port Hijack (Dec 09th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes reviews Microsoft's December 2026 Patch Tuesday with 1,329 fixes, the IIS2Bleed (CVE-2026-145705) memory leak in Windows HTTP.sys that can expose web.config on IIS, and a patched Linux kernel bug (CVE-2026-143532) that lets any local user hijack another program's TCP port.",
+          "links": []
+        },
+        {
+          "heading": "Microsoft December 2026 Patch Tuesday",
+          "links": []
+        },
+        {
+          "heading": "Microsoft released patches for 1,329 vulnerabilities, 107 of them critical, in line with the recent run of Patch Tuesday releases exceeding 1,000 fixes; two vulnerabilities are already being exploited and two others were made public but not yet exploited. The exploited ones are the Outlook Web Access (OWA) cross-site scripting (XSS) vulnerability Johannes mentioned yesterday, which now has a patch, and an Azure API Management elevation-of-privilege vulnerability that was fixed about two weeks ago but still requires customers to rotate potentially leaked API keys; Johannes also flags many critical Exchange Server and Microsoft Office vulnerabilities and around 30 Hyper-V vulnerabilities, many of them critical.",
+          "links": [
+            "https://dshield.org/diary/Microsoft%20Patch%20Tuesday%3A%20December%202026/33588"
+          ]
+        },
+        {
+          "heading": "IIS2Bleed Vulnerability (CVE-2026-145705)",
+          "links": []
+        },
+        {
+          "heading": "IIS2Bleed is a memory leak in the Windows HTTP.sys driver under Microsoft Internet Information Services (IIS): by requesting a public file, then web.config by its 8.3 short name (WEB~1.CON), and then the public file again with an HTTP/2 range header, an unauthenticated attacker can read past the end of the cached file and obtain web.config, including the ASP.NET machine keys that can be used for remote code execution. Microsoft's December 8 updates fix it; until then, disabling HTTP/2 may help, and HTTP/3 can be used as an alternative to HTTP/2 for the attack.",
+          "links": [
+            "https://iis2bleed.com/"
+          ]
+        },
+        {
+          "heading": "TCP: hijacking another user's port through a bind shortcut (CVE-2026-143532)",
+          "links": []
+        },
+        {
+          "heading": "A patched Linux kernel bug lets any unprivileged local user listen on a TCP port that another program is already listening on and intercept its new connections, without needing packet-capture capabilities or root. It only works when the victim service listens on IPv4 only: the attacker first binds an IPv6-only socket on the port, and because the responses are cached, a follow-up dual-stack bind is not distinguished from it.",
+          "links": [
+            "https://agus.red/writeups/tcp-port-hijack/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-09T02:00:02+00:00",
+      "duration_seconds": 667,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10210.mp3",
+      "audio_length_bytes": 9349761,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10210",
+      "categories": [
+        "microsoft",
+        "patch tuesday",
+        "iis",
+        "iis2bleed",
+        "cve-2026-145705",
+        "http.sys",
+        "linux",
+        "tcp port hijack"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10210",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Wednesday, December 9th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode was brought to you by\n the SANS.edu Graduate Certificate Program in\n Incident Response. Well, of course, today we have to start\n with Microsoft's Patch Tuesday. Microsoft did release\n patches for 1,329 vulnerabilities. So that's in\n line with the last couple of Patch Tuesdays where we got\n like a thousand plus vulnerabilities. Out of these,\n 107 are marked as critical. Two of the vulnerabilities are\n already being exploited and then we have two others where\n the vulnerability was made public, but they have not been\n exploited yet. So aside from these big numbers, well, let's\n sort of wrap our heads a little bit around what's\n important here. There's one vulnerability I'm actually\n going to cover in a second story because I think it's\n important enough. And this is a memory leak in IIS that can\n leak secret data, in particular your web.config\n file. Now, the two already exploited vulnerability. There\n is one that I mentioned yesterday and that's the\n Outlook Web Access Cross-Site Scripting vulnerability. Yes,\n we got a patch for it now. So that's pretty quick from\n Microsoft to push that out here. I've seen a couple\n different write-ups where some people say, hey, this\n vulnerability was actually not patched, but best I can tell\n from looking at Microsoft's advisory here for this\n particular vulnerability. Yes, this is the same\n vulnerability. Now, there's also an already exploited\n Azure API management elevation of privilege vulnerability. I\n was a little bit surprised why this one wasn't marked as no\n customer action required. Microsoft actually patched\n this vulnerability back about two weeks ago or so I think is\n when this was originally released. Well, the problem\n here in that space of the customer action comes in. This\n vulnerability may have leaked API keys. So as a customer,\n you still have to rotate those potentially affected keys. And\n that's of course, the tricky part here. Now, a couple\n others of groups of vulnerabilities that are, I\n think, noteworthy. We do have a lot of critical\n vulnerabilities in Microsoft Exchange Server. So that kind\n of continues that trend that we have where the Exchange\n Server being sort of a focus here. Microsoft Office\n vulnerabilities. We always had a lot of Office\n vulnerabilities and now we have even more of them. So I\n think that's about proportional kind of what we\n see here in growth. Now, the one system here that I think\n really sort of sticks out to me at least a bit here is\n Hyper-V. We got around 30 different vulnerabilities that\n are being addressed in Hyper-V. It's a little bit hard to\n count them all. That's why I say about 30. Many of them are\n critical. So Hyper-V users, take a look at them.\n Exploitability there is a little bit iffy. You know, how\n you, what you actually have to do to reach those\n vulnerabilities. But just the sheer number and that pretty\n much all of them are critical is certainly something to keep\n in mind here. But given the large number of\n vulnerabilities, I really wouldn't sort of get hung up\n on individual vulnerabilities too much. This IIS\n vulnerability that I'm going to talk about next is probably\n the one that I would really, really prioritize. The rest,\n let's just roll them out as fast as you can. Don't waste\n time just in meetings trying to figure out what needs\n patching, what doesn't need patching, how to prioritize\n them. Roll them out. Yeah, that's really the only thing\n you can do here to get done with this by the time the next\n Patch Tuesday comes around. So what about this IIS\n vulnerability? IIS2Bleed is of the name attached to it. I\n think they should have called, just call it IISbleed\n little bit. No point really in doing that stupid tool in\n there. But then again, it's their vulnerability. So they\n get to misname it. Like I said, it's roughly\n straightforward to exploit. It does require that your web\n server does accept HTTP 1.1 and HTTP/2 requests. HTTP/3 can be\n used as an alternative to HTTP/2. So how do you exploit it?\n Well, that's sort of where it gets interesting. You first\n access a file that you have access to. In the example\n here, you use like a logo.png. Doesn't really matter what\n file it is. It just has to be one that you can access. And\n you do that twice. So you download that file twice.\n Next, you access a file that you would like to access. But\n you're not using the normal name for the file. You're\n using the 8.3 short name. Remember, you know, back in\n the good old days when file names were eight characters\n long and they had three character extensions. Well,\n for web.config, the 8.3 name is web-1.con. So you're\n requesting this twice. You will not see the file. You'll\n get a 404 error. But what happens in the background is\n that this, the content of this file is actually loaded into\n the cache of the web server. So next, you're going back to\n and again, access a file that you do have access to. Like\n here again, that logo.png. And you're using a range header.\n And you basically set the first range to start at the\n end of the file. And that basically gives an access to\n that memory that was sort of loaded at the end of past the\n file that you're actually trying to hit here, that logo\n .png. And that now may contain web.config. I have to play a\n little bit with this and see how exploitable this is on a\n busy or not so busy web server to see the impact. But\n essentially what this allows you is access any file that\n you otherwise wouldn't have access to. So that's a super\n critical vulnerability. In particular, once you start\n talking about web.config, then you get those famous machine\n keys. Those machine keys then allow you to spoof the .NET\n objects. And well, with that, you actually could get\n arbitrary code execution. So interesting vulnerability.\n Definitely one that's worth paying attention to. So if\n you're running IIS, this is simple enough, you know, with\n basically five curl requests, you can check if you are\n vulnerable or not for this particular vulnerability. We\n definitely try this out. And yes, if you're vulnerable,\n patch quickly. Disabling HTTP/2 may help here. I really hate\n to recommend this because there are all these other\n problems you have with HTTP 1 .1. Maybe only keeping HTTP/2 may\n help here. So those are a couple of things that you may\n want to play with and see if that's a valid mitigation for\n this. And again, I'll link to the complete blog post\n disclosing this vulnerability, which has, of course, a ton\n more additional detail regarding mitigations and\n such. And then we got an interesting patched\n vulnerability in the Linux kernel. This vulnerability is\n a privilege escalation vulnerability, but still kind\n of interesting in my opinion. It allows any user on a system\n to intercept traffic to any server on the system without\n having any elevated privileges. So yes, you know,\n you could start a packet sniffer on the system, but\n that typically requires that you have the capability to\n actually capture traffic or that you are root on the\n system. Well, here, none of this is required. It's a real\n interesting vulnerability. So when a server binds to a\n particular port, that port is now reserved. If you're trying\n to set up another server on that port, well, that request\n gets rejected pretty much no matter what kind of user you\n are. So what happens here is this only works if the victim\n service is only listening on IPv4. The attacker then is\n attempting to listen on IPv6 only. And that, of course,\n works. IPv6, IPv4 are completely different. You\n don't need a working IPv6 network for this. You just\n need a kernel that does have IPv6 enabled, which is the\n default on Linux and pretty much all operating systems\n these days. So let's say that the legitimate web server\n listens on port 8000 IPv4 only. The attacker checks,\n hey, you know, is port 8000 IPv6 available? And of course,\n the answer is yes. These responses are cached. And what\n the attacker tries next is, well, let's now try IPv4 and\n or IPv6, including IPv4 on port 8000. And this request\n was not distinguished from the first request looking for IPv6\n only. And as a result, the attacker is now able to also\n listen on port 8000 IPv4, which the legitimate service\n listens on and is able to intercept any request coming\n in. Interesting vulnerability. Yes, it has been patched. And\n yes, it only affects you if you have services listening\n only on IPv4. Now, a lot of web servers sometimes have\n separate listeners on IPv4, IPv6. So there's certainly\n some cases where this is exploitable. And for more\n details, again, refer to the write up that's linked in the\n show notes. Well, and that's it for today. So thanks again\n for listening. Thanks for liking. Thanks for\n recommending this podcast. And special thanks, as always, for\n any feedback. And talk to you again tomorrow. Bye. Bye. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10208",
       "show": "stormcast",
       "show_name": "SANS Stormcast",

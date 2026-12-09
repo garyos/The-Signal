@@ -1,6 +1,77 @@
 {
-  "fetched_at": "2026-12-08T21:03:51.288010+00:00",
+  "fetched_at": "2026-12-09T15:49:54.725195+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10210",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10210",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10210.mp3",
+      "title": "Microsoft Patch Tuesday; IIS2Bleed HTTP.sys Memory Leak; Linux TCP Port Hijack (Dec 09th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Microsoft Patch Tuesday; IIS2Bleed HTTP.sys Memory Leak; Linux TCP Port Hijack (Dec 09th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes reviews Microsoft's December 2026 Patch Tuesday with 1,329 fixes, the IIS2Bleed (CVE-2026-145705) memory leak in Windows HTTP.sys that can expose web.config on IIS, and a patched Linux kernel bug (CVE-2026-143532) that lets any local user hijack another program's TCP port.",
+          "links": []
+        },
+        {
+          "heading": "Microsoft December 2026 Patch Tuesday",
+          "links": []
+        },
+        {
+          "heading": "Microsoft released patches for 1,329 vulnerabilities, 107 of them critical, in line with the recent run of Patch Tuesday releases exceeding 1,000 fixes; two vulnerabilities are already being exploited and two others were made public but not yet exploited. The exploited ones are the Outlook Web Access (OWA) cross-site scripting (XSS) vulnerability Johannes mentioned yesterday, which now has a patch, and an Azure API Management elevation-of-privilege vulnerability that was fixed about two weeks ago but still requires customers to rotate potentially leaked API keys; Johannes also flags many critical Exchange Server and Microsoft Office vulnerabilities and around 30 Hyper-V vulnerabilities, many of them critical.",
+          "links": [
+            "https://dshield.org/diary/Microsoft%20Patch%20Tuesday%3A%20December%202026/33588"
+          ]
+        },
+        {
+          "heading": "IIS2Bleed Vulnerability (CVE-2026-145705)",
+          "links": []
+        },
+        {
+          "heading": "IIS2Bleed is a memory leak in the Windows HTTP.sys driver under Microsoft Internet Information Services (IIS): by requesting a public file, then web.config by its 8.3 short name (WEB~1.CON), and then the public file again with an HTTP/2 range header, an unauthenticated attacker can read past the end of the cached file and obtain web.config, including the ASP.NET machine keys that can be used for remote code execution. Microsoft's December 8 updates fix it; until then, disabling HTTP/2 may help, and HTTP/3 can be used as an alternative to HTTP/2 for the attack.",
+          "links": [
+            "https://iis2bleed.com/"
+          ]
+        },
+        {
+          "heading": "TCP: hijacking another user's port through a bind shortcut (CVE-2026-143532)",
+          "links": []
+        },
+        {
+          "heading": "A patched Linux kernel bug lets any unprivileged local user listen on a TCP port that another program is already listening on and intercept its new connections, without needing packet-capture capabilities or root. It only works when the victim service listens on IPv4 only: the attacker first binds an IPv6-only socket on the port, and because the responses are cached, a follow-up dual-stack bind is not distinguished from it.",
+          "links": [
+            "https://agus.red/writeups/tcp-port-hijack/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-09T02:00:02+00:00",
+      "duration_seconds": 667,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10210.mp3",
+      "audio_length_bytes": 9349761,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10210",
+      "categories": [
+        "microsoft",
+        "patch tuesday",
+        "iis",
+        "iis2bleed",
+        "cve-2026-145705",
+        "http.sys",
+        "linux",
+        "tcp port hijack"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10210",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Wednesday, December 9th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode was brought to you by\n the SANS.edu Graduate Certificate Program in\n Incident Response. Well, of course, today we have to start\n with Microsoft's Patch Tuesday. Microsoft did release\n patches for 1,329 vulnerabilities. So that's in\n line with the last couple of Patch Tuesdays where we got\n like a thousand plus vulnerabilities. Out of these,\n 107 are marked as critical. Two of the vulnerabilities are\n already being exploited and then we have two others where\n the vulnerability was made public, but they have not been\n exploited yet. So aside from these big numbers, well, let's\n sort of wrap our heads a little bit around what's\n important here. There's one vulnerability I'm actually\n going to cover in a second story because I think it's\n important enough. And this is a memory leak in IIS that can\n leak secret data, in particular your web.config\n file. Now, the two already exploited vulnerability. There\n is one that I mentioned yesterday and that's the\n Outlook Web Access Cross-Site Scripting vulnerability. Yes,\n we got a patch for it now. So that's pretty quick from\n Microsoft to push that out here. I've seen a couple\n different write-ups where some people say, hey, this\n vulnerability was actually not patched, but best I can tell\n from looking at Microsoft's advisory here for this\n particular vulnerability. Yes, this is the same\n vulnerability. Now, there's also an already exploited\n Azure API management elevation of privilege vulnerability. I\n was a little bit surprised why this one wasn't marked as no\n customer action required. Microsoft actually patched\n this vulnerability back about two weeks ago or so I think is\n when this was originally released. Well, the problem\n here in that space of the customer action comes in. This\n vulnerability may have leaked API keys. So as a customer,\n you still have to rotate those potentially affected keys. And\n that's of course, the tricky part here. Now, a couple\n others of groups of vulnerabilities that are, I\n think, noteworthy. We do have a lot of critical\n vulnerabilities in Microsoft Exchange Server. So that kind\n of continues that trend that we have where the Exchange\n Server being sort of a focus here. Microsoft Office\n vulnerabilities. We always had a lot of Office\n vulnerabilities and now we have even more of them. So I\n think that's about proportional kind of what we\n see here in growth. Now, the one system here that I think\n really sort of sticks out to me at least a bit here is\n Hyper-V. We got around 30 different vulnerabilities that\n are being addressed in Hyper-V. It's a little bit hard to\n count them all. That's why I say about 30. Many of them are\n critical. So Hyper-V users, take a look at them.\n Exploitability there is a little bit iffy. You know, how\n you, what you actually have to do to reach those\n vulnerabilities. But just the sheer number and that pretty\n much all of them are critical is certainly something to keep\n in mind here. But given the large number of\n vulnerabilities, I really wouldn't sort of get hung up\n on individual vulnerabilities too much. This IIS\n vulnerability that I'm going to talk about next is probably\n the one that I would really, really prioritize. The rest,\n let's just roll them out as fast as you can. Don't waste\n time just in meetings trying to figure out what needs\n patching, what doesn't need patching, how to prioritize\n them. Roll them out. Yeah, that's really the only thing\n you can do here to get done with this by the time the next\n Patch Tuesday comes around. So what about this IIS\n vulnerability? IIS2Bleed is of the name attached to it. I\n think they should have called, just call it IISbleed\n little bit. No point really in doing that stupid tool in\n there. But then again, it's their vulnerability. So they\n get to misname it. Like I said, it's roughly\n straightforward to exploit. It does require that your web\n server does accept HTTP 1.1 and HTTP/2 requests. HTTP/3 can be\n used as an alternative to HTTP/2. So how do you exploit it?\n Well, that's sort of where it gets interesting. You first\n access a file that you have access to. In the example\n here, you use like a logo.png. Doesn't really matter what\n file it is. It just has to be one that you can access. And\n you do that twice. So you download that file twice.\n Next, you access a file that you would like to access. But\n you're not using the normal name for the file. You're\n using the 8.3 short name. Remember, you know, back in\n the good old days when file names were eight characters\n long and they had three character extensions. Well,\n for web.config, the 8.3 name is web-1.con. So you're\n requesting this twice. You will not see the file. You'll\n get a 404 error. But what happens in the background is\n that this, the content of this file is actually loaded into\n the cache of the web server. So next, you're going back to\n and again, access a file that you do have access to. Like\n here again, that logo.png. And you're using a range header.\n And you basically set the first range to start at the\n end of the file. And that basically gives an access to\n that memory that was sort of loaded at the end of past the\n file that you're actually trying to hit here, that logo\n .png. And that now may contain web.config. I have to play a\n little bit with this and see how exploitable this is on a\n busy or not so busy web server to see the impact. But\n essentially what this allows you is access any file that\n you otherwise wouldn't have access to. So that's a super\n critical vulnerability. In particular, once you start\n talking about web.config, then you get those famous machine\n keys. Those machine keys then allow you to spoof the .NET\n objects. And well, with that, you actually could get\n arbitrary code execution. So interesting vulnerability.\n Definitely one that's worth paying attention to. So if\n you're running IIS, this is simple enough, you know, with\n basically five curl requests, you can check if you are\n vulnerable or not for this particular vulnerability. We\n definitely try this out. And yes, if you're vulnerable,\n patch quickly. Disabling HTTP/2 may help here. I really hate\n to recommend this because there are all these other\n problems you have with HTTP 1 .1. Maybe only keeping HTTP/2 may\n help here. So those are a couple of things that you may\n want to play with and see if that's a valid mitigation for\n this. And again, I'll link to the complete blog post\n disclosing this vulnerability, which has, of course, a ton\n more additional detail regarding mitigations and\n such. And then we got an interesting patched\n vulnerability in the Linux kernel. This vulnerability is\n a privilege escalation vulnerability, but still kind\n of interesting in my opinion. It allows any user on a system\n to intercept traffic to any server on the system without\n having any elevated privileges. So yes, you know,\n you could start a packet sniffer on the system, but\n that typically requires that you have the capability to\n actually capture traffic or that you are root on the\n system. Well, here, none of this is required. It's a real\n interesting vulnerability. So when a server binds to a\n particular port, that port is now reserved. If you're trying\n to set up another server on that port, well, that request\n gets rejected pretty much no matter what kind of user you\n are. So what happens here is this only works if the victim\n service is only listening on IPv4. The attacker then is\n attempting to listen on IPv6 only. And that, of course,\n works. IPv6, IPv4 are completely different. You\n don't need a working IPv6 network for this. You just\n need a kernel that does have IPv6 enabled, which is the\n default on Linux and pretty much all operating systems\n these days. So let's say that the legitimate web server\n listens on port 8000 IPv4 only. The attacker checks,\n hey, you know, is port 8000 IPv6 available? And of course,\n the answer is yes. These responses are cached. And what\n the attacker tries next is, well, let's now try IPv4 and\n or IPv6, including IPv4 on port 8000. And this request\n was not distinguished from the first request looking for IPv6\n only. And as a result, the attacker is now able to also\n listen on port 8000 IPv4, which the legitimate service\n listens on and is able to intercept any request coming\n in. Interesting vulnerability. Yes, it has been patched. And\n yes, it only affects you if you have services listening\n only on IPv4. Now, a lot of web servers sometimes have\n separate listeners on IPv4, IPv6. So there's certainly\n some cases where this is exploitable. And for more\n details, again, refer to the write up that's linked in the\n show notes. Well, and that's it for today. So thanks again\n for listening. Thanks for liking. Thanks for\n recommending this podcast. And special thanks, as always, for\n any feedback. And talk to you again tomorrow. Bye. Bye. Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10208",
       "show": "stormcast",
@@ -4347,73 +4418,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10102",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Monday, September 21st, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from Las\n Vegas, Nevada. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in\n Industrial Control System Security. In last Friday's\n diary, Xavier took a look at a quite new HTTP method and\n that's the query method. This method was introduced to solve\n a problem with REST APIs. In REST APIs, requests that do\n not make any changes but just request data are supposed to\n be GET requests. They're often referred to as SAVE requests\n because well they don't make any changes. However, GET\n queries, well they must not contain a body limiting about\n the data that you can submit with the request. Like if you\n have a more complex query string, it may not fit. There\n is no actually official upper limit to how long a URL can be\n but many browsers cab it at like four to eight kilobytes,\n which sounds big but again if you want to do something more\n complex may not be sufficient. So, what he came up with was\n the query method. It's essentially a GET method but\n allowing for a body and what Xavier is going over here is\n well how is it supported by different browsers, different\n clients and also middleware which of course these middle\n boxes are often being used for security tasks. So, Xavier for\n example enumerates which ones just outright block them or\n just allow them unchecked. The other issue here is that is\n the reason also that well now the body actually matters and\n for example well query can be cached. That's explicitly\n allowed in the standard but many proxies when they're\n caching they only consider the URL and the headers. So, they\n may not consider the body which of course could lead to\n cache poisoning. Well, Xavier has a nice little table there\n summarizing all the results so if you are working with rest\n apis and consider implementing some apis that take advantage\n of the query method definitely take a look. I'm not often\n talking about container escapes but a new docker\n escape exploit in docker on the mac is interesting for how\n easy it is to exploit. To start out with the attacker\n opens a file with the same name of a file that actually\n exists on the host and the attacker keeps the file open\n that's important here. Now the file is also located inside a\n directory that the attacker created as well on the host.\n So, really the only thing the attacker needs to do is create\n those two files the directory and the file and then the\n attacker deletes the file but because the file is still held\n open the node id will continue to persist. Next the attacker\n deletes the folder that contained the file and replace\n it with a symlink. The host will now follow the symlink to\n the host which provides access to any file on the host and\n yeah it's always easy of course to find some file like\n a .cshrc file or so that can be used that is known to\n exist. So, that makes this really sort of a very quick\n and easy container escape only takes three lines of bash in\n the proof of concept. Thanks for accomplish. AI to actually\n hold back a little bit on releasing all these details\n because fix for this particular vulnerability has\n been released end of August and early September.\n And then we got sort of an interesting mix of the almost\n 10 year old mage card attack and click fix. Attackers\n compromised bravo a company selling messaging solutions in\n order to use their messaging solutions to use their\n software to\n use their software. So, the attacker was able to use the\n software to use the software to use the software. Now, the\n attacker gained access to bravo's cloudflare API key and\n this API key was not restricted. So, the attacker\n could then set up a worker injecting javascript into web\n pages associated with a bravo customers. And the end result\n was that affected pages displayed a click fix style\n capture that tricked victims to execute code that installed\n malware on their system. Now, sadly, the bravo advisor is\n really short in details about this particular malware.\n They're really more concerned telling us that their customer\n information apparently was not compromised. just their\n customers systems were compromised. Beeping computer\n flagged a file uploaded to VirusTotal as associated with\n the attack. So far, this file has only gotten one hit among\n the 50 plus scanners hosted by VirusTotal. Freevo is now\n looking into solutions to better manage its API keys.\n Always good to at least improve after being hit by an\n attack.\n And password manager LastPass reports in its blog that it\n was one of 40 companies that an attacker attempted to\n impersonate on GitHub. So, nothing here wrong with\n LastPass. Just someone impersonated LastPass, set up\n fake GitHub repositories that then basically offered the\n password manager or password. something that looked like it\n for download, which contained interestingly a kernel driver\n that was actually tested by Microsoft. So, it was trusted\n by the kernel that then led to privilege escalation and the\n malware was able to disable numerous anti-malware\n products. leveraging this kernel module. Once it settled\n in, the malware went ahead and stole credentials. Again,\n nothing here really wrong with LastPass. If anything, they\n paid attention to actually identify these malicious\n GitHub repositories. Other companies were affected as\n well as stated by LastPass. And as usual, well, not just\n with password managers. Be careful where you download\n your software from.\n Well, and this is it for today. Thanks again for\n listening, subscribing, recommending this podcast. And\n if you are here in Vegas at the SANS event, well, I'll try\n to keep some stickers around. But if you don't find them\n like on the hallways or so, then please see me in my\n classroom. I'll be teaching SEC 522, our web application\n security class here. And otherwise, talk to you again\n tomorrow. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10100",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10100",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10100.mp3",
-      "title": "SANS Stormcast Friday, September 18th, 2026: LousivLaoder Analysis; Issabel Framework 0-Day; Cyber Decoys; CISA Vuln Bulletin; Unbound Vulnerability",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Friday, September 18th, 2026: LousivLaoder Analysis; Issabel Framework 0-Day; Cyber Decoys; CISA Vuln Bulletin; Unbound Vulnerability",
-      "show_notes": [
-        {
-          "heading": "LausivLoader analysis, or how to pass data between malware stages",
-          "links": [
-            "https://isc.sans.edu/diary/LausivLoader%20analysis%2C%20or%20how%20to%20pass%20data%20between%20malware%20stages/33348"
-          ]
-        },
-        {
-          "heading": "Issabel Framework Hard-coded JWT Key RCE CVE-2026-89026",
-          "links": [
-            "https://www.vulncheck.com/advisories/issabel-pbx-hard-coded-jwt-key-rce-via-pbxapi-manager-originate"
-          ]
-        },
-        {
-          "heading": "Using Cyber Decoys to Strengthen Detection and Response",
-          "links": [
-            "https://www.cisa.gov/sites/default/files/2026-09/using-cyber-decoys-to-strengthen-detection-and-response_508c.pdf"
-          ]
-        },
-        {
-          "heading": "CISA to Sunset Weekly Vulnerability Bulletin on September 28, 2026",
-          "links": [
-            "https://content.govdelivery.com/accounts/USDHSCISA/bulletins/42b055b"
-          ]
-        },
-        {
-          "heading": "Unbound Vulnerability",
-          "links": [
-            "https://nlnetlabs.nl/projects/unbound/security-advisories/"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-18T02:00:02+00:00",
-      "duration_seconds": 424,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10100.mp3",
-      "audio_length_bytes": 5941446,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10100",
-      "categories": [
-        "unbound",
-        "cisa",
-        "decoys",
-        "vulnerabilities",
-        "bulletin",
-        "issabel",
-        "pbx",
-        "lousivloader"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10100",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Friday, September 18th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in\n Penetration Testing and Ethical Hacking. In diaries\n today, we have Jan analyze some interesting piece of\n malware that led him to an instance of loss of loader.\n What happened here was, first of all, a somewhat targeted\n email arriving. Luckily, the email was detected by anti\n -malware and also would have been blocked by, well, your\n usual DKM and SPF precautions, which the sender domain had\n enabled properly. But where it got interesting was when Jan\n actually analyzed the malware itself. And there are two\n components to the malware that are playing together. The\n first component is obfuscated JavaScript. And Jan does a\n great job in sort of showing how to de-obfuscate this\n JavaScript. And then some PowerShell is being called.\n But the JavaScript and the PowerShell are exchanging\n information via environment variables. So this certainly\n sort of throws a wrench into a lot of reverse engineering\n pipelines and such. Because first, you need to go through\n the JavaScript, which actually will then create an encryption\n key that is used to then decrypt part of the\n PowerShell. Well, yesterday I talked about tags and scans\n for a fairly obscure PBX control framework. Today we\n have news of a much more popular framework, the ISSABEL\n framework, which is used to control PBXs, basically phone\n systems, via web applications. Well, this particular\n framework contained a hard -coded JWT key, so basically\n the secret key being used to sign these JSON web tokens.\n With that key, it was possible to essentially bypass\n authentication. The result was that you could actually\n execute arbitrary code on any kind of asterisk server that\n was linked to an ISSABEL framework frontend. A patch\n has been submitted to this, but exploitation has already\n been observed in the wild by the Shadowserver Foundation.\n And one of my favorite things in security and defense, of\n course, is deception with honeypots, honey tokens, or,\n well, any number of decoys. CISA published an interesting\n document about using cyber decoys to strengthen detection\n and response. That's the title of the document. And what it\n essentially does is it sort of goes through the process that\n you should follow if you're planning to deploy decoys.\n Now, again, I'm a huge fan of this concept overall. The part\n that has often been missing is sort of an enterprise-wide\n framework, particularly for larger organizations, for\n enterprises, to deploy these kind of decoys. And there have\n been a number of products that try to do this. None of them,\n I think, really sort of took off. My personal opinion is\n always that one reason why decoys are often not deployed\n or then discontinued after they're being deployed is,\n well, two little false positives. You don't really\n see them working unless they actually get hit by an attack.\n But either way, if you're interested in decoys, if you\n want to sort of have a more structured process in\n deploying them, well, this document really has some nice\n ideas and sort of frameworks to actually follow. And we\n have another victim of the ever-increasing number of\n vulnerabilities. CISA decided to sunset its weekly\n vulnerability bulletin. This was a list basically of all\n vulnerabilities. And, well, that, of course, has become\n rather unwieldy lately. So what CISA is now saying is,\n well, they're no longer going to publish this. The final one\n will be on September 28th, so end of the month. And beyond\n that, they're referring to the more risk-based approaches\n like the known exploit list and other feats, of course,\n that CISA publishes to essentially identify\n vulnerabilities that matter. Interesting approach, of\n course, and I completely understand why a list of all\n these vulnerabilities may no longer really be all that\n feasible. Since, of course, we still have our at-risk\n newsletter, and we intend to continue to maintain that for\n now. We have sort of made some adjustments to it over the\n last year to, again, try to prioritize rank\n vulnerabilities better to sort of have the ones that matter\n sort of bubble more to the top. And Unbound fixed two\n heap-based buffer overflows in its software. One of them may\n lead to unauthenticated remote code execution. Both of these\n vulnerabilities are related to DNSSEC, and the first one that\n may lead to remote code execution is one of those\n decompression issues where you have these compressed records.\n If they're pointing to themselves, you actually can\n end up with an overly large record that then fills the\n buffer. Sounds a little bit similar to like an older\n Microsoft DNS vulnerability that was like in a SICK\n record. I think not the DNSSEC, but sort of a\n precursor record. So maybe a little bit related to that.\n Either way, try to get this patched. Unbound is a DNS\n resolver often used sort of in small gateways and such. So\n IoT-style devices. That's where you often find Unbound.\n As a result, some of these devices don't always have\n strong protections against the exploitation of buffer\n overflows like address space, random layouts, and things\n like this. So that's why you really want to patch this and\n make sure that you are up to date, that your firmware for\n your router is up to date. Well, and that's it for today.\n Thanks for listening. Thanks for liking. Thanks for\n recommending. Thanks for subscribing. Next week, I'll\n be in Vegas at our science conference. I'll be teaching\n our Defending Web Application class. Actually, completely\n newly redone version of that class. So hope to see some of\n you there. I'll have plenty of stickers with me. Also spread\n some of them around. And we'll, as always, talk to you\n again on Monday. Bye. overall Thank you.\n Bye. Bye.",
       "transcript_checked": true
     }
   ]
