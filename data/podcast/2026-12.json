@@ -2,6 +2,76 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10214",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10214",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10214.mp3",
+      "title": "NemesIIS Update; Microsoft IIS Emergency Patch CVE-2026-105519; Fortinet 0-Day (Dec 11th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. NemesIIS Update; Microsoft IIS Emergency Patch CVE-2026-105519; Fortinet 0-Day (Dec 11th, 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes reviews what ISC honeypots are seeing from NemesIIS (CVE-2026-142748) exploitation, including a new malware upload, and explains why NemesIIS is an ASP.NET vulnerability rather than an IIS one; he covers Microsoft's out-of-band patch for the newly exploited IIS vulnerability CVE-2026-105519 and Fortinet's patch for the exploited FortiManager and FortiAnalyzer authentication bypass CVE-2026-147577.",
+          "links": []
+        },
+        {
+          "heading": "NemesIIS Update",
+          "links": []
+        },
+        {
+          "heading": "Johannes summarized the exploit attempts against the ISC honeypots in his diary; they are all URL encoded, so a quick URL decode shows what they are doing. As he started recording, he saw a new attack coming into the ISC's \"full-fledged vulnerable honeypot\" that uploaded malware that did not appear to run; he had uploaded it to VirusTotal, which he thinks had only about 10 hits on it, and one of the behavioral items it identified was virtualization evasion. He says anyone not patched should assume compromise and replace their machine keys, because attackers can use them to get back in after patching and the patch does not rotate them. He clarifies that NemesIIS is an ASP.NET vulnerability, not an IIS one, so software that uses ASP.NET and listens on the network is vulnerable even if it does not run under IIS; if ASP.NET is installed, patch.",
+          "links": [
+            "https://isc.sans.edu/diary/NemesIIS%20Update%3A%20What%20are%20our%20honeypots%20seeing%20so%20far%20%28CVE-2026-142748%29/33600"
+          ]
+        },
+        {
+          "heading": "IIS Emergency Patch CVE-2026-105519",
+          "links": []
+        },
+        {
+          "heading": "Microsoft released a new out-of-band (emergency) patch for another already exploited Internet Information Services (IIS) vulnerability, CVE-2026-105519, just a couple of hours before Johannes recorded; the issue doesn't have a name yet and there are not a lot of details about it yet. He says it appears not to be exploitable to its fullest extent in the default configuration, meaning no remote code execution by default, though there may be information leakage or denial of service depending on the configuration. Microsoft rates it Critical and is aware of active exploitation: an unauthenticated attacker could bypass certain application access restrictions, which, depending on the application, could expose sensitive information, cause a denial of service or lead to remote code execution. Johannes urges applying the patch on Friday before the weekend.",
+          "links": [
+            "https://www.microsoft.com/en-us/msrc/blog/2026/12/customer-guidance-for-the-out-of-band-iis-security-update-cve-2026-105519"
+          ]
+        },
+        {
+          "heading": "FortiManager and FortiAnalyzer Authentication bypass in administrative interface CVE-2026-147577",
+          "links": []
+        },
+        {
+          "heading": "Fortinet published an update for a critical vulnerability in FortiManager and FortiAnalyzer, CVE-2026-147577 (CVSS 9.6): an improper authentication flaw in the administrative interface that may let an unauthenticated attacker execute unauthorized code or commands via crafted HTTP or HTTPS requests. It is already being exploited on FortiManager, and Fortinet's PSIRT (Product Security Incident Response Team) advisory lists indicators of compromise: four IP addresses and the added file /tmp/a_auth_keys.bak. Affected versions are 8.0.1 through 8.0.2 and 7.6.8, including the Cloud versions; upgrade to 8.0.3 or 7.6.9 or above, or use a workaround such as local-in policies that restrict administrative access to administrator IP addresses.",
+          "links": [
+            "https://www.fortiguard.com/psirt/FG-IR-26-290"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-11T02:00:03+00:00",
+      "duration_seconds": 399,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10214.mp3",
+      "audio_length_bytes": 5600491,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10214",
+      "categories": [
+        "nemesiis",
+        "cve-2026-142748",
+        "iis",
+        "cve-2026-105519",
+        "fortimanager",
+        "fortianalyzer",
+        "cve-2026-147577"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10214",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Friday, December 11th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in\n Cybersecurity Fundamentals. So of course NemesIIS is still\n keeping us busy today and we did remain on yellow for all\n day and will probably remain at least on yellow for Friday\n morning. Now there is one new important development when it\n comes to these vulnerabilities and that's a new emergency\n patch from Microsoft for another already exploited IIS\n vulnerability. Doesn't have a name yet and not really a lot\n of details about this vulnerability yet. Microsoft\n did release the advisory literally just sort of a\n couple hours before I record this. It does have a new CVE\n number 2026-105519. Luckily it appears to be not\n exploitable to its fullest extent in the default\n configuration which means no remote code execution in\n default configuration. There may be some information\n leakage issues, there may be denial of service issues.\n Details apparently depend on your configuration and how\n much it's exploitable on your particular system. So yet\n another patch to apply and you better apply that on Friday\n before you head out for the weekend if you don't want to\n get called in to work during your weekend. I know that's\n very short notice. It's very hard to do. But I think that's\n the times we are living in today. I also summarized a\n little bit of the exploit attempts we have seen against\n our honeypot. Luckily they're relatively straightforward to\n decode because it's all URL. It's just URL encoded. So a\n quick URL decode will basically tell you what's\n going on. And just as I started recording this podcast\n I saw another sort of new interesting attack coming into\n our full-fledged vulnerable honeypot. And that attack\n actually uploaded malware to the system. The malware didn't\n appear to run but haven't had a chance to look at the\n details. Just uploaded to VirusTotal and VirusTotal I\n think only had like 10 hits on it. And also one of the\n behavioral items it identified was virtualization evasion. So\n it may not run on a virtual machine. But anyway if you are\n not patched right now assume compromise. Replace your\n machine keys. Because again that's how an attacker would\n come in after you patch. And the patch will not rotate\n those keys. Now just a couple of clarifications here.\n NemesIIS is not an IIS vulnerability. It has its name\n and I keep confusing that as well. It's an ASP.NET\n vulnerability. So there are cases where you have software\n that does not run under IIS. But does use ASP.NET listens\n on the network. And yes in those cases you are vulnerable\n even if you are not running IIS. So keep that in mind as\n you are considering patching. If ASP.NET is installed patch.\n That's really the only thing you can do at this point. I\n would rather patch a machine too many than miss one. This\n speed matters with this one. I don't like speed when it comes\n to patching. I like control. I like to do it properly. But\n throw that patch out there and sort it out later. Whether or\n not it got all applied correctly or such. You still\n have to do that. But maybe not today. Maybe not tomorrow. The\n more machines you can hit the better at this point. In\n particular if they're exposed to the public and assume\n compromise. Well the plan today was actually to keep it\n short and only talk about NemesIIS. But Fortinet had\n other ideas. Fortinet also published an update for a\n critical vulnerability for FortiManager and Forti\n Analyzer. This is an unauthenticated arbitrary code\n execution vulnerability. All it takes is the usual crafted\n HTTP or HTTPS request. Oh yeah and the reason I cover that is\n because it's already being exploited. Fortinet's\n PSIRT advisory has some small indicators of compromise\n here. Four IP addresses and a file that apparently attackers\n keep leaving behind. Of course that's changing now as these\n indicators of compromise have been made public. But give it\n a check and make sure that you're not already compromised\n by this vulnerability either. Well and that's it for today.\n So thanks again for listening. Thanks for liking. Thanks for\n recommending this podcast. If you find anything interesting\n with NemesIIS any interesting malware or such send it our\n way or any other things that we should mention here as part\n of our diaries or podcast. Next week I'll be at CDI in\n Washington DC. It will be a very very busy week for me. So\n I may have some shorter podcast. We'll see how it all\n works out. But don't be too worried if there will be a\n podcast missing here and there. I hope it will just be\n a quiet week with no news, no zero days, no significant\n patches. And well maybe but doubt it'll be that. If you\n are at CDI in DC please stop by and say hi. Thanks and talk\n to you again on Monday. Bye.\n Bye. Bye. Bye. Thank you.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10212",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
