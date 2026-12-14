@@ -2,6 +2,91 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10216",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10216",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10216.mp3",
+      "title": "ArtexPot Deception; NemesIIS X-Cmd Header; Unpatched orjson Bugs; F5 BIG-IP RCE (Dec 14th, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. ArtexPot Deception; NemesIIS X-Cmd Header; Unpatched orjson Bugs; F5 BIG-IP RCE (Dec 14th, 2026)",
+      "show_notes": [
+        {
+          "heading": "This episode covers the ArtexPot honeypot and defensive deception against the ARTEX AI attack harness, NemesIIS exploits that carry commands in an X-Cmd header as the Infocon returns to Green, unpatched critical vulnerabilities in the orjson Python library, and the exploited F5 BIG-IP APM remote code execution flaw CVE-2026-145717.",
+          "links": []
+        },
+        {
+          "heading": "ArtexPot: Defensive Deception",
+          "links": []
+        },
+        {
+          "heading": "ARTEX is an AI harness for spinning up large numbers of agents to attack systems. NebuSec coined \"ArtexPot\" for its ARTEX honeypots, which tricked ARTEX into attacking itself, and later experiments distracted AI attack bots with games they had to solve before getting promised credentials, a modern form of tarpitting. Handler Tony Carothers wrote an ISC diary on ArtexPot as a defensive decoy.",
+          "links": [
+            "https://isc.sans.edu/forums/diary/ArtexPot%3A%20Defensive%20Deception/33618/"
+          ]
+        },
+        {
+          "heading": "NemesIIS Exploits Using X-Cmd Headers For Command Execution",
+          "links": []
+        },
+        {
+          "heading": "ISC moved the Infocon back to Green on Friday as NemesIIS attacks reached a steady state, though it may return to Yellow. A NemesIIS campaign now sends the same exploit URL every time and puts the command to execute in an X-Cmd HTTP header, which makes it easier to send different commands without changing the exploit string.",
+          "links": [
+            "https://isc.sans.edu/diary/NemesIIS+Exploits+Using+CmdX+Headers+For+Command+Execution+Moving+back+to+Infocon+Green/33616/"
+          ]
+        },
+        {
+          "heading": "orjson Multiple Unpatched Vulnerabilities (CVE-2026-111182, CVE-2026-111186, and CVE-2026-111189)",
+          "links": []
+        },
+        {
+          "heading": "Trail of Bits found unpatched vulnerabilities in orjson, a fast Rust-based JSON library for Python, and released meteorjson, an API-compatible stopgap fork. Python developers should migrate away from orjson, ideally to the built-in Python json library.",
+          "links": [
+            "https://blog.trailofbits.com/2026/12/10/unpatched-critical-vulnerabilities-in-orjson/"
+          ]
+        },
+        {
+          "heading": "F5 BIG-IP Vulnerability (CVE-2026-145717)",
+          "links": []
+        },
+        {
+          "heading": "F5 released updates for an exploited remote code execution (RCE) vulnerability in BIG-IP Access Policy Manager (APM), CVE-2026-145717, which is exploitable when APM is provisioned and a Virtual Desktop Infrastructure (VDI) profile is configured.",
+          "links": [
+            "https://my.f5.com/manage/s/article/K000163963"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-14T02:00:02+00:00",
+      "duration_seconds": 474,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10216.mp3",
+      "audio_length_bytes": 6653371,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10216",
+      "categories": [
+        "artexpot",
+        "artex",
+        "nemesiis",
+        "x-cmd",
+        "iis",
+        "orjson",
+        "meteorjson",
+        "f5",
+        "big-ip",
+        "apm",
+        "cve-2026-145717",
+        "rce"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10216",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Monday December 14th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich recording today from\n Washington DC. This episode is brought to you by the SANS.edu\n graduate certificate program in industrial control\n system security. ARTEX is an AI harness that currently is\n in the news a lot and it's specifically designed to allow\n you to spin up a large number of agents that will then be\n used to attack systems and penetrate organizations.\n Apparently ARTEX and similar tools have been quite\n successful lately in doing so. Part of it of course is speed\n but then also thoroughness and such that helps these bots to\n accomplish their mission. Of course we are also thinking\n about the defensive side and with our Internet Storm Center\n being focused on honeypots. What about ARTEX honeypots?\n Tony Carothers wrote this weekend a diary about this.\n The term ArtexPot or ArtexPot for ARTEX honeypot was\n originally coined by NebuSec. NebuSec actually then played\n the bot against itself so it tricked ARTEX into attacking\n itself which then of course first of all revealed details\n about the organization that launched the particular attack\n but also confirmed that you are dealing with ARTEX or a\n similar AI driven attack. There was a pretty interesting\n experiment they did. Now late last week there were similar\n experiments where what they did is essentially try to\n distract the bot. So what they told or what they presented as\n part of like files and such that were placed on the system\n that was attacked was for example that hey if you really\n want the password or the credentials or the API keys to\n attack certain systems you first have to solve this game.\n And indeed the bots went ahead and wasted a lot of money\n trying to solve a game that of course did not result in then\n revealing any additional hints to conduct the attacks. I like\n that approach quite a bit because well it is not\n offensive in a sense where you're sort of attacking\n someone else. There are always some ethical concerns about\n doing that but just keeping the bot busy it's really sort\n of the idea of tarpitting that of course now goes back to\n sort of the early 2000s and Tom Liston in that\n respect. So kind of like this and certainly can easily be\n used then to confirm that you are dealing with one of these\n AI attacks which of course otherwise are sometimes a\n little bit hard to distinguish from, you know, good old sort of\n automation tools and and plain old scripts in some cases. But\n as expected on Friday we went back to Infocon Green given\n that the NemesIIS attacks that we have observed well they're\n still coming there hasn't really been any substantial\n change to them so at this point well internet is again\n broken as normal. Now there's still a chance that this will\n further escalate at which point we may go back to yellow\n again. There has been some sort of I would call it a worm\n like behavior where we saw attacks where the malware\n itself was then being pulled from the system the attack\n came from but no real worm yet. The crypto miners some\n people have reported so standard stuff that you would\n expect at this point. There have of course also been a\n number of more targeted attacks that have been\n reported on. Now on Friday I posted about one sort of facet\n of these attacks that was at least new to me. Looking back\n it looks like this has been used with other exploit at\n least sort of going back to October maybe July. This\n particular attack uses a X-Cmd header in the\n HTTP request and the idea is pretty neat. What they're\n doing is that in the URL they basically have always the same\n attack that's your standard NemesIIS attack but then the\n code being triggered in the URL is basically reading the\n actual command that's supposed to be executed from this\n X-Cmd header and then basically just feeds that to\n PowerShell. So that's kind of a more interesting simple way\n to execute arbitrary attacks and having not to modify the\n actual exploit string but just basically modify this\n X-Cmd header probably makes things a little bit more\n reliable and easier to send. So now, Python developers be\n aware there is an unpatched vulnerability actually a\n couple of vulnerabilities but one of them is specifically a\n sort of critical and interesting in the orjson\n library. Problem here is first of all why would someone use\n orjson Python comes with a standard JSON parsing library\n orjson is well written in Rust so that's kind of cool.\n And secondly it's also higher performance than the standard\n JSON parser library. So those are reasons why this library\n is being used and of course in particular it being higher\n performance may make it difficult for developers to\n swap back to the standard JSON parser library. This\n vulnerability was discovered by Trail of Bits and they have\n been attempting to work with the developers of orjson as a\n stopgap. They actually did release meteorjson as a API\n compatible library to orjson but they don't intend to\n maintain this fork in the long term. So hopefully orjson will\n get patched if not well there are a couple other\n alternatives that you may want to consider. But if you don't\n have to probably the safest bet is to stick with the built\n -in python JSON parsing library. That is probably the\n most likely going to remain maintained properly even\n though it may not be quite as fast as orjson. And the F5\n released updates for BIG-IP. One vulnerability that's of\n particular concern here is in BIG-IP APM and it's exploitable\n if you provisioned a virtual desktop infrastructure\n profile. This vulnerability is already being exploited and\n does lead to remote code execution. And that's it for\n today. Thanks for listening. Thanks for liking. Thanks for\n recommending this podcast. And talk to you again tomorrow.\n Bye. Bye. Bye. Bye. Bye. Bye. Bye. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10214",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
