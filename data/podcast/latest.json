@@ -1,6 +1,89 @@
 {
-  "fetched_at": "2026-12-14T18:18:44.928405+00:00",
+  "fetched_at": "2026-12-15T05:59:00.241990+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10218",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10218",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10218.mp3",
+      "title": "Hidden div Phishing Lure; Apple 27.3 Updates; Citrix NetScaler Flaws; Bluetooth Fix (Dec 15 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Hidden div Phishing Lure; Apple 27.3 Updates; Citrix NetScaler Flaws; Bluetooth Fix (Dec 15 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes covers Xavier Mertens' ISC diary on a multi-stage phishing page that hides a clone of a legitimate website in a display:none div to fool automated scanners, Apple's December 14 updates to iOS/iPadOS 27.3 and macOS Golden Gate 27.3, Citrix updates for critical NetScaler ADC, Gateway and SVM vulnerabilities including an improper authentication flaw, and Microsoft's fix for a Bluetooth hands-free calling issue caused by the December 2026 Windows security update.",
+          "links": []
+        },
+        {
+          "heading": "Multiple Stages Phishing with Lure Stored in an HTML",
+          "links": []
+        },
+        {
+          "heading": "In his ISC diary, Xavier Mertens describes a phishing email with an attached HTML file that hid a clone of a legitimate Florida rental housing website inside a  set to display: none, a technique used to dilute keyword and heuristic scoring by phishing scanners and web reputation crawlers. The fake Microsoft \"Email Security Login\" asks for the password twice, geolocates victims via ip-api.com and sends the credentials to a Telegram bot.",
+          "links": [
+            "https://isc.sans.edu/forums/diary/Multiple%20Stages%20Phishing%20with%20Lure%20Stored%20in%20an%20HTML%20%3Cdiv%3E/33622/"
+          ]
+        },
+        {
+          "heading": "Apple Patches",
+          "links": []
+        },
+        {
+          "heading": "Apple released iOS 27.3, iPadOS 27.3 and macOS Golden Gate 27.3 on December 14, 2026; the macOS 27.3 security page lists 268 distinct CVEs and the iOS 27.3 page lists 137. Johannes says no already exploited vulnerability is being fixed and that the hotd0g sandbox escape does not appear to be fixed, although other sandbox escape vulnerabilities have been addressed.",
+          "links": [
+            "https://support.apple.com/en-us/100100"
+          ]
+        },
+        {
+          "heading": "Citrix Updates",
+          "links": []
+        },
+        {
+          "heading": "Citrix released security bulletin CTX697390 for NetScaler ADC, NetScaler Gateway and NetScaler SVM, covering 12 CVEs (CVE-2026-141110 through CVE-2026-141121), most with CVSS v4.0 scores in the 8 to 9 range. Johannes highlights CVE-2026-141110, an improper authentication vulnerability (CVSS 9.4) that lets an unauthenticated attacker bypass authentication controls, while most of the others are memory corruption issues that can lead to denial of service and potential remote code execution.",
+          "links": [
+            "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390"
+          ]
+        },
+        {
+          "heading": "Windows Fixes Patch Induced Bluetooth Flaw",
+          "links": []
+        },
+        {
+          "heading": "Microsoft says the December 2026 Windows security update (KB5135566) could break Bluetooth Hands-Free Profile (HFP) calling, including in Phone Link, and resolved the issue in Windows updates released December 11, 2026 (KB5143899) and later. Johannes recommends checking for additional updates if you had problems with Bluetooth hands-free calling.",
+          "links": [
+            "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-26h2#5123msgdesc"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-15T02:00:03+00:00",
+      "duration_seconds": 306,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10218.mp3",
+      "audio_length_bytes": 4299751,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10218",
+      "categories": [
+        "phishing",
+        "apple",
+        "ios 27.3",
+        "macos",
+        "hotd0g",
+        "citrix",
+        "netscaler",
+        "cve-2026-141110",
+        "windows",
+        "bluetooth"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10218",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Tuesday December 15th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Washington DC. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in Cloud\n Security. In Diaries today we have Xavier talk about an\n interesting phishing email. This phishing email did\n redirect the victim to a website that included the HTML\n code from a harmless real estate website, happens to be\n located in Florida. However the HTML was actually not\n visible. It was included in a div tag that was set to\n display none hiding the content. So the goal here is\n to fool automated tools by providing them with keywords\n and text from a legitimate website, reducing the\n signature that may be visible from the actual phishing\n email. Other than that, it's sort of your semi-standard\n phishing website. It does collect credentials, does so\n twice. This is often done to make sure that the user didn't\n mistype credentials. But also to make them feel a little bit\n more confident that they are actually connecting to a\n correct website. Given that one trick that some users are\n using is to first enter a bad password and then a good\n password in order to identify potential phishing websites\n which of course doesn't help here. Telegram is used in the\n end to collect the data from the user. There is also some\n JavaScript that will add geo location information to the\n data being submitted to Telegram. And Apple today\n released a significant update to its operating systems. We\n are now at iOS version 27.3 and the same for macOS where\n Golden Gate 27.3 was also released. This particular\n update fixes 268 distinct CVEs in macOS and another 137 CVEs\n in iOS. I have to go back but I think it's still not sort of\n a real significant increase as far as the number of CVEs\n goes. Really sort of in line with what we have seen before.\n So no big AI surge. There is no already exploited\n vulnerability being fixed here in this update. Now last few\n days there was like talk about the hotd0g vulnerability\n which has been discussed. It's a sandbox escape\n vulnerability. Does not appear that this vulnerability is\n fixed here in this update. But it does look like other\n sandbox escape vulnerabilities have been addressed. Now one\n researcher also did state how they found some of these\n vulnerabilities. In particular how to chain some of these\n vulnerabilities using AI. But again I don't really think we\n are seeing from Apple here the surge in vulnerabilities. At\n least publicly acknowledged that we are seeing from other\n vendors. And Citrix released updates fixing a number of\n critical vulnerabilities with CVSS scores in the 9 range. In\n Netscaler now most of these vulnerabilities are memory\n corruption vulnerabilities that could potentially lead to\n buffer overflow and arbitrary code execution. But the one\n that I think is sort of the most interesting is improper\n authentication vulnerability. This vulnerability allows an\n unauthenticated attacker to bypass authentication controls\n and with that gain access to your appliance. That's\n probably the one that I would watch most but in short just\n update and patch. And Microsoft has been releasing\n fixes to some of the patch Tuesday updates that were\n released last week. In particular one patch that\n apparently affected quite a few users does now fix an\n issue that happened with Bluetooth hands-free calling.\n So if you had any issues with that please double check for\n additional updates and this should be available now for\n you to download and apply. Well and that's it for today.\n Thanks for listening. Thanks for liking. Thanks for\n recommending and subscribing to this podcast and talk to\n you again tomorrow. Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10216",
       "show": "stormcast",
@@ -4454,65 +4537,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10108",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Thursday, September 24th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from Las\n Vegas, Nevada. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in Cloud\n Security. Well, to start out with, we have a diary by Brad\n today, again, doing some interesting malware analysis\n using network traffic. This particular sample is part of a\n click fix campaign that Brad calls MacFinger. The name\n comes from, well, this particular campaign targeting\n Macs and using some fingerprinting in order to\n figure out if they are actually targeting here or are\n connected to a Mac. Now, the click fix campaign itself uses\n a number of compromised sites, nothing really all that\n special on this end. But then it includes the actual capture\n that implements the click fix campaign again from legitimate\n but compromised sites, a trick that attackers like to use in\n order to bypass some reputation filters that\n defenders may have deployed. Once the victim is falling for\n the click fix campaign and copy pasting the script into\n the terminal, the exploitation starts and ends up with an\n info stealer in the end. Aikido published a blog post\n detailing a very specific supply chain attack. They call\n it the Craft Algo campaign. And the first thing that's\n odd, different about this campaign is that it actually\n takes advantage of malicious Terraform providers. Now,\n these Terraform providers will load Go modules that implement\n a remote admin tool, but they'll only load these Go\n modules if there is a very specific Docker container name\n and network ID present on the system. Only the SHA-56 hash\n is included in the malware, so it's unclear what this exact\n name is. But Aikido assumes that this attack was supposed\n to target a very specific organization. Now, why would\n someone install these malicious Terraform providers?\n The reason here is typosquatting that they mimic\n very popular Docker-related Terraform providers. If you're\n interested in more details, please refer to the Aikido\n blog. And the Polish cert has published a detailed write-up\n regarding two vulnerabilities that MicroTik recently patched\n in its router OS. If you remember, I talked about this\n when it was first reported that there was a vulnerability\n in MicroTik's router OS, specifically in the SH daemon\n that is delivered as part of a router OS, that allowed for an\n authentication bypass via SH and complete compromise of the\n router. Now, MicroTik did release patches, but no\n details about what exactly happened. The Polish cert is\n now filling this gap and they discovered two distinct\n vulnerabilities. One is a re -key during the authentication\n process with the SH server that bypasses authentication.\n The other part, and that's actually sort of the neatest\n part here I find in some ways, is in order to exploit this\n vulnerability, a username of dash two or minus two was\n used. Well, it turns out that that actually redirects the\n input to the SH daemon from the client. So that's another\n part here of the authentication bypass.\n Interesting write-up and definitely if you're running\n MicroTik, make sure you're up to date. Remember, this was\n also an SH daemon that's unique to MicroTik. So this is\n not a standard SH implementation like DropBear\n or OpenSH that they're deploying as part of a router\n OS. And yesterday I talked about an exploited\n vulnerability that was patched in F5's Big-IP devices. Well,\n today, we got the, as usual, quite entertaining write-up\n from WatchTowr about this vulnerability. The problem is,\n well, in hindsight, relatively straightforward. It's a buffer\n overflow in the auth header. You need a bit more than 16\n kilobytes of data in order to trigger this buffer overflow.\n And WatchTowr, in reversing the patch released, basically\n found that they had no length check on that value at all.\n And the patch was essentially just adding this length check\n to the value before it's being copied into the buffer. The\n auth header can be quite large sometimes depending on what\n kind of tokens you use. So 16 kilobytes may not be that\n outrageous last actually a little bit longer than 16\n kilobytes. But anyway, no matter the link, you still\n have to check that you're not copying any more than that\n into the respective buffer. Well, and that's it for today.\n So thanks again for listening, for subscribing, for liking.\n And yeah, also, if you have a minute, then please leave a\n good comment on your favorite podcast platform, like Apple\n Podcasts or whatever you're using to listen to this\n podcast. Thanks and talk to you again tomorrow. Bye. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10106",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10106",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10106.mp3",
-      "title": "SANS Stormcast Wednesday, September 23rd, 2026: GET with Body; Checkpoint, VeloCloud, BigIP and Microsoft Defender 0-days",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Wednesday, September 23rd, 2026: GET with Body; Checkpoint, VeloCloud, BigIP and Microsoft Defender 0-days",
-      "show_notes": [
-        {
-          "heading": "The Truth about GET and HTTP Standards",
-          "links": [
-            "https://isc.sans.edu/diary/The%20Truth%20about%20GET%20and%20HTTP%20Standards/33358"
-          ]
-        },
-        {
-          "heading": "CVE-2026-93616: 0-Day Remote Code Execution Vulnerability patch in Checkpoint Management Server",
-          "links": [
-            "https://support.checkpoint.com/results/sk/sk1000171/"
-          ]
-        },
-        {
-          "heading": "VeloCloud Orchestrator (VCO) Patch for Exploited Vulnerability CVE-2026-93952",
-          "links": [
-            "https://www.arista.com/en/support/advisories-notices/security-advisory/24765-security-advisory-0183"
-          ]
-        },
-        {
-          "heading": "F5 BigIP APM Exploited Vulnerability Patched CVE-2026-94127",
-          "links": [
-            "https://my.f5.com/manage/s/article/K000162605"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-23T02:40:13+00:00",
-      "duration_seconds": 292,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10106.mp3",
-      "audio_length_bytes": 4086596,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10106",
-      "categories": [
-        "f5",
-        "bigip",
-        "velocloud",
-        "checkpoint",
-        "get",
-        "http"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10106",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Wednesday, September 22, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from Las\n Vegas, Nevada. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in Cyber\n Defense Operations. I brought a diary today a little bit as\n a follow up to what Xavier wrote on Friday about the\n query method in HTTP that was recently introduced just to\n look into hey what actually happens when you send a body\n with the GET request. Well it turns out that the RFC weren't\n always very specific about what to do in this case and as\n a result it really varies a little bit by web server.\n Apache actually is perfectly fine with a body as part of a\n GET request. Most other web servers will just ignore it\n even if you send a content length header. Now one that\n actually sends an error back is lighthttpd. That's a web\n server you often see sort of in IoT devices. But as of a\n rule of thumb the body is just ignored and no errors being\n sent back. It's basically just treated like a GET request\n without the body. Well today we got a couple of series to\n talk about. First of his vulnerability that's already\n being exploited against the checkpoint management server.\n This is an arbitrary code execution vulnerability. It's\n one of those file upload issues where an attacker is\n able to exploit a directory traversal vulnerability to\n upload a file that then can be used to execute arbitrary\n code. A patch has been released today in the form of\n a hotfix. So please apply it. Apply it quickly. Yes the\n management server should not be exposed to the internet but\n this would still be an extremely juicy opportunity\n for some lateral movement for an attacker. So definitely\n this will will soon be attacked more widely. And\n Arista released an advisory patching an actively exploited\n vulnerability for VeloCloud orchestrator. This affects the\n on premise version and has a CVSS version 3.1 base score of\n 10 and version 4.0 base score of 9.5. The advisor is a\n little bit vague here what exactly is happening. But\n given the CVSS score and the and stating that the remote\n attacker that has access to this vulnerability may exploit\n it to compromise the confidentiality, integrity and\n availability of the orchestrator. So I would\n probably call this a code execution vulnerability.\n Definitely get it patched but just like for checkpoint you\n can buy yourself some time by not exposing these devices to\n the internet. And today F5 joins the server day group\n with an actively exploited vulnerability that was patched\n today for a Big-IP the access policy manager or APM. This\n only affects devices that are configured as an OAuth\n authorization server. It's a buffer overflow\n fromhod attributes that are vain. And this is created a\n pure willingness to cr\u00e9dit each other or even further\n needed for an effective Lobby and the trial civil world to\n improve\u5b83\u7684 employees available to each other. We do notice\n that gensetx available to have an monitored the potential\n Valparation.\n This looks like the\u3088\u308d\u3057\u304f guard option and a player of all the\n actual Eclipse or chaotic Eclipse does deserve at least\n a little honorable mention for releasing another Windows\n Defender of vulnerability, even though this one I think\n is a little bit underwhelming compared to the other\n vulnerabilities that they discovered. This one\n essentially just fills up the disk and as a result Windows\n Defender is not able to download updates. Well, with\n that, that's it for today. So thanks again for listening.\n Thanks for liking. Thanks for recommending this podcast and\n thanks for subscribing and talk to you again tomorrow.\n Bye.",
       "transcript_checked": true
     }
   ]

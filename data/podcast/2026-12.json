@@ -2,6 +2,89 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10218",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10218",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10218.mp3",
+      "title": "Hidden div Phishing Lure; Apple 27.3 Updates; Citrix NetScaler Flaws; Bluetooth Fix (Dec 15 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Hidden div Phishing Lure; Apple 27.3 Updates; Citrix NetScaler Flaws; Bluetooth Fix (Dec 15 2026)",
+      "show_notes": [
+        {
+          "heading": "Johannes covers Xavier Mertens' ISC diary on a multi-stage phishing page that hides a clone of a legitimate website in a display:none div to fool automated scanners, Apple's December 14 updates to iOS/iPadOS 27.3 and macOS Golden Gate 27.3, Citrix updates for critical NetScaler ADC, Gateway and SVM vulnerabilities including an improper authentication flaw, and Microsoft's fix for a Bluetooth hands-free calling issue caused by the December 2026 Windows security update.",
+          "links": []
+        },
+        {
+          "heading": "Multiple Stages Phishing with Lure Stored in an HTML",
+          "links": []
+        },
+        {
+          "heading": "In his ISC diary, Xavier Mertens describes a phishing email with an attached HTML file that hid a clone of a legitimate Florida rental housing website inside a  set to display: none, a technique used to dilute keyword and heuristic scoring by phishing scanners and web reputation crawlers. The fake Microsoft \"Email Security Login\" asks for the password twice, geolocates victims via ip-api.com and sends the credentials to a Telegram bot.",
+          "links": [
+            "https://isc.sans.edu/forums/diary/Multiple%20Stages%20Phishing%20with%20Lure%20Stored%20in%20an%20HTML%20%3Cdiv%3E/33622/"
+          ]
+        },
+        {
+          "heading": "Apple Patches",
+          "links": []
+        },
+        {
+          "heading": "Apple released iOS 27.3, iPadOS 27.3 and macOS Golden Gate 27.3 on December 14, 2026; the macOS 27.3 security page lists 268 distinct CVEs and the iOS 27.3 page lists 137. Johannes says no already exploited vulnerability is being fixed and that the hotd0g sandbox escape does not appear to be fixed, although other sandbox escape vulnerabilities have been addressed.",
+          "links": [
+            "https://support.apple.com/en-us/100100"
+          ]
+        },
+        {
+          "heading": "Citrix Updates",
+          "links": []
+        },
+        {
+          "heading": "Citrix released security bulletin CTX697390 for NetScaler ADC, NetScaler Gateway and NetScaler SVM, covering 12 CVEs (CVE-2026-141110 through CVE-2026-141121), most with CVSS v4.0 scores in the 8 to 9 range. Johannes highlights CVE-2026-141110, an improper authentication vulnerability (CVSS 9.4) that lets an unauthenticated attacker bypass authentication controls, while most of the others are memory corruption issues that can lead to denial of service and potential remote code execution.",
+          "links": [
+            "https://support.citrix.com/support-home/kbsearch/article?articleNumber=CTX697390"
+          ]
+        },
+        {
+          "heading": "Windows Fixes Patch Induced Bluetooth Flaw",
+          "links": []
+        },
+        {
+          "heading": "Microsoft says the December 2026 Windows security update (KB5135566) could break Bluetooth Hands-Free Profile (HFP) calling, including in Phone Link, and resolved the issue in Windows updates released December 11, 2026 (KB5143899) and later. Johannes recommends checking for additional updates if you had problems with Bluetooth hands-free calling.",
+          "links": [
+            "https://learn.microsoft.com/en-us/windows/release-health/resolved-issues-windows-11-26h2#5123msgdesc"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-15T02:00:03+00:00",
+      "duration_seconds": 306,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10218.mp3",
+      "audio_length_bytes": 4299751,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10218",
+      "categories": [
+        "phishing",
+        "apple",
+        "ios 27.3",
+        "macos",
+        "hotd0g",
+        "citrix",
+        "netscaler",
+        "cve-2026-141110",
+        "windows",
+        "bluetooth"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10218",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Tuesday December 15th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Washington DC. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in Cloud\n Security. In Diaries today we have Xavier talk about an\n interesting phishing email. This phishing email did\n redirect the victim to a website that included the HTML\n code from a harmless real estate website, happens to be\n located in Florida. However the HTML was actually not\n visible. It was included in a div tag that was set to\n display none hiding the content. So the goal here is\n to fool automated tools by providing them with keywords\n and text from a legitimate website, reducing the\n signature that may be visible from the actual phishing\n email. Other than that, it's sort of your semi-standard\n phishing website. It does collect credentials, does so\n twice. This is often done to make sure that the user didn't\n mistype credentials. But also to make them feel a little bit\n more confident that they are actually connecting to a\n correct website. Given that one trick that some users are\n using is to first enter a bad password and then a good\n password in order to identify potential phishing websites\n which of course doesn't help here. Telegram is used in the\n end to collect the data from the user. There is also some\n JavaScript that will add geo location information to the\n data being submitted to Telegram. And Apple today\n released a significant update to its operating systems. We\n are now at iOS version 27.3 and the same for macOS where\n Golden Gate 27.3 was also released. This particular\n update fixes 268 distinct CVEs in macOS and another 137 CVEs\n in iOS. I have to go back but I think it's still not sort of\n a real significant increase as far as the number of CVEs\n goes. Really sort of in line with what we have seen before.\n So no big AI surge. There is no already exploited\n vulnerability being fixed here in this update. Now last few\n days there was like talk about the hotd0g vulnerability\n which has been discussed. It's a sandbox escape\n vulnerability. Does not appear that this vulnerability is\n fixed here in this update. But it does look like other\n sandbox escape vulnerabilities have been addressed. Now one\n researcher also did state how they found some of these\n vulnerabilities. In particular how to chain some of these\n vulnerabilities using AI. But again I don't really think we\n are seeing from Apple here the surge in vulnerabilities. At\n least publicly acknowledged that we are seeing from other\n vendors. And Citrix released updates fixing a number of\n critical vulnerabilities with CVSS scores in the 9 range. In\n Netscaler now most of these vulnerabilities are memory\n corruption vulnerabilities that could potentially lead to\n buffer overflow and arbitrary code execution. But the one\n that I think is sort of the most interesting is improper\n authentication vulnerability. This vulnerability allows an\n unauthenticated attacker to bypass authentication controls\n and with that gain access to your appliance. That's\n probably the one that I would watch most but in short just\n update and patch. And Microsoft has been releasing\n fixes to some of the patch Tuesday updates that were\n released last week. In particular one patch that\n apparently affected quite a few users does now fix an\n issue that happened with Bluetooth hands-free calling.\n So if you had any issues with that please double check for\n additional updates and this should be available now for\n you to download and apply. Well and that's it for today.\n Thanks for listening. Thanks for liking. Thanks for\n recommending and subscribing to this podcast and talk to\n you again tomorrow. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10216",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
