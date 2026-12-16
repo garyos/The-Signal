@@ -2,6 +2,85 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10220",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10220",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10220.mp3",
+      "title": "Holiday IR Planning; Oracle December CSPU; iCloud Private Relay Leak; NemesIIS Worm (Dec 16 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Holiday IR Planning; Oracle December CSPU; iCloud Private Relay Leak; NemesIIS Worm (Dec 16 2026)",
+      "show_notes": [
+        {
+          "heading": "This episode covers Russell Eubanks' ISC diary on deciding who can authorize incident containment over the holidays, Oracle's December 2026 monthly Critical Security Patch Update, the return of an iCloud Private Relay IP address leak in iOS 27.3, and updates on the NemesIIS worm and related breach notifications.",
+          "links": []
+        },
+        {
+          "heading": "Who Can Pull the Plug on December 24?",
+          "links": []
+        },
+        {
+          "heading": "In his ISC diary, Russell Eubanks asks who is able to declare an incident and initiate containment measures that may affect business continuity, such as during a major ransomware outbreak. Johannes says this is a critical incident response question to answer before the holidays, including who first-line SOC incident responders or analysts should contact.",
+          "links": [
+            "https://isc.sans.edu/diary/Who%20Can%20Pull%20the%20Plug%20on%20December%2024%3F/33628"
+          ]
+        },
+        {
+          "heading": "Oracle Critical Security Patch Update Advisory - December 2026",
+          "links": []
+        },
+        {
+          "heading": "Oracle's December 2026 Critical Security Patch Update (CSPU), the smaller monthly update, contains 305 new security patches. It includes 110 new security patches for Oracle Communications, 90 of which may be remotely exploitable without authentication, and the CVSS 10.0 vulnerability is CVE-2026-78662 in the Go crypto SSH component of Oracle Communications Unified Assurance.",
+          "links": [
+            "https://www.oracle.com/security-alerts/cspudec2026.html"
+          ]
+        },
+        {
+          "heading": "iCloud Private Relay Flaw Reintroduced",
+          "links": []
+        },
+        {
+          "heading": "Mysk reports that iOS 27.3 reintroduced a regression in which iCloud Private Relay leaks the device's real IP address through WebTransport, an issue originally fixed in iOS 26.6.1 that remained fixed through iOS 27.2.1. Johannes explains that the earlier problem bypassed iCloud Private Relay when no compatible HTTP/3 relay was available, and that the fix was to refuse the connection so HTTP/3 falls back to HTTP/2.",
+          "links": [
+            "https://x.com/mysk_co/status/2132572645149270119"
+          ]
+        },
+        {
+          "heading": "NemesIIS Worm",
+          "links": []
+        },
+        {
+          "heading": "ESET Research identified a self-spreading worm, named NemesIIS Autohunt by its authors, that exploits the NemesIIS vulnerability (CVE-2026-142748) in internet-facing Microsoft IIS web servers. Johannes says the worm appears to be more focused, scanning parts of the internet as instructed by whoever launches it, and that breach notifications have come out for breaches caused by the NemesIIS vulnerability; he urges looking for systems that were missed and for indications of exploitation.",
+          "links": [
+            "https://x.com/esetresearch/status/2132531261348487376"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-16T04:25:11+00:00",
+      "duration_seconds": 309,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10220.mp3",
+      "audio_length_bytes": 4338638,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10220",
+      "categories": [
+        "incident response",
+        "oracle cspu",
+        "oracle communications",
+        "icloud private relay",
+        "ios 27.3",
+        "nemesiis"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10220",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Wednesday December 16th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Washington DC. And this episode is brought to you by\n the SANS.edu, Graduate Certificate Program in Incident Response.\n The holiday season is coming up and Russell has a real\n difficult question for you that you probably should\n answer before all the holiday starts and that's who can pull\n the plug on December 24th. So what this comes down to is\n really sort of one of the critical items when it comes\n to incident response and that's who is able to declare\n an incident and actually then initiate necessary containment\n measures which of course may affect business continuity.\n This is a question that you need to answer well now or you\n should have already answered but if not well think about it\n the next couple days or so and try to figure out who your\n first line SOC incident responders or analysts are\n going to contact. If for example you have some major\n ransomware outbreak and who can actually make the call\n that again you know may cost money may cost business\n continuity and yes may also affect your reputation. Oracle\n today released its monthly critical patch update. This is\n the smaller monthly one not the large quarterly one that\n usually has sort of in excess of a thousand vulnerabilities.\n This one only patches 305 vulnerabilities. The one\n product that I found kind of noteworthy here is Oracle\n Communications. 110 so about a third of the vulnerabilities\n that are being patched as updates are affecting Oracle\n Communications and 90 so almost all of them are\n remotely exploitable without authentication. One of the\n vulnerabilities and that's in the Go SSH implementation does\n have a CVSS base score of 10.0 definitely a product that you\n need to pay attention to in this update. Almost just\n yesterday that I talked about the updates Apple released for\n macOS, iOS and its other operating system. Turns out\n that sadly this update did reintroduce an older bug for\n iOS. This is an IP address leak in the web transport in\n WebKit. This implements HTTP 3 and QUIC for WebKit and as a\n result if you're relying on iCloud private relay your IP\n address may leak. This problem was originally fixed in iOS 26\n .6.1 and had remained fixed in earlier versions of iOS 27 but\n now reappeared with iOS 27.3. Hopefully Apple will soon\n release another update for this. Apparently in the past\n the problem was that if there was no compatible HTTP 3 relay\n available it essentially just bypassed iCloud private relay and\n the fix for it was to essentially just refuse the\n connection and then of course with HTTP 3 you usually fall\n back to HTTP 2. And then just a couple quick updates\n about NemesIIS. It turns out yes there is a worm out there\n now but it appears to be a more focused worm so it's not\n just scanning the entire internet but really more parts\n of the internet as instructed by whoever launches that worm.\n Also a number of breach sort of notifications have come out\n now notifying basically of breaches that were caused by\n the NemesIIS vulnerability. So definitely as we already know\n this is going around this is serious this is something that\n you need to pay attention to. At this point I hope you at\n least attempted to patch your systems. The stage now for\n people who are paying attention is to really sort of\n try to be on the lookout for any systems that you may have\n missed and look for indications of a completed\n exploit attempt using this NemesIIS vulnerability. Well\n that's it for today. So thanks for listening. Thanks for\n liking. Thanks for subscribing. And special\n thanks to everybody who voted for me in the Difference Maker\n Award. I did actually win the Community Choice Lifetime\n Award today. So thanks and talk to you again tomorrow.\nBye",
+      "transcript_checked": true
+    },
+    {
       "id": "darknetdiaries-184",
       "show": "darknetdiaries",
       "show_name": "Darknet Diaries",

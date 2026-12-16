@@ -1,6 +1,85 @@
 {
-  "fetched_at": "2026-12-16T04:01:44.130703+00:00",
+  "fetched_at": "2026-12-16T13:52:54.550642+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10220",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10220",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10220.mp3",
+      "title": "Holiday IR Planning; Oracle December CSPU; iCloud Private Relay Leak; NemesIIS Worm (Dec 16 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Holiday IR Planning; Oracle December CSPU; iCloud Private Relay Leak; NemesIIS Worm (Dec 16 2026)",
+      "show_notes": [
+        {
+          "heading": "This episode covers Russell Eubanks' ISC diary on deciding who can authorize incident containment over the holidays, Oracle's December 2026 monthly Critical Security Patch Update, the return of an iCloud Private Relay IP address leak in iOS 27.3, and updates on the NemesIIS worm and related breach notifications.",
+          "links": []
+        },
+        {
+          "heading": "Who Can Pull the Plug on December 24?",
+          "links": []
+        },
+        {
+          "heading": "In his ISC diary, Russell Eubanks asks who is able to declare an incident and initiate containment measures that may affect business continuity, such as during a major ransomware outbreak. Johannes says this is a critical incident response question to answer before the holidays, including who first-line SOC incident responders or analysts should contact.",
+          "links": [
+            "https://isc.sans.edu/diary/Who%20Can%20Pull%20the%20Plug%20on%20December%2024%3F/33628"
+          ]
+        },
+        {
+          "heading": "Oracle Critical Security Patch Update Advisory - December 2026",
+          "links": []
+        },
+        {
+          "heading": "Oracle's December 2026 Critical Security Patch Update (CSPU), the smaller monthly update, contains 305 new security patches. It includes 110 new security patches for Oracle Communications, 90 of which may be remotely exploitable without authentication, and the CVSS 10.0 vulnerability is CVE-2026-78662 in the Go crypto SSH component of Oracle Communications Unified Assurance.",
+          "links": [
+            "https://www.oracle.com/security-alerts/cspudec2026.html"
+          ]
+        },
+        {
+          "heading": "iCloud Private Relay Flaw Reintroduced",
+          "links": []
+        },
+        {
+          "heading": "Mysk reports that iOS 27.3 reintroduced a regression in which iCloud Private Relay leaks the device's real IP address through WebTransport, an issue originally fixed in iOS 26.6.1 that remained fixed through iOS 27.2.1. Johannes explains that the earlier problem bypassed iCloud Private Relay when no compatible HTTP/3 relay was available, and that the fix was to refuse the connection so HTTP/3 falls back to HTTP/2.",
+          "links": [
+            "https://x.com/mysk_co/status/2132572645149270119"
+          ]
+        },
+        {
+          "heading": "NemesIIS Worm",
+          "links": []
+        },
+        {
+          "heading": "ESET Research identified a self-spreading worm, named NemesIIS Autohunt by its authors, that exploits the NemesIIS vulnerability (CVE-2026-142748) in internet-facing Microsoft IIS web servers. Johannes says the worm appears to be more focused, scanning parts of the internet as instructed by whoever launches it, and that breach notifications have come out for breaches caused by the NemesIIS vulnerability; he urges looking for systems that were missed and for indications of exploitation.",
+          "links": [
+            "https://x.com/esetresearch/status/2132531261348487376"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-16T04:25:11+00:00",
+      "duration_seconds": 309,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10220.mp3",
+      "audio_length_bytes": 4338638,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10220",
+      "categories": [
+        "incident response",
+        "oracle cspu",
+        "oracle communications",
+        "icloud private relay",
+        "ios 27.3",
+        "nemesiis"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10220",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Wednesday December 16th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Washington DC. And this episode is brought to you by\n the SANS.edu, Graduate Certificate Program in Incident Response.\n The holiday season is coming up and Russell has a real\n difficult question for you that you probably should\n answer before all the holiday starts and that's who can pull\n the plug on December 24th. So what this comes down to is\n really sort of one of the critical items when it comes\n to incident response and that's who is able to declare\n an incident and actually then initiate necessary containment\n measures which of course may affect business continuity.\n This is a question that you need to answer well now or you\n should have already answered but if not well think about it\n the next couple days or so and try to figure out who your\n first line SOC incident responders or analysts are\n going to contact. If for example you have some major\n ransomware outbreak and who can actually make the call\n that again you know may cost money may cost business\n continuity and yes may also affect your reputation. Oracle\n today released its monthly critical patch update. This is\n the smaller monthly one not the large quarterly one that\n usually has sort of in excess of a thousand vulnerabilities.\n This one only patches 305 vulnerabilities. The one\n product that I found kind of noteworthy here is Oracle\n Communications. 110 so about a third of the vulnerabilities\n that are being patched as updates are affecting Oracle\n Communications and 90 so almost all of them are\n remotely exploitable without authentication. One of the\n vulnerabilities and that's in the Go SSH implementation does\n have a CVSS base score of 10.0 definitely a product that you\n need to pay attention to in this update. Almost just\n yesterday that I talked about the updates Apple released for\n macOS, iOS and its other operating system. Turns out\n that sadly this update did reintroduce an older bug for\n iOS. This is an IP address leak in the web transport in\n WebKit. This implements HTTP 3 and QUIC for WebKit and as a\n result if you're relying on iCloud private relay your IP\n address may leak. This problem was originally fixed in iOS 26\n .6.1 and had remained fixed in earlier versions of iOS 27 but\n now reappeared with iOS 27.3. Hopefully Apple will soon\n release another update for this. Apparently in the past\n the problem was that if there was no compatible HTTP 3 relay\n available it essentially just bypassed iCloud private relay and\n the fix for it was to essentially just refuse the\n connection and then of course with HTTP 3 you usually fall\n back to HTTP 2. And then just a couple quick updates\n about NemesIIS. It turns out yes there is a worm out there\n now but it appears to be a more focused worm so it's not\n just scanning the entire internet but really more parts\n of the internet as instructed by whoever launches that worm.\n Also a number of breach sort of notifications have come out\n now notifying basically of breaches that were caused by\n the NemesIIS vulnerability. So definitely as we already know\n this is going around this is serious this is something that\n you need to pay attention to. At this point I hope you at\n least attempted to patch your systems. The stage now for\n people who are paying attention is to really sort of\n try to be on the lookout for any systems that you may have\n missed and look for indications of a completed\n exploit attempt using this NemesIIS vulnerability. Well\n that's it for today. So thanks for listening. Thanks for\n liking. Thanks for subscribing. And special\n thanks to everybody who voted for me in the Difference Maker\n Award. I did actually win the Community Choice Lifetime\n Award today. So thanks and talk to you again tomorrow.\nBye",
+      "transcript_checked": true
+    },
     {
       "id": "darknetdiaries-184",
       "show": "darknetdiaries",
@@ -4449,66 +4528,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10112",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Monday, September 28th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in\n Cybersecurity Fundamentals. On Friday, Brad posted a diary\n that's a follow-up to a diary he actually posted a couple\n days earlier. That diary dealt with the MacFinger ClickFix\n campaign and back then Brad identified the eventual\n payload being installed as the Atomic macOS dealer or AMOS.\n Well, it turns out that this wasn't quite right or at least\n Brad isn't certain if it was this particular Steeler or\n maybe a new variant of it or maybe something somewhat\n different that sort of took some inspirations from AMOS\n Steeler. A couple differences here that Brad points out is\n that this Steeler, for example, does use WebSocket in\n order to exfiltrate data. Another sort of little odd\n thing about this Steeler is that it comes in two versions.\n It comes in the ARM and the x86-64 version. It does not\n come as a unified binary that you could use in macOS in\n order to essentially support both architectures. Well, the\n attacker then also exfiltrates data via post requests, but\n the bulk of the command control appears to be\n happening via the WebSocket connection, which may be done\n to evade some data leakage protection products. Well, if\n you need more details, indicators of compromise,\n specifically to the InfoSteeler that was detected\n here, please refer to Brad's diary. Well, the big story\n this weekend was certainly the exploitation of two unpatched\n vulnerabilities in Citrix Netscaler ADC and Citrix\n Netscaler Gateway. This originally sort of emerged as\n sort of a rumor on Friday. Apparently, an information\n security agency in the Netherlands did advise its\n constituency to turn off any Citrix Netscalers on Sunday.\n Citrix then released a patch fixing a total of eight\n vulnerabilities and stating that two of these\n vulnerabilities, both remote code execution\n vulnerabilities, are currently being exploited. The other six\n vulnerabilities aren't really all that harmless either. So\n if you have, for example, HTTP request smuggling, which then\n could be used to essentially attack systems behind Citrix\n Netscaler. Also, feature policy bypass due to improper\n HTTP URL-based expression usage. This is the lowest one\n according to CVSS score with 7.0. But we have a few 8.8\n ones, including one that's sort of interesting here.\n Yeah, there is a TCP initial sequence number prediction of\n vulnerability. Now, in this case, you need to have the TCP\n configuration enabled in Netscaler ADC or Netscaler\n Gateway again. So get these patched, get these patched\n quickly. I don't want to recommend anybody just turn\n off Netscaler just because I know that these are usually\n systems that protect a number of different web applications\n and like. So disabling them is probably going to cause some\n significant disruption of your business. But on the other\n hand, ransomware is going to disrupt your business too. So\n carefully, way off the pros and cons here. And yes,\n definitely, this is a patch that you probably want to rush\n out if you're using Citrix Netscaler. And talking about\n shutting down servers, Kiteworks urged its customers\n to shut down servers on Saturday. So yes, this news is\n coming a bit late. But if you didn't get the message, you\n may want to check in with Kiteworks to see what exactly\n happened there, because I couldn't really find a lot of\n details. The main source here is Heise.de, the German IT\n news outlet. They got a hold of an email that Kiteworks\n sent to customers. And yes, it specified a very specific six\n hour window on Saturday where you should shut down your\n Kiteworks server. Again, this is a secure messaging\n platform. So certainly a critical piece of IT\n infrastructure. Kiteworks did state to Heise that this was\n due to a zero day attack. Now I'm not sure how shutting it\n down for six hours is supposed to help here, whether or not\n there was a patch deployed afterwards. I didn't found an\n indication for this. But again, this may have just been\n communicated to customers directly and not via any\n public channels. So please double check with Kiteworks.\n And Mandiant is reporting that Shiny Hunters continues to\n target Oracle PeopleSoft. And they're targeting June 2026\n vulnerability. But they are now bypassing web application\n firewalls. So remember, if you're using a web application\n firewall to protect yourself from exploitation, it's\n usually time limited protection attackers will find\n ways around it. And the workaround here appears to be\n pretty straightforward and simple, where they're just URL\n encoding one of the letters in the URL, something that\n actually most web application firewalls that I'm aware of\n should be able to handle. But apparently there are\n sufficient number of firewalls that don't. And that leads\n sort of to a renewed search of exploitation of PeopleSoft by\n Shiny Hunters. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for recommending this\n podcast. As always, special thanks for leaving good\n comments on your favorite podcast platform. And that's\n it for today. And talk to you again tomorrow. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10110",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10110",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10110.mp3",
-      "title": "SANS Stormcast Friday, September 25th, 2026: Tricky Phishing URL; MacSync Malware Update; SolarWinds Observable Patch",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Friday, September 25th, 2026: Tricky Phishing URL; MacSync Malware Update; SolarWinds Observable Patch",
-      "show_notes": [
-        {
-          "heading": "One URL, Three Different Tricks",
-          "links": [
-            "https://isc.sans.edu/diary/33366"
-          ]
-        },
-        {
-          "heading": "Send GitLab an email, push to main",
-          "links": [
-            "https://www.aikido.dev/blog/gitlab-email-push-to-main"
-          ]
-        },
-        {
-          "heading": "macOS MacSync Malware Update",
-          "links": [
-            "https://securelist.com/macsync-new-version/121383/"
-          ]
-        },
-        {
-          "heading": "SolarWinds Observability Self-Hosted 2026.2.3",
-          "links": [
-            "https://documentation.solarwinds.com/en/success_center/orionplatform/content/release_notes/hco_2026-2-3_release_notes.htm"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-25T03:45:12+00:00",
-      "duration_seconds": 430,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10110.mp3",
-      "audio_length_bytes": 6020677,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10110",
-      "categories": [
-        "solarwinds",
-        "macos",
-        "macsync",
-        "malware",
-        "patch",
-        "gitlab",
-        "phishing"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10110",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Friday, September 25th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from Las\n Vegas, Nevada. And today's episode is brought to you by\n the SANS.edu Graduate Certificate Program in\n Industrial Control Systems Security. First story comes\n from Xavier. Xavier looked at, well, an interesting phishing\n email with a URL that as Xavier analyzed it uses three\n different tricks. Now, first of all, it uses the good old\n user info field, which has often been abused in phishing.\n It's where in old style browsers, you were able to\n prefix a URL with a username and a password. These days,\n they should pretty much be ignored, but well, still works\n in the sense that you still end up at the actual URL that\n follows that username. Now, the first trick here that the\n attacker used was to make the username password part\n actually unique to the particular email. So that\n makes filtering a little bit more difficult. Also, the host\n name is actually invalid. The first label of the host name\n ends in two dashes. Well, host names or labels cannot end in\n two dashes or dashes at all, according to the RFC. But as\n so many things, it will just work. In the end, of course,\n we do have the email address that the particular phishing\n attack went to, which will then be used in order to pre\n fill any phishing page with the right email address and\n often things like logos for the particular trusted domain.\n So it's an interesting URL being used here, something\n that definitely can be blocked, but may not be\n blocked because, well, it may not be recognized even as a\n valid URL, or may be wrongly characterized as the trusted\n host name, not the one that the attacker is actually\n using, due to the use of multiple ad symbols in the\n URL. Well, in second day in a row that we have a story from\n aikido. This particular story affects GitLab. And while\n maybe technically not a vulnerability, it's certainly\n a significant weakness. GitLab allows you to configure an\n email address that can be used to send various requests to\n your GitLab repositories. Now the trick with these email\n addresses is that they include a secret, basically a random\n string, that is the only thing that really authenticates\n these email addresses. What makes the thing even worse is\n that, well, these email addresses have wide reaching\n permissions. Now the email address ends, for example,\n with dash issue, which would allow you to add an issue. But\n by changing this suffix, different features are\n available to anybody who knows the secret string. How would\n an attacker learn about the email address and the secret\n string? Well, apparently, according to aikido, some\n users of GitLab may not properly understand the power\n of these email addresses. And it may be sounding benign to\n the user to provide, for example, as part of a readme,\n an email address with the dash issue suffix to their\n customers in order to allow them to easily report issues\n with the application. On the other hand, it's pretty\n straightforward to then change the suffix to other features\n that are available via via these email addresses, like,\n for example, push or merge requests with the email\n address, just by sending a simple email to the particular\n address. Apparently, it's not possible to limit the from\n address, which wouldn't be all that strong anyway, but still\n a little bit better, or apply other restrictions to the\n addresses once they are defined. And Kaspersky found a\n new version of the Mac sync malware. Now, this malware\n typically spreads via click fix exploits, but has also\n been found to impersonate, for example, crypto coin wallets.\n One particular case, the attacker even set up a\n complete webpage for the crypto coin wallet application\n to make it look more legit. Now, where things get a little\n bit different now is, and I think that's the most\n interesting part of this, that the part of the payload is\n actually retrieved via the iCloud calendar. So by\n retrieving and syncing calendar entries, the payload\n is being retrieved to the system.\n And the other part of the Mac sync is that it is not the\n same as the main thing that you typically find in\n organizations. And even on the host of endpoint defenses, it\n may even evade some of the techniques that they're using,\n because well, it never really sort of is received via the\n network, at least not in a visible way. The other part\n that changed with Mac sync is that it now uses binaries,\n compiled Objective C or Swift code, and no longer just uses\n scripting languages.\n And SolarWinds released update for SolarWinds observability.\n So if you're self hosting this product, you may want to\n consider updating. Now, both vulnerabilities are remote\n code execution vulnerabilities. Neither of\n the vulnerabilities does require authentication.\n However, one requires specific insecure, so known insecure\n configuration that's not default. The other one does\n require specific communication modes to be enabled. I would\n still try to get this patch that just in case that a\n configuration changes later, wouldn't really rely on just\n running the right not vulnerable configuration from\n protecting you here in the longer term. Well, and that's\n it for today. So thanks again for listening. Thanks for\n liking. Thanks for subscribing. Thanks for\n leaving good comments about this podcast in your favorite\n podcast platform. And talk to you again on Monday. Bye.",
       "transcript_checked": true
     }
   ]
