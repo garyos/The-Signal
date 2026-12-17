@@ -1,6 +1,77 @@
 {
-  "fetched_at": "2026-12-16T19:14:39.072468+00:00",
+  "fetched_at": "2026-12-17T09:08:03.606731+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10222",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10222",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10222.mp3",
+      "title": "Cisco ASA/FTD Exploited VPN RCE; BSI Keenadu Android Warnings; Oracle24Shell XDB RCE (Dec 17 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Cisco ASA/FTD Exploited VPN RCE; BSI Keenadu Android Warnings; Oracle24Shell XDB RCE (Dec 17 2026)",
+      "show_notes": [
+        {
+          "heading": "The Stormcast covers Cisco's patch for the exploited ASA/FTD VPN web server remote code execution vulnerability CVE-2026-131524, BSI's pop-up warnings on Android devices infected with Keenadu malware, and Oracle24Shell, a pre-authentication remote code execution flaw in Oracle XML DB.",
+          "links": []
+        },
+        {
+          "heading": "Cisco ASA/FTD VPN Web Server Remote Code Execution (CVE-2026-131524)",
+          "links": []
+        },
+        {
+          "heading": "Cisco released an advisory for CVE-2026-131524, a critical remote code execution vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) software that lets an unauthenticated attacker execute code as root. The vulnerability is already being exploited, and devices are vulnerable if IKEv2 remote access VPN with client services or SSL VPN is enabled, so patch quickly and assume compromise.",
+          "links": [
+            "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+          ]
+        },
+        {
+          "heading": "BSI Displays Malware Warning on Infected Devices",
+          "links": []
+        },
+        {
+          "heading": "Germany's Federal Office for Information Security (Bundesamt f r Sicherheit in der Informationstechnik, BSI), with support from Deutsche Telekom, is displaying pop-up messages on Android devices infected with Keenadu, supply-chain malware that comes pre-installed in device firmware and loads additional malware such as adware. The pop-ups link to a BSI page with details and say they will not ask for payments or information, but such notifications make it harder for users to tell real warnings from fraudulent ones.",
+          "links": [
+            "https://www.heise.de/en/news/BSI-displays-malware-warning-on-infected-devices-11562961.html"
+          ]
+        },
+        {
+          "heading": "Oracle24Shell: Oracle XML DB Remote Code Execution (CVE-2026-127507)",
+          "links": []
+        },
+        {
+          "heading": "The Xint team published details of Oracle24Shell, CVE-2026-127507, a pre-authentication remote code execution vulnerability in Oracle XML DB that Oracle patched this week in its December 2026 Critical Security Patch Update. A malformed Authorization header makes a length calculation return minus one, causing an integer underflow and out-of-bounds write, and the advice is to patch and not expose XML DB to the Internet.",
+          "links": [
+            "https://xint.io/blog/oracle24shell-remote-code-execution"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-17T02:55:12+00:00",
+      "duration_seconds": 367,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10222.mp3",
+      "audio_length_bytes": 5147829,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10222",
+      "categories": [
+        "cisco asa",
+        "cisco ftd",
+        "cve-2026-131524",
+        "ssl vpn",
+        "bsi",
+        "keenadu",
+        "oracle xml db",
+        "cve-2026-127507"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10222",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Thursday, December 17, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Washington, D.C. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in Cloud\n Security. Well, today's patch for an already exploited\n vulnerability comes to you courtesy of Cisco. Cisco\n released a security bulletin with details about a patch and\n a vulnerability in the Cisco Secure Firewall Adaptive\n Security Appliance or ASA as well as the Secure Firewall\n Threat Defense Software VPN web server. The vulnerability\n we are talking about here is a remote code execution\n vulnerability that allows an unauthenticated user to\n trigger a remote code execution as root, possibly\n resulting as the advisory states in complete compromise\n of the affected device. Needless to say, given that\n this is already exploited, you must patch this quickly. And\n yes, you should assume compromise. So hopefully\n you'll get this in before the weekend and figure out whether\n or not you're vulnerable. In order to be vulnerable, you\n must have the IKE version 2 Remote Access VPN with client\n services or the SSL VPN enabled on affected devices. The\n German Office of Information Security has taken the unusual\n step to display pop-up messages on mobile devices\n affected with the Keenadu malware. Keenadu is a supply\n chain malware. It comes pre-installed on Android devices\n and by itself it's really just a loader. It loads additional\n malware onto the device as instructed by the command and\n control channel. And in the case it has been observed to\n download additional malware, it was often adware or for\n example search engine modifiers, which will again\n inject ads into search engine results. This is a somewhat\n unusual step in particular since the pop-ups are created\n on essentially devices that they believe to be infected.\n They state that German Telecom, the German\n telecommunications provider, has offered assistance and has\n been helping in displaying these pop-up notifications.\n The exact mechanisms used to display the pop-ups is not\n clear but doesn't appear to be using the malware itself. So\n some kind of Android built-in feature and it's also not\n clear if Telecom really has just provided sort of\n the respective IP addresses or if they're also actively\n assisting in displaying these pop-up notifications. This is\n something that has been attempted before where\n essentially various organizations attempted to\n notify users of infected devices to assist them in\n removing the malware from their systems. There have also\n been very few attempts to actually actively remove the\n malware. One problem with all these notifications has always\n been in the past that it is then very difficult for end\n users to distinguish real notifications from fraudulent\n ones. And I haven't really seen a great solution here how\n to accomplish that. Now the message that's being displayed\n on the mobile device specifically states that these\n messages shouldn't really do anything like payment related\n or ask for any information. They are linking then to a\n specific page at the office's web page that provides more\n detail about the matter. And Xint team has released details\n regarding a vulnerability that Oracle just patched this week.\n This vulnerability is a remote code execution vulnerability\n in the XMLDB. Now the XML database does provide access\n via HTTP so there is a chance that people actually expose it\n to the Internet which I would find otherwise highly unlikely\n for an Oracle database. Now the problem here is if a\n malformed authorization header is being sent to the database\n then you have your classic memory mishandling\n vulnerability. There is a length being calculated that\n turns out to be minus one so you basically end up with an\n integer overflow and that can then lead to the remote code\n execution. The blog post by Xint goes into quite a bit of\n detail how to exploit this vulnerability. I would\n certainly rate it as very exploitable at this particular\n point in time. Regardless make sure you don't expose this\n database also the XMLDB part to the Internet even though it\n may sound a little bit like a good idea to use JavaScript or\n so to directly connect to it. And of course as always patch.\n Well that's it for today so thanks again for listening.\n Thanks for liking. Thanks for subscribing. And thanks for\n any feedback that you may be having. For next week, we\n probably will only have podcasts for Monday, Tuesday,\n Wednesday; Thursday, Friday are company holidays here in\n the US. So thanks and talk to you again tomorrow. Bye. Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10220",
       "show": "stormcast",
@@ -96,7 +167,7 @@
             "https://mazehq.com/darknet",
             "https://darknetdiaries.com/sponsors/",
             "https://shop.darknetdiaries.com",
-            "https://darknetdaries.com/episode/184"
+            "https://darknetdiaries.com/episode/184"
           ]
         }
       ],
@@ -4467,67 +4538,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10114",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Tuesday September 29th edition\n of the SANS Internet Storm Center's Stormcast. My name is\n Johannes Ullrich, recording today from Ottawa, Canada. And\n this episode is brought to you by the SANS.edu Graduate\n Certificate Program in Incident Response. Well today\n we got some interesting patches from Apple. Apple\n released patches or updates for pretty much all of its\n operating systems, but only the last generation of its\n operating systems actually got security fixes. These security\n fixes do apply a patch for one individual vulnerability in\n core graphics. It's exploited currently in the wild and\n Apple has been notified of this exploitation by the Meta\n Product Security Team. So this is a patch that you want to\n apply if you're still running iOS 26 or macOS 26. They even\n released an update for macOS 15. The updates that were\n released for the 27 versions of the operating systems,\n again, they do not include any security content, but just\n functional issues. So that's the usual cleanup release that\n we often have seen sort of a couple weeks after a\n particular major version of the operating system was\n released by Apple. And then let's stick with Apple here\n for another story. We do have a proof of concept for a local\n privilege escalation vulnerability. This\n vulnerability was patched two weeks ago. So in the last\n security update that we got for macOS, it's a privilege\n escalation vulnerability in macOS core services. The\n reason I mention it is that I don't see a lot of proof of\n concept code like this being published for these macOS\n vulnerabilities. And core services has had issues with\n privilege escalations in the past. So assumption is it will\n have privilege escalations in the future, which of course\n means with a proof of concept like this being available, it\n may be easier for attackers to then exploit these future\n vulnerabilities. So take them a bit more serious. Microsoft\n published something that definitely the threat hunters\n in the audience will like, and that's a write-up of Needy\n Mantis. Needy Mantis is one of these more sophisticated\n command control tools that's being deployed as an implant\n after the initial compromise. Microsoft believes this sort\n of came out of the same group that also is associated with a\n daemon tool, some of the supply chain compromises.\n Kaspersky apparently did write about it. Now a couple\n interesting things here, and again, particular from sort of\n a detection and response point of view, this malware does use\n some legitimate DLLs it will find on the system. So if you\n have, for example, tight VNC or curl and other tools like\n this installed on the system, it will use the features via\n the DLLs that are deployed by the tools. So if you are\n finding that this implant uses some of these DLLs, well,\n don't just simply erase them. Double check first whether or\n not these tools are supposed to be installed and whether\n these DLLs are still legitimate that you're\n finding. Also again, more use of WebSocket here for data\n exfiltration. Interesting, some little twist here where\n it does send a set cookie header that also exfiltrates\n some details about the system it's installed on. The first\n install of the malware is very basic, only has a couple\n different commands, but most importantly, it has the\n ability to load additional modules. And that's something\n that we have definitely seen quite commonly these days in\n more advanced malware that they basically don't want to\n give away everything the malware can do right away, but\n then only sort of load specific modules as needed.\n And then we got a really interesting research paper,\n probably not the most critical attack, but one of those neat\n things that I think makes you think a little bit deeper\n about operating systems, at least that I ever so often\n like these types of attacks. This comes from several\n research researchers at the Graz University of Technology\n in Austria. And it's about file notifications. So all\n operating systems, Windows, Linux, Mac OS have to some\n extent the ability to notify software whenever a file\n changes. And that's quite important. If you, for\n example, have an editor or so that changes a file, you\n automatically want to, for example, recompile software\n whenever the file changes. And so you can subscribe to these\n file notifications. But what surprised me is that it's\n possible for an attacker to receive notifications for\n files that the attacker actually doesn't even have\n read access to. So in this case, the attacker just has to\n know what the file is being called, and then they're able\n to subscribe to these events. And that's, of course,\n particularly interesting when you're talking about editor\n files, where the file may be updated as the user types. And\n that, of course, gives you then some insight into\n keystroke rhythms and maybe potentially into the content\n of specific file. So one of those interesting sort of site\n channel attacks emerges then out of the ability to actually\n receive these file notifications. More details in\n the paper. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for subscribing to this\n podcast and talk to you again tomorrow. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10112",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10112",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10112.mp3",
-      "title": "SANS Stormcast Monday, September 28th, 2026: Macfinger Details; NetScaler 0-Day; KiteWorks 0-Day; ShinyHunters and PeopleSoft",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Monday, September 28th, 2026: Macfinger Details; NetScaler 0-Day; KiteWorks 0-Day; ShinyHunters and PeopleSoft",
-      "show_notes": [
-        {
-          "heading": "A Closer Look at Malware From the Macfinger ClickFix Campaign",
-          "links": [
-            "https://isc.sans.edu/diary/A%20Closer%20Look%20at%20Malware%20From%20the%20Macfinger%20ClickFix%20Campaign/33368"
-          ]
-        },
-        {
-          "heading": "Citrix NetScaler ADC and Citrix NetScaler Gateway Security Bulletin for CVE-2026-88771 through CVE-2026-88778",
-          "links": [
-            "https://community.citrix.com/techzone-blogs/110_security-updates/netscaler-adc-and-netscaler-gateway-security-bulletin-for-cve-2026-88771-through-cve-2026-88778/"
-          ]
-        },
-        {
-          "heading": "KiteWorks Urges Customers to Shut Down Servers",
-          "links": [
-            "https://www.heise.de/en/news/Imminent-Zero-Day-Attack-KiteWorks-Urges-Customers-to-Shut-Down-Servers-11466375.html"
-          ]
-        },
-        {
-          "heading": "ShinyHunters Renewed Mass Exploitation Campaign Targeting Oracle PeopleSoft",
-          "links": [
-            "https://cloud.google.com/blog/topics/threat-intelligence/shinyhunters-renewed-mass-exploitation-campaign-targeting-oracle-peoplesoft"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-28T02:00:02+00:00",
-      "duration_seconds": 400,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10112.mp3",
-      "audio_length_bytes": 5600796,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10112",
-      "categories": [
-        "shinyhunters",
-        "peoplesoft",
-        "waf",
-        "kiteworks",
-        "citrix",
-        "netscaler",
-        "adc",
-        "macfinger"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10112",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Monday, September 28th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in\n Cybersecurity Fundamentals. On Friday, Brad posted a diary\n that's a follow-up to a diary he actually posted a couple\n days earlier. That diary dealt with the MacFinger ClickFix\n campaign and back then Brad identified the eventual\n payload being installed as the Atomic macOS dealer or AMOS.\n Well, it turns out that this wasn't quite right or at least\n Brad isn't certain if it was this particular Steeler or\n maybe a new variant of it or maybe something somewhat\n different that sort of took some inspirations from AMOS\n Steeler. A couple differences here that Brad points out is\n that this Steeler, for example, does use WebSocket in\n order to exfiltrate data. Another sort of little odd\n thing about this Steeler is that it comes in two versions.\n It comes in the ARM and the x86-64 version. It does not\n come as a unified binary that you could use in macOS in\n order to essentially support both architectures. Well, the\n attacker then also exfiltrates data via post requests, but\n the bulk of the command control appears to be\n happening via the WebSocket connection, which may be done\n to evade some data leakage protection products. Well, if\n you need more details, indicators of compromise,\n specifically to the InfoSteeler that was detected\n here, please refer to Brad's diary. Well, the big story\n this weekend was certainly the exploitation of two unpatched\n vulnerabilities in Citrix Netscaler ADC and Citrix\n Netscaler Gateway. This originally sort of emerged as\n sort of a rumor on Friday. Apparently, an information\n security agency in the Netherlands did advise its\n constituency to turn off any Citrix Netscalers on Sunday.\n Citrix then released a patch fixing a total of eight\n vulnerabilities and stating that two of these\n vulnerabilities, both remote code execution\n vulnerabilities, are currently being exploited. The other six\n vulnerabilities aren't really all that harmless either. So\n if you have, for example, HTTP request smuggling, which then\n could be used to essentially attack systems behind Citrix\n Netscaler. Also, feature policy bypass due to improper\n HTTP URL-based expression usage. This is the lowest one\n according to CVSS score with 7.0. But we have a few 8.8\n ones, including one that's sort of interesting here.\n Yeah, there is a TCP initial sequence number prediction of\n vulnerability. Now, in this case, you need to have the TCP\n configuration enabled in Netscaler ADC or Netscaler\n Gateway again. So get these patched, get these patched\n quickly. I don't want to recommend anybody just turn\n off Netscaler just because I know that these are usually\n systems that protect a number of different web applications\n and like. So disabling them is probably going to cause some\n significant disruption of your business. But on the other\n hand, ransomware is going to disrupt your business too. So\n carefully, way off the pros and cons here. And yes,\n definitely, this is a patch that you probably want to rush\n out if you're using Citrix Netscaler. And talking about\n shutting down servers, Kiteworks urged its customers\n to shut down servers on Saturday. So yes, this news is\n coming a bit late. But if you didn't get the message, you\n may want to check in with Kiteworks to see what exactly\n happened there, because I couldn't really find a lot of\n details. The main source here is Heise.de, the German IT\n news outlet. They got a hold of an email that Kiteworks\n sent to customers. And yes, it specified a very specific six\n hour window on Saturday where you should shut down your\n Kiteworks server. Again, this is a secure messaging\n platform. So certainly a critical piece of IT\n infrastructure. Kiteworks did state to Heise that this was\n due to a zero day attack. Now I'm not sure how shutting it\n down for six hours is supposed to help here, whether or not\n there was a patch deployed afterwards. I didn't found an\n indication for this. But again, this may have just been\n communicated to customers directly and not via any\n public channels. So please double check with Kiteworks.\n And Mandiant is reporting that Shiny Hunters continues to\n target Oracle PeopleSoft. And they're targeting June 2026\n vulnerability. But they are now bypassing web application\n firewalls. So remember, if you're using a web application\n firewall to protect yourself from exploitation, it's\n usually time limited protection attackers will find\n ways around it. And the workaround here appears to be\n pretty straightforward and simple, where they're just URL\n encoding one of the letters in the URL, something that\n actually most web application firewalls that I'm aware of\n should be able to handle. But apparently there are\n sufficient number of firewalls that don't. And that leads\n sort of to a renewed search of exploitation of PeopleSoft by\n Shiny Hunters. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for recommending this\n podcast. As always, special thanks for leaving good\n comments on your favorite podcast platform. And that's\n it for today. And talk to you again tomorrow. Bye.",
       "transcript_checked": true
     }
   ]

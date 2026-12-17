@@ -2,6 +2,77 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10222",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10222",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10222.mp3",
+      "title": "Cisco ASA/FTD Exploited VPN RCE; BSI Keenadu Android Warnings; Oracle24Shell XDB RCE (Dec 17 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Cisco ASA/FTD Exploited VPN RCE; BSI Keenadu Android Warnings; Oracle24Shell XDB RCE (Dec 17 2026)",
+      "show_notes": [
+        {
+          "heading": "The Stormcast covers Cisco's patch for the exploited ASA/FTD VPN web server remote code execution vulnerability CVE-2026-131524, BSI's pop-up warnings on Android devices infected with Keenadu malware, and Oracle24Shell, a pre-authentication remote code execution flaw in Oracle XML DB.",
+          "links": []
+        },
+        {
+          "heading": "Cisco ASA/FTD VPN Web Server Remote Code Execution (CVE-2026-131524)",
+          "links": []
+        },
+        {
+          "heading": "Cisco released an advisory for CVE-2026-131524, a critical remote code execution vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) and Secure Firewall Threat Defense (FTD) software that lets an unauthenticated attacker execute code as root. The vulnerability is already being exploited, and devices are vulnerable if IKEv2 remote access VPN with client services or SSL VPN is enabled, so patch quickly and assume compromise.",
+          "links": [
+            "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-asaftd-vpn-rce-r4rHZ4QV"
+          ]
+        },
+        {
+          "heading": "BSI Displays Malware Warning on Infected Devices",
+          "links": []
+        },
+        {
+          "heading": "Germany's Federal Office for Information Security (Bundesamt f r Sicherheit in der Informationstechnik, BSI), with support from Deutsche Telekom, is displaying pop-up messages on Android devices infected with Keenadu, supply-chain malware that comes pre-installed in device firmware and loads additional malware such as adware. The pop-ups link to a BSI page with details and say they will not ask for payments or information, but such notifications make it harder for users to tell real warnings from fraudulent ones.",
+          "links": [
+            "https://www.heise.de/en/news/BSI-displays-malware-warning-on-infected-devices-11562961.html"
+          ]
+        },
+        {
+          "heading": "Oracle24Shell: Oracle XML DB Remote Code Execution (CVE-2026-127507)",
+          "links": []
+        },
+        {
+          "heading": "The Xint team published details of Oracle24Shell, CVE-2026-127507, a pre-authentication remote code execution vulnerability in Oracle XML DB that Oracle patched this week in its December 2026 Critical Security Patch Update. A malformed Authorization header makes a length calculation return minus one, causing an integer underflow and out-of-bounds write, and the advice is to patch and not expose XML DB to the Internet.",
+          "links": [
+            "https://xint.io/blog/oracle24shell-remote-code-execution"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-17T02:55:12+00:00",
+      "duration_seconds": 367,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10222.mp3",
+      "audio_length_bytes": 5147829,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10222",
+      "categories": [
+        "cisco asa",
+        "cisco ftd",
+        "cve-2026-131524",
+        "ssl vpn",
+        "bsi",
+        "keenadu",
+        "oracle xml db",
+        "cve-2026-127507"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10222",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Thursday, December 17, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Washington, D.C. And this episode is brought to you by\n the SANS.edu Graduate Certificate Program in Cloud\n Security. Well, today's patch for an already exploited\n vulnerability comes to you courtesy of Cisco. Cisco\n released a security bulletin with details about a patch and\n a vulnerability in the Cisco Secure Firewall Adaptive\n Security Appliance or ASA as well as the Secure Firewall\n Threat Defense Software VPN web server. The vulnerability\n we are talking about here is a remote code execution\n vulnerability that allows an unauthenticated user to\n trigger a remote code execution as root, possibly\n resulting as the advisory states in complete compromise\n of the affected device. Needless to say, given that\n this is already exploited, you must patch this quickly. And\n yes, you should assume compromise. So hopefully\n you'll get this in before the weekend and figure out whether\n or not you're vulnerable. In order to be vulnerable, you\n must have the IKE version 2 Remote Access VPN with client\n services or the SSL VPN enabled on affected devices. The\n German Office of Information Security has taken the unusual\n step to display pop-up messages on mobile devices\n affected with the Keenadu malware. Keenadu is a supply\n chain malware. It comes pre-installed on Android devices\n and by itself it's really just a loader. It loads additional\n malware onto the device as instructed by the command and\n control channel. And in the case it has been observed to\n download additional malware, it was often adware or for\n example search engine modifiers, which will again\n inject ads into search engine results. This is a somewhat\n unusual step in particular since the pop-ups are created\n on essentially devices that they believe to be infected.\n They state that German Telecom, the German\n telecommunications provider, has offered assistance and has\n been helping in displaying these pop-up notifications.\n The exact mechanisms used to display the pop-ups is not\n clear but doesn't appear to be using the malware itself. So\n some kind of Android built-in feature and it's also not\n clear if Telecom really has just provided sort of\n the respective IP addresses or if they're also actively\n assisting in displaying these pop-up notifications. This is\n something that has been attempted before where\n essentially various organizations attempted to\n notify users of infected devices to assist them in\n removing the malware from their systems. There have also\n been very few attempts to actually actively remove the\n malware. One problem with all these notifications has always\n been in the past that it is then very difficult for end\n users to distinguish real notifications from fraudulent\n ones. And I haven't really seen a great solution here how\n to accomplish that. Now the message that's being displayed\n on the mobile device specifically states that these\n messages shouldn't really do anything like payment related\n or ask for any information. They are linking then to a\n specific page at the office's web page that provides more\n detail about the matter. And Xint team has released details\n regarding a vulnerability that Oracle just patched this week.\n This vulnerability is a remote code execution vulnerability\n in the XMLDB. Now the XML database does provide access\n via HTTP so there is a chance that people actually expose it\n to the Internet which I would find otherwise highly unlikely\n for an Oracle database. Now the problem here is if a\n malformed authorization header is being sent to the database\n then you have your classic memory mishandling\n vulnerability. There is a length being calculated that\n turns out to be minus one so you basically end up with an\n integer overflow and that can then lead to the remote code\n execution. The blog post by Xint goes into quite a bit of\n detail how to exploit this vulnerability. I would\n certainly rate it as very exploitable at this particular\n point in time. Regardless make sure you don't expose this\n database also the XMLDB part to the Internet even though it\n may sound a little bit like a good idea to use JavaScript or\n so to directly connect to it. And of course as always patch.\n Well that's it for today so thanks again for listening.\n Thanks for liking. Thanks for subscribing. And thanks for\n any feedback that you may be having. For next week, we\n probably will only have podcasts for Monday, Tuesday,\n Wednesday; Thursday, Friday are company holidays here in\n the US. So thanks and talk to you again tomorrow. Bye. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10220",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
@@ -96,7 +167,7 @@
             "https://mazehq.com/darknet",
             "https://darknetdiaries.com/sponsors/",
             "https://shop.darknetdiaries.com",
-            "https://darknetdaries.com/episode/184"
+            "https://darknetdiaries.com/episode/184"
           ]
         }
       ],
