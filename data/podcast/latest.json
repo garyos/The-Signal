@@ -1,6 +1,79 @@
 {
-  "fetched_at": "2026-12-17T15:32:41.923127+00:00",
+  "fetched_at": "2026-12-18T09:02:40.738891+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10224",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10224",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10224.mp3",
+      "title": "MCP Scans and AI-Named SSH Logins; PHP Security Update; Exploited Barracuda ESG Flaw (Dec 18 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. MCP Scans and AI-Named SSH Logins; PHP Security Update; Exploited Barracuda ESG Flaw (Dec 18 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast for December 18, 2026, Johannes Ullrich discusses an ISC guest diary on scans for Model Context Protocol (MCP) servers and SSH logins using AI-tool usernames, a PHP security update fixing escapeshellcmd shell escaping and MySQL string escaping bypasses, and the exploited unauthenticated command injection vulnerability CVE-2026-151754 in the Barracuda Email Security Gateway (ESG).",
+          "links": []
+        },
+        {
+          "heading": "Probing for AI Tooling: MCP Scans and AI-Named SSH Logins",
+          "links": []
+        },
+        {
+          "heading": "ISC intern Mishal Thomas, a SANS.edu undergraduate student, analyzed DShield honeypot data showing a steady stream of scans for exposed MCP servers, many from researchers, along with SSH login attempts using AI-tool usernames such as claude and openclaw. The diary advises not exposing MCP servers, securing SSH access with key-based authentication, and avoiding default usernames.",
+          "links": [
+            "https://isc.sans.edu/diary/Probing%20for%20AI%20Tooling%3A%20MCP%20Scans%20and%20AI-Named%20SSH%20Logins%20%5BGuest%20Diary%5D/33596"
+          ]
+        },
+        {
+          "heading": "PHP Update",
+          "links": []
+        },
+        {
+          "heading": "PHP released a security update that fixes several memory allocation vulnerabilities and two related injection flaws: a shell escaping bypass in escapeshellcmd (CVE-2026-128988) that is exploitable with certain legacy character sets, and a MySQL string escaping bypass (CVE-2026-151070) affecting mysqli_real_escape_string on gb18030 connections. The fixes are in PHP 8.2.37, 8.3.38, 8.4.29, 8.5.14, and 8.6.1.",
+          "links": [
+            "https://github.com/php/php-src/security/advisories/GHSA-2pc2-jj6q-5rph",
+            "https://github.com/php/php-src/security/advisories/GHSA-8w5p-3fr7-83xp"
+          ]
+        },
+        {
+          "heading": "Unauthenticated Command Injection Vulnerability in Barracuda Email Security Gateway (ESG) CVE-2026-151754",
+          "links": []
+        },
+        {
+          "heading": "Barracuda patched an unauthenticated command injection vulnerability in a component of the ESG web interface, which Barracuda says has been exploited against a limited number of appliances to obtain root access, install persistent malicious files, and remove log entries. Patch BNSF-40690 covers firmware 9.2.x through 9.4.x, and 9.1.x and earlier must upgrade to 9.4.0.033.",
+          "links": [
+            "https://trust.barracuda.com/security/cve-2026-151754"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-18T03:05:10+00:00",
+      "duration_seconds": 290,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10224.mp3",
+      "audio_length_bytes": 4077661,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10224",
+      "categories": [
+        "mcp",
+        "ssh",
+        "ai tooling",
+        "honeypot",
+        "php",
+        "escapeshellcmd",
+        "cve-2026-151070",
+        "barracuda esg",
+        "cve-2026-151754"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10224",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Friday December 18th, 2026\n edition of the SANS Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Washington DC. This episode is brought to you by the SANS.edu\n Undergraduate Certificate Program in Cybersecurity\n Fundamentals. In Diaries today we have one of our\n Undergraduate Interns, Mishal Thomas talk about\n some of the attacks against AI tooling. This is something we\n have talked about before but what Mishal does here is\n actually combine some of the attacks and observations\n against our web honeypot with attacks against our SSH\n honeypot where both of them are related to AI tooling. The\n web attacks that Mishal looked at were mostly against\n MCP servers and then the SSH attacks used well-known sort\n of usernames like Claude or OpenClaw and the like that we\n had actually a diary about a couple weeks ago just about\n the SSH part of these attacks. And what Mishal observed\n here was that first of all a steady stream of these attacks\n in particular are increasing later in the year. Now as far\n as the attacks against MCP servers go they sort of\n started mid-year around end of June that's where we really\n sort of started having the main surge. Also interesting\n here a lot of these attacks and really a very large\n percentage I think the majority of these attacks can\n actually be also attributed to researchers that are just\n scanning and searching for exposed MCP servers. So\n overall well don't leave your MCP servers exposed make sure\n you are securing any SSH access to it and well maybe don't use\n sort of the default usernames for whatever bot you're using\n just as a little bit an additional protection in\n addition of course to standard SSH best practices like the use\n of keys for authentication. And then we got another PHP\n update. This PHP update was again pre-announced yesterday\n and today it was released. There are a number of memory\n allocation vulnerabilities being patched and two little\n bit related injection vulnerabilities. First of all\n we do have a shell escaping bypass. This is a\n vulnerability in the PHP escape shell command function.\n Never really personally liked this function. I wish PHP\n would sort of have a cleaner execve kind of implementation\n which it has but they really push you towards merging\n commands and user input using these commands like PHP escape\n shell command. It's exploitable if you are using\n specific character sets. So in real life probably nothing\n that you'll see often exploited. And then very\n similar we do have a MySQL related vulnerability. It's\n also an injection vulnerability. This relies on\n using the MySQLi real_escape_string command. Now in MySQL\n or SQL in general in PHP we do have prepared statements. So\n this particular vulnerability should be avoidable. And I\n never really liked using MySQL real escape string instead of\n using proper prepared statements. And Barracuda\n patched an unauthenticated command injection\n vulnerability in its email security gateway. This\n vulnerability has already been exploited against a limited\n number of devices as Barracuda says. Meaning there are\n actually a couple customers that have not been compromised\n yet. But if you have one of these devices assume\n compromise. In particular if the web interface for your\n email security gateway is exposed.\n And that is it for today and it's it for this week. Thanks\n for listening. Thanks for liking. Thanks for\n subscribing. And talk to you again on Monday. Bye.\n Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10222",
       "show": "stormcast",
@@ -4476,68 +4549,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10116",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Wednesday, September 30th,\n 2026 edition of the SANS Internet Storm Center's Stormcast.\n My name is Johannes Ullrich, recording today from Ottawa,\n Canada. And this episode is brought to you by the SANS.edu\n Graduate Certificate Program in Cyber Defense Operations.\n In today's diary we are seeing in our honeypots some requests\n for wordfence-wav.php. This file is typically associated\n with WordFence, a company that is protecting WordPress\n instances. The way WordFence works is essentially a web\n application firewall that is specifically targeting\n WordPress. WordPress and this file wordfence-wav.php is\n installed as part of its more advanced extended protection\n feature. Now there are a couple reasons why attackers\n may scan for this file. Most likely they are trying to find\n sites that are protected by a wordfence or maybe sites that\n were protected by wordfence in the past. So either way they\n are likely trying to evade the wordfence protection by either\n hitting these sites directly without going through the\n proxy or by maybe targeting sites that used to have\n wordfence installed but are no longer using their service.\n And with that of course they may still be relying on that\n protection. If you have any more insight, if you are using\n wordfence or more familiar with this particular file and\n configuration directives around it, let us know. But\n this file does not actually contain any secrets or\n anything that a nethacker could use to gain an advantage\n over the site other than figuring out that it is\n protected by wordfence. So in these days running an ad\n blocker is sort of a must for many users in particular since\n we have often mentioned how advertisements are being used\n to advertise malicious software. However, not all ad\n blockers are created the same. The am I being pwned blog has\n an interesting post about Popper Blocker. Popper Blocker\n advertised itself as an ad blocker and pop-up blocker but\n instead it's really more spyware. It exfiltrates every\n single URL that you're visiting which may make some\n sense if you consider that it may check whether or not\n they're hosting ads. But in addition to that they're also\n exfiltrating all the chats that you're having with some\n of the top AI tools. So definitely malware or spyware\n and violating Google's own policies about this. More\n details in the blog about what it exactly logs. Now one way\n how it probably makes it past some of the tests being run on\n these plugins before they're being added to the Google Play\n Store is that when you first download it it doesn't really\n do much. It then loads a script that it interprets in\n its own custom scripting language and these additional\n scripts that it loads are actually enabling the spyware\n functionality. Looks like more than two million users have\n downloaded it so far and are amazingly happy with it based\n on the 4.8 star rating.\n I think we got a little bit of weird interesting story about\n a MikroTik and router OS. CISA published an advisory\n with a summary of a new vulnerability in router OS.\n CVE 2026 84 411. This vulnerability is distinct from\n vulnerabilities being associated with the MikroTrick\n vulnerabilities released earlier in September. Problem\n is there is no real advisory like this on the MikroTik\n website. Also CISA states that router OS 7.24 is safe, is\n patched which was released in August. So I can only assume\n that this may be a silently patched vulnerability. It is\n critical because HTTP requests can be used before\n authentication to actually trigger an integer underflow\n and with that unauthenticated remote code execution as root.\n So definitely something that you must have on the radar.\n There is also a long term support version of router OS\n which is not yet on 7.24 so it may be vulnerable. But if\n you're running router OS double check that you're\n running the latest version and maybe double check with MikroTik\nMaybe by the time I'm publishing this and you're\n listening to this there is some advisory available from\n MikroTik. Well and that's it for today. Thanks for\n listening. Thanks for liking. Thanks for recommending this\n podcast. Thanks for everybody attending my talk here today\n and talk to you again tomorrow. Bye. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10114",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10114",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10114.mp3",
-      "title": "SANS Stormcast Tuesday, September 29th, 2026: MacOS/iOS 0-Day Patch; macOS priv. escalation 0-day; File Notification Attacks",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Tuesday, September 29th, 2026: MacOS/iOS 0-Day Patch; macOS priv. escalation 0-day; File Notification Attacks",
-      "show_notes": [
-        {
-          "heading": "Apple Emergency Patch for iOS 26, macOS26, macOS15 (CVE-2026-86950)",
-          "links": [
-            "https://isc.sans.edu/diary/Apple%20Emergency%20Patch%20for%20iOS%2026%2C%20macOS26%2C%20macOS15%20%28CVE-2026-86950%29/33376",
-            "https://support.apple.com/en-us/100100"
-          ]
-        },
-        {
-          "heading": "Proof of concept for macOS CoreServices Priv. Escalation (CVE-2026-43786)",
-          "links": [
-            "https://github.com/Malwation/CVE-2026-43786"
-          ]
-        },
-        {
-          "heading": "NeedyMantis: Unpacking a post-compromise malware family used in targeted operations",
-          "links": [
-            "https://www.microsoft.com/en-us/security/blog/2026/09/28/needymantis-unpacking-a-post-compromise-malware-family-used-in-targeted-operations/"
-          ]
-        },
-        {
-          "heading": "File Notification Attacks https://inoti.fyi/pubs/file-notification-attacks.pdf",
-          "links": []
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-29T02:00:02+00:00",
-      "duration_seconds": 393,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10114.mp3",
-      "audio_length_bytes": 5511300,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10114",
-      "categories": [
-        "file notifications",
-        "needymantis",
-        "websocket",
-        "dll",
-        "poc",
-        "macos",
-        "coreseervice",
-        "ios",
-        "patch",
-        "0-day"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10114",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Tuesday September 29th edition\n of the SANS Internet Storm Center's Stormcast. My name is\n Johannes Ullrich, recording today from Ottawa, Canada. And\n this episode is brought to you by the SANS.edu Graduate\n Certificate Program in Incident Response. Well today\n we got some interesting patches from Apple. Apple\n released patches or updates for pretty much all of its\n operating systems, but only the last generation of its\n operating systems actually got security fixes. These security\n fixes do apply a patch for one individual vulnerability in\n core graphics. It's exploited currently in the wild and\n Apple has been notified of this exploitation by the Meta\n Product Security Team. So this is a patch that you want to\n apply if you're still running iOS 26 or macOS 26. They even\n released an update for macOS 15. The updates that were\n released for the 27 versions of the operating systems,\n again, they do not include any security content, but just\n functional issues. So that's the usual cleanup release that\n we often have seen sort of a couple weeks after a\n particular major version of the operating system was\n released by Apple. And then let's stick with Apple here\n for another story. We do have a proof of concept for a local\n privilege escalation vulnerability. This\n vulnerability was patched two weeks ago. So in the last\n security update that we got for macOS, it's a privilege\n escalation vulnerability in macOS core services. The\n reason I mention it is that I don't see a lot of proof of\n concept code like this being published for these macOS\n vulnerabilities. And core services has had issues with\n privilege escalations in the past. So assumption is it will\n have privilege escalations in the future, which of course\n means with a proof of concept like this being available, it\n may be easier for attackers to then exploit these future\n vulnerabilities. So take them a bit more serious. Microsoft\n published something that definitely the threat hunters\n in the audience will like, and that's a write-up of Needy\n Mantis. Needy Mantis is one of these more sophisticated\n command control tools that's being deployed as an implant\n after the initial compromise. Microsoft believes this sort\n of came out of the same group that also is associated with a\n daemon tool, some of the supply chain compromises.\n Kaspersky apparently did write about it. Now a couple\n interesting things here, and again, particular from sort of\n a detection and response point of view, this malware does use\n some legitimate DLLs it will find on the system. So if you\n have, for example, tight VNC or curl and other tools like\n this installed on the system, it will use the features via\n the DLLs that are deployed by the tools. So if you are\n finding that this implant uses some of these DLLs, well,\n don't just simply erase them. Double check first whether or\n not these tools are supposed to be installed and whether\n these DLLs are still legitimate that you're\n finding. Also again, more use of WebSocket here for data\n exfiltration. Interesting, some little twist here where\n it does send a set cookie header that also exfiltrates\n some details about the system it's installed on. The first\n install of the malware is very basic, only has a couple\n different commands, but most importantly, it has the\n ability to load additional modules. And that's something\n that we have definitely seen quite commonly these days in\n more advanced malware that they basically don't want to\n give away everything the malware can do right away, but\n then only sort of load specific modules as needed.\n And then we got a really interesting research paper,\n probably not the most critical attack, but one of those neat\n things that I think makes you think a little bit deeper\n about operating systems, at least that I ever so often\n like these types of attacks. This comes from several\n research researchers at the Graz University of Technology\n in Austria. And it's about file notifications. So all\n operating systems, Windows, Linux, Mac OS have to some\n extent the ability to notify software whenever a file\n changes. And that's quite important. If you, for\n example, have an editor or so that changes a file, you\n automatically want to, for example, recompile software\n whenever the file changes. And so you can subscribe to these\n file notifications. But what surprised me is that it's\n possible for an attacker to receive notifications for\n files that the attacker actually doesn't even have\n read access to. So in this case, the attacker just has to\n know what the file is being called, and then they're able\n to subscribe to these events. And that's, of course,\n particularly interesting when you're talking about editor\n files, where the file may be updated as the user types. And\n that, of course, gives you then some insight into\n keystroke rhythms and maybe potentially into the content\n of specific file. So one of those interesting sort of site\n channel attacks emerges then out of the ability to actually\n receive these file notifications. More details in\n the paper. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for subscribing to this\n podcast and talk to you again tomorrow. Bye.",
       "transcript_checked": true
     }
   ]
