@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>THE SIGNAL — Weekly Report 2026-W51</title>
+<style>
+  :root {
+    --ink: #0a0e14; --ink-raised: #10151d; --ink-input: #0d1219; --line: #1e2733;
+    --text: #d7dde5; --text-dim: #7d8998;
+    --amber: #ffb020; --red: #ff5c5c; --blue: #5ac8ff; --green: #4fd58a;
+    --purple: #c792ea; --teal: #2dd4bf; --orange: #ff9f4a; --indigo: #7c8cff;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  /* No @page margin declared here — render_pdf.js passes the real margin
+     (20mm/16mm top/bottom) to Playwright's page.pdf(), and that's the ONLY
+     margin declaration that should exist. A conflicting CSS `@page {
+     margin }` here previously caused body content to render underneath the
+     (blank, color-filled) header instead of below it — CSS @page and
+     Playwright's JS margin option are two different systems, and only one
+     of them gets to decide where the page starts.
+     Left/right are still 0 in that JS option and simulated via .doc's own
+     padding below, same as before — there's no header/footer-equivalent
+     mechanism for a page's LEFT/RIGHT margins, only top/bottom, so a real
+     left/right margin would just be unpainted white with nothing able to
+     fill it. Top/bottom get the real, colored margin the header/footer
+     trick provides; left/right keep the padding-based simulation that only
+     ever worked for those two edges to begin with. */
+  html, body { margin: 0; padding: 0; background: var(--ink); color: var(--text); font-family: var(--font-sans); font-size: 11.5px; }
+  .doc { padding: 0 16mm; }
+
+  /* 261mm = A4's 297mm minus the 20mm/16mm top/bottom margins render_pdf.js
+     reserves — the cover's real per-page content height once those margins
+     are accounted for, so its vertical centering lines up with the printed
+     page rather than assuming the full untrimmed A4 height. */
+  .cover {
+    min-height: 261mm; display: flex; flex-direction: column; justify-content: center;
+    page-break-after: always;
+  }
+  .cover-kicker { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.14em; color: var(--text-dim); text-transform: uppercase; }
+  .cover-title { font-size: 64px; font-weight: 700; margin: 10px 0 14px; letter-spacing: 0.01em; color: var(--indigo); }
+  .cover-subtitle { font-family: var(--font-mono); font-size: 14px; color: var(--text-dim); margin-bottom: 36px; }
+  .cover-kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 34px; }
+  .cover-kpis .kpi { background: var(--ink-raised); padding: 18px 8px; text-align: center; }
+  .kpi-value { font-size: 22px; font-weight: 700; }
+  .kpi-label { font-family: var(--font-mono); font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.05em; margin-top: 5px; }
+  .cover-footer { display: flex; justify-content: space-between; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); border-top: 1px solid var(--line); padding-top: 14px; }
+  .cover-disclaimer { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-dim); margin-top: 18px; opacity: 0.75; line-height: 1.5; }
+  .cover-nav { font-family: var(--font-mono); font-size: 10px; margin-top: 14px; }
+  .cover-nav a { color: var(--text-dim); text-decoration: none; }
+  .cover-nav a:hover { color: var(--indigo); }
+
+  .toc-section { page-break-after: always; }
+  .toc-title { border-bottom: 2px solid var(--indigo); padding-bottom: 10px; margin-bottom: 4px; font-size: 18px; }
+  .toc-list { list-style: none; padding: 0; margin: 10px 0 0; }
+  .toc-list li { display: flex; gap: 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 13.5px; }
+  .toc-num { font-family: var(--font-mono); color: var(--indigo); font-weight: 700; font-size: 12px; width: 22px; flex: 0 0 auto; }
+
+  .section { margin-top: 10mm; }
+  /* The closing changelog table is short but sits right at the tail of a long
+     multi-page flow — verified by hand that page-break-inside:avoid (row-level
+     and container-level both) isn't reliably honored for it there regardless,
+     a Chromium print-fragmentation quirk that resisted several CSS-only
+     fixes. Forcing this one section to start on its own fresh page sidesteps
+     the problem entirely and is a normal, common choice for a closing
+     "revision history" section in a real report anyway. */
+  #sec-7 { page-break-before: always; break-before: always; }
+  /* The heading plus at least its first paragraph/table move together —
+     letting a heading land alone at the bottom of a page (with everything
+     it introduces pushed to the next) is exactly the "few lines, then a
+     page break, then most of the content" look this is here to prevent. */
+  .section-head { display: flex; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--indigo); padding-bottom: 9px; margin-bottom: 14px; page-break-after: avoid; break-after: avoid; }
+  .section-num { font-family: var(--font-mono); font-size: 13px; color: var(--indigo); font-weight: 700; }
+  .section-title { font-size: 18px; font-weight: 700; margin: 0; }
+  .subhead { font-size: 12.5px; font-weight: 700; margin: 20px 0 8px; color: var(--text); page-break-after: avoid; break-after: avoid; }
+  .analysis { font-size: 12px; line-height: 1.75; margin: 0 0 6px; }
+
+  .exec-box { background: var(--ink-raised); border: 1px solid var(--line); border-left: 3px solid var(--indigo); padding: 16px 18px; page-break-inside: avoid; }
+  .exec-box p { margin: 0 0 12px; font-size: 12px; line-height: 1.75; }
+  .exec-box p:last-child { margin-bottom: 0; }
+
+  /* A short subhead + its small (<=8-row) supporting table, kept together as
+     one page-break-inside:avoid unit — safe here specifically because these
+     blocks are short; the same rule on a block taller than a page is what
+     broke pagination entirely earlier in this feature's development (see
+     the CVE/ransomware FULL tables below, which are intentionally NOT
+     wrapped this way and rely on <thead> repeating + per-row avoidance
+     instead, since they can legitimately run several pages long). */
+  .mini-block { page-break-inside: avoid; break-inside: avoid; margin-bottom: 4px; }
+
+  /* Deliberately plain block flow, NOT flex/grid — verified by hand that
+     Chromium's print engine does not reliably honor page-break-inside:avoid
+     on flex/grid children when siblings need different break outcomes (one
+     fits in the remaining space, one doesn't): the one that doesn't fit got
+     split mid-table instead of moving to the next page as instructed. Plain
+     block children respect break-inside:avoid correctly, confirmed
+     throughout this report (entry-cards, highlight-cards) — worth the
+     traded-off two-column density for pagination that's actually reliable. */
+  .table-grid-2 { margin-bottom: 4px; }
+  .table-grid-2 table.data-table { font-size: 9.5px; }
+
+  /* overflow-x:auto turns this div into a scroll container, and per the CSS
+     fragmentation spec a scroll container is "monolithic" — Chromium refuses
+     to paginate its contents across printed pages at all. For short tables
+     that's invisible, but the CVE/ransomware FULL tables run several pages
+     long, so under print media Chromium was rendering that whole box as one
+     giant unbreakable unit: no <thead> repeat on continuation pages, and the
+     content ignoring each page's normal top-margin reservation entirely
+     (confirmed by rasterizing the real PDF and comparing a table-continuation
+     page against a fresh-section page). Playwright's page.pdf() uses print
+     media by default (no emulateMedia call in render_pdf.js), so this
+     override only affects the PDF; the browsable -full.html keeps the
+     horizontal scroll fix for narrow viewports (see data_table()/.table-scroll
+     comment above) when actually viewed on screen. */
+  .table-scroll { overflow-x: auto; margin: 6px 0 4px; }
+  @media print { .table-scroll { overflow-x: visible; } }
+  table.data-table { width: 100%; border-collapse: collapse; font-size: 10px; margin: 0; }
+  table.data-table thead { display: table-header-group; }
+  table.data-table th {
+    text-align: left; font-family: var(--font-mono); font-size: 8.5px; text-transform: uppercase;
+    letter-spacing: 0.05em; color: var(--text-dim); border-bottom: 2px solid var(--indigo);
+    padding: 7px 8px; background: rgba(124,140,255,0.07);
+  }
+  table.data-table td { padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  table.data-table tbody tr:nth-child(even) { background: rgba(255,255,255,0.02); }
+  table.data-table tr { page-break-inside: avoid; }
+  table.data-table a { color: var(--blue); text-decoration: none; }
+  table.data-table a:hover { text-decoration: underline; }
+  .nowrap { white-space: nowrap; }
+
+  .badge { font-size: 8.5px; font-weight: 700; padding: 2px 6px; border-radius: 2px; letter-spacing: 0.03em; white-space: nowrap; }
+  .badge.critical { background: rgba(255,92,92,0.2); color: var(--red); }
+  .badge.high { background: rgba(255,176,32,0.2); color: var(--amber); }
+  .badge.medium { background: rgba(90,200,255,0.2); color: var(--blue); }
+  .badge.low, .badge.info, .badge.unrated { background: rgba(125,137,152,0.2); color: var(--text-dim); }
+  .badge.kev { background: rgba(255,92,92,0.26); color: var(--red); border: 1px solid var(--red); }
+  .badge.epss { background: rgba(255,159,74,0.2); color: var(--orange); border: 1px solid var(--orange); }
+  .badge.news { background: rgba(45,212,191,0.18); color: var(--teal); border: 1px solid var(--teal); }
+
+  /* Plain block flow — see the .table-grid-2 comment above for why. */
+  .highlight-grid { margin: 8px 0 18px; }
+  .highlight-card { border: 1px solid var(--line); border-left: 3px solid var(--red); background: var(--ink-raised); padding: 10px 12px; margin-bottom: 8px; page-break-inside: avoid; break-inside: avoid; }
+  .highlight-card:last-child { margin-bottom: 0; }
+  .hc-meta { display: flex; gap: 6px; align-items: center; margin-bottom: 5px; font-family: var(--font-mono); font-size: 9px; color: var(--text-dim); }
+  .hc-id { font-weight: 700; font-size: 12px; margin-bottom: 4px; }
+  .hc-id a { color: var(--text); text-decoration: none; }
+  .highlight-card p { margin: 0; font-size: 10.5px; color: var(--text-dim); line-height: 1.5; }
+
+  ul.source-list { padding-left: 18px; margin: 10px 0; }
+  ul.source-list li { margin-bottom: 9px; font-size: 11px; line-height: 1.6; color: var(--text-dim); }
+  ul.source-list b { color: var(--text); }
+
+  .more-note, .empty-note { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-dim); margin: 4px 0 0; }
+</style>
+</head>
+<body>
+  <div class="doc">
+    
+    <div class="cover">
+      <div class="cover-kicker">Weekly Threat Intelligence Report</div>
+      <h1 class="cover-title">THE SIGNAL</h1>
+      <div class="cover-subtitle">Week 2026-W51 &middot; 14 Dec 2026 &ndash; 20 Dec 2026 (UTC)</div>
+      <div class="cover-kpis"><div class="kpi"><div class="kpi-value">248</div><div class="kpi-label">Feed Articles</div></div><div class="kpi"><div class="kpi-value">1,714</div><div class="kpi-label">CVEs Published</div></div><div class="kpi"><div class="kpi-value">373</div><div class="kpi-label">Critical CVEs</div></div><div class="kpi"><div class="kpi-value">14</div><div class="kpi-label">KEV CVEs</div></div><div class="kpi"><div class="kpi-value">11</div><div class="kpi-label">Research Write-ups</div></div><div class="kpi"><div class="kpi-value">586</div><div class="kpi-label">Ransomware Victims</div></div><div class="kpi"><div class="kpi-value">1</div><div class="kpi-label">Breaches Disclosed</div></div><div class="kpi"><div class="kpi-value">1,048,287</div><div class="kpi-label">Records Exposed</div></div></div>
+      <div class="cover-footer">
+        <div>Generated 21 December 2026, 02:44 UTC</div>
+        <div>Template v1.2</div>
+      </div>
+      <div class="cover-disclaimer">Compiled automatically from THE SIGNAL's live threat-intelligence datasets — see Section 06, Methodology &amp; Sources.</div>
+      <div class="cover-nav"><a href="../reports.html">‹ Reports Archive</a> &nbsp;&nbsp; <a href="../index.html">‹ Home</a></div>
+    </div>
+    
+    <div class="section toc-section"><h2 class="section-title toc-title">Contents</h2><ol class="toc-list"><li><span class="toc-num">01</span><span class="toc-label">Executive Summary</span></li><li><span class="toc-num">02</span><span class="toc-label">Threat Feed Overview</span></li><li><span class="toc-num">03</span><span class="toc-label">Vulnerability Intelligence (CVE)</span></li><li><span class="toc-num">04</span><span class="toc-label">Research &amp; Analysis Coverage</span></li><li><span class="toc-num">05</span><span class="toc-label">Ransomware &amp; Data Breach Activity</span></li><li><span class="toc-num">06</span><span class="toc-label">Methodology &amp; Sources</span></li><li><span class="toc-num">07</span><span class="toc-label">Report Versioning</span></li></ol></div>
+    
+    <section class="section" id="sec-1">
+      <div class="section-head"><span class="section-num">01</span><h2 class="section-title">Executive Summary</h2></div>
+      <div class="exec-box"><p>This report covers the period 14 Dec 2026 to 20 Dec 2026 (UTC). THE SIGNAL's automated collection captured 248 threat-feed articles across 9 monitored sources, 1,714 new CVE records from NVD, 11 deep-dive research write-ups, 586 ransomware victim postings, and 1 newly disclosed breach.</p><p>1,714 new CVE records were published this week, including 373 rated Critical and 1,339 rated High severity (100% of the week's total). 14 are listed in CISA's Known Exploited Vulnerabilities (KEV) catalog, confirming active exploitation in the wild — these warrant immediate patching priority regardless of CVSS score. 7 have already been covered in security media this week — public attention that tends to draw attacker interest too, independent of the technical severity/exploitability scoring above. Google Chrome was the most represented vendor among this week's Critical/KEV/high-EPSS disclosures (59 records). The most common weakness category was Use After Free, appearing in 57 records.</p><p>586 new ransomware victim postings were logged across 58 active groups, led by medusalocker (223 postings). 1 newly disclosed breach were added to the tracker this week, together exposing approximately 1,048,287 records.</p></div>
+    </section>
+    
+    
+    <section class="section" id="sec-2">
+      <div class="section-head"><span class="section-num">02</span><h2 class="section-title">Threat Feed Overview</h2></div>
+      
+      <p class="analysis">248 articles were captured across 9 sources this week, of which 103 were flagged Critical or High severity by keyword-based triage (42% of the week's total). The Hacker News was the most active source, contributing 61 articles.</p>
+      <div class="table-grid-2">
+        <div class="mini-block"><h3 class="subhead">Severity breakdown</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Severity</th><th>Count</th><th>% of total</th></tr></thead><tbody><tr><td>Critical</td><td>61</td><td>25%</td></tr><tr><td>High</td><td>42</td><td>17%</td></tr><tr><td>Medium</td><td>21</td><td>8%</td></tr><tr><td>Info</td><td>124</td><td>50%</td></tr></tbody></table></div></div>
+        <div class="mini-block"><h3 class="subhead">Volume by source</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Source</th><th>Count</th><th>% of total</th></tr></thead><tbody><tr><td>The Hacker News</td><td>61</td><td>25%</td></tr><tr><td>BleepingComputer</td><td>58</td><td>23%</td></tr><tr><td>SecurityWeek</td><td>47</td><td>19%</td></tr><tr><td>The Record</td><td>38</td><td>15%</td></tr><tr><td>Dark Reading</td><td>23</td><td>9%</td></tr><tr><td>SANS ISC</td><td>11</td><td>4%</td></tr><tr><td>Microsoft Security Blog</td><td>5</td><td>2%</td></tr><tr><td>Unit 42</td><td>4</td><td>2%</td></tr></tbody></table></div><div class="more-note">+ 1 more source(s) (1 article(s) not shown)</div></div>
+      </div>
+      <h3 class="subhead">Notable coverage (Critical / High severity)</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Severity</th><th>Source</th><th>Published</th><th>Headline</th></tr></thead><tbody><tr><td><span class="badge high">HIGH</span></td><td>SecurityWeek</td><td><span class="nowrap">Sun, 20 Dec 2026</span></td><td><a href="https://www.securityweek.com/mitel-details-eight-exploited-micollab-flaws-as-cisa-sounds-alarm/" target="_blank" rel="noopener noreferrer">Mitel Details Eight Exploited MiCollab Flaws as CISA Sounds Alarm</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>SecurityWeek</td><td><span class="nowrap">Sat, 19 Dec 2026</span></td><td><a href="https://www.securityweek.com/fresh-acronis-cpanel-backup-plugin-flaws-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">Fresh Acronis cPanel Backup Plugin Flaws Exploited in Attacks</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Sat, 19 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/google-finds-new-way-to-trigger.html" target="_blank" rel="noopener noreferrer">Google Finds New Way to Trigger Critical Linux Kernel Flaw Without Multipath TCP</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>The Hacker News</td><td><span class="nowrap">Sat, 19 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/hackers-exploit-two-acronis-backup.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Two Acronis Backup Plugin Flaws Threatening Linux Hosting Servers</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>Dark Reading</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.darkreading.com/cyberattacks-data-breaches/hackers-hit-2-polish-energy-companies-disruption" target="_blank" rel="noopener noreferrer">Hackers Hit 2 Polish Energy Companies, Cause Disruption</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>Dark Reading</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.darkreading.com/perimeter/max-severity-cisco-barracuda-edge-device-flaws-under-attack" target="_blank" rel="noopener noreferrer">Max-Severity Cisco, Barracuda Edge Device Flaws Under Attack</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/hackers-exploit-eight-mitel-micollab.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Eight Mitel MiCollab and MiVoice Flaws, Including Critical RCE Bugs</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>Microsoft Security Blog</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.microsoft.com/en-us/security/blog/2026/12/18/mdash-helps-teams-strengthen-cryptography-in-source-code/" target="_blank" rel="noopener noreferrer">MDASH helps teams strengthen cryptography in source code</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>The Record</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://therecord.media/british-tax-agency-hacked-and-never-told-victims" target="_blank" rel="noopener noreferrer">British tax agency was hacked and never told 8.5 million people their data was stolen</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>SecurityWeek</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.securityweek.com/in-other-news-deloitte-breach-affects-390k-googles-gemini-titanium-record-crypto-theft/" target="_blank" rel="noopener noreferrer">In Other News: Deloitte Breach Affects 390k, Google’s Gemini Titanium, Record Crypto Theft</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/critical-litellm-proxy-flaws-enable.html" target="_blank" rel="noopener noreferrer">Critical LiteLLM Proxy Flaws Enable Admin Takeover and AI Provider API Key Theft</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>SecurityWeek</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.securityweek.com/critical-ping-identity-vulnerability-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">Critical Ping Identity Vulnerability Exploited in Attacks</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>BleepingComputer</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.bleepingcomputer.com/news/security/barracuda-patches-security-gateway-zero-day-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">New Barracuda ESG vulnerability exploited in zero-day attacks</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/apache-traffic-server-patches-39.html" target="_blank" rel="noopener noreferrer">Apache Traffic Server Patches 39 Vulnerabilities, Including Two CVSS 3.1 Flaws Scoring 10.0</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>SecurityWeek</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.securityweek.com/second-anthropic-found-drupal-flaw-comes-under-attack/" target="_blank" rel="noopener noreferrer">Second Anthropic-Found Drupal Flaw Comes Under Attack</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>BleepingComputer</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.bleepingcomputer.com/news/security/sonicwall-warns-of-critical-sma1000-flaw-targeted-in-attacks/" target="_blank" rel="noopener noreferrer">SonicWall warns of critical SMA1000 flaw targeted in attacks</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>SecurityWeek</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://www.securityweek.com/barracuda-warns-of-third-exploited-esg-vulnerability-since-november/" target="_blank" rel="noopener noreferrer">Barracuda Warns of Third Exploited ESG Vulnerability Since November</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/cisa-flags-21-flaws-under-active-attack.html" target="_blank" rel="noopener noreferrer">CISA Flags 21 Flaws Under Active Attack, Including PingAM, Barracuda ESG, and Drupal</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/hackers-exploit-two-more-acronis-backup.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Two More Acronis Backup Flaws in cPanel Privilege Escalation Attacks</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/critical-servicenow-ai-platform-bug.html" target="_blank" rel="noopener noreferrer">Critical ServiceNow AI Platform Bug Exploited in Attacks Allows Unauthenticated Code Execution</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/sonicwall-warns-of-suspected.html" target="_blank" rel="noopener noreferrer">SonicWall Warns of Suspected Exploitation Attempts Targeting Critical SMA 1000 Vulnerability</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/four-critical-vmware-flaws-could-enable.html" target="_blank" rel="noopener noreferrer">Critical VMware Flaws Could Enable VM Escape and Arbitrary Code Execution on Hosts</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>Dark Reading</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td><td><a href="https://www.darkreading.com/application-security/what-we-missed-chinese-code-air-force-platform-one" target="_blank" rel="noopener noreferrer">What We Missed: Chinese Code Found in Air Force&#x27;s Platform One</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/critical-nodejs-26-jsonparse-flaw-could.html" target="_blank" rel="noopener noreferrer">Critical Node.js 26 JSON.parse Flaw Could Allow Unauthenticated Remote Code Execution</a></td></tr><tr><td><span class="badge high">HIGH</span></td><td>The Record</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td><td><a href="https://therecord.media/spyware-maker-candiru-developed-zero-click-exploit-targeting-wechat" target="_blank" rel="noopener noreferrer">Spyware maker Candiru developed zero-click exploit targeting WeChat users, researchers say</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/threatsday-18-second-account-hijack-ai.html" target="_blank" rel="noopener noreferrer">ThreatsDay: 18-Second Account Hijack, AI-Powered Bank Hacks, 100+ Critical Flaws and 17 More Stories</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>SecurityWeek</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td><td><a href="https://www.securityweek.com/php-security-updates-resolve-critical-code-execution-vulnerabilities/" target="_blank" rel="noopener noreferrer">PHP Security Updates Resolve Critical Code Execution Vulnerabilities</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>BleepingComputer</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td><td><a href="https://www.bleepingcomputer.com/news/security/php-fixes-two-critical-rce-flaws-in-apache-mod-php/" target="_blank" rel="noopener noreferrer">PHP fixes two critical RCE flaws in Apache mod_php</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>BleepingComputer</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td><td><a href="https://www.bleepingcomputer.com/news/security/nemesiis-exploitation-from-reconnaissance-to-ransomware/" target="_blank" rel="noopener noreferrer">NemesIIS exploitation: From reconnaissance to ransomware</a></td></tr><tr><td><span class="badge critical">CRITICAL</span></td><td>The Hacker News</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td><td><a href="https://thehackernews.com/2026/12/php-patches-four-potential-rce-flaws.html" target="_blank" rel="noopener noreferrer">PHP Patches 5 Critical Flaws, Including Decades-Old Command Execution Bugs in Its Apache Module</a></td></tr></tbody></table></div>
+      <p class="more-note">+ 73 more Critical/High item(s) not shown — see index.html for the full archive.</p>
+    
+    </section>
+    
+    
+    <section class="section" id="sec-3">
+      <div class="section-head"><span class="section-num">03</span><h2 class="section-title">Vulnerability Intelligence (CVE)</h2></div>
+      
+      <p class="analysis">1,714 new CVE records were published this week, including 373 rated Critical and 1,339 rated High severity (100% of the week's total). 14 are listed in CISA's Known Exploited Vulnerabilities (KEV) catalog, confirming active exploitation in the wild — these warrant immediate patching priority regardless of CVSS score. 7 have already been covered in security media this week — public attention that tends to draw attacker interest too, independent of the technical severity/exploitability scoring above. Google Chrome was the most represented vendor among this week's Critical/KEV/high-EPSS disclosures (59 records). The most common weakness category was Use After Free, appearing in 57 records.</p>
+      <h3 class="subhead">Highlighted disclosures</h3>
+      <div class="highlight-grid">
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="badge critical">CRITICAL</span>
+        <span>CVSS 10.0</span>
+        <span class="badge kev">KEV</span>
+        <span class="badge epss">EPSS 10%</span>
+        <span class="badge news">IN THE NEWS</span>
+      </div>
+      <div class="hc-id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener noreferrer">CVE-2026-131524</a></div>
+      <p>A vulnerability in the VPN web server of Cisco Secure Firewall Adaptive Security Appliance (ASA) Software and Cisco Secure Firewall Threat Defense (FTD) Software could allow an unauthenticated, remote attacker to execute…</p>
+    </div>
+    
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="badge critical">CRITICAL</span>
+        <span>CVSS 9.0</span>
+        <span class="badge kev">KEV</span>
+        <span class="badge epss">EPSS 3%</span>
+        <span class="badge news">IN THE NEWS</span>
+      </div>
+      <div class="hc-id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146888" target="_blank" rel="noopener noreferrer">CVE-2026-146888</a></div>
+      <p>A command injection vulnerability in the Audio, Web, and Video (AWV) conferencing component of Mitel MiCollab through 10.3 (10.3.0.18) could allow an unauthenticated remote attacker with prior knowledge of an active conf…</p>
+    </div>
+    
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="badge critical">CRITICAL</span>
+        <span>CVSS 9.8</span>
+        <span class="badge kev">KEV</span>
+        <span class="badge epss">EPSS 3%</span>
+        <span class="badge news">IN THE NEWS</span>
+      </div>
+      <div class="hc-id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener noreferrer">CVE-2026-151754</a></div>
+      <p>Improper neutralization of special elements used in an OS command in a mail log-related web endpoint in Barracuda Email Security Gateway builds before 9.4.0.033 allows unauthenticated remote attackers to execute operatin…</p>
+    </div>
+    
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="badge critical">CRITICAL</span>
+        <span>CVSS 9.8</span>
+        <span class="badge kev">KEV</span>
+        <span class="badge epss">EPSS 2%</span>
+        <span class="badge news">IN THE NEWS</span>
+      </div>
+      <div class="hc-id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133146" target="_blank" rel="noopener noreferrer">CVE-2026-133146</a></div>
+      <p>An improper validation vulnerability exists within default, unhardened self-hosted platform deployments of PingAM (including deployments where PingIDM is configured for user management, as well as ForgeOps deployments) w…</p>
+    </div>
+    
+    <div class="highlight-card">
+      <div class="hc-meta">
+        <span class="badge critical">CRITICAL</span>
+        <span>CVSS 9.9</span>
+        <span class="badge kev">KEV</span>
+        <span class="badge epss">EPSS 2%</span>
+        
+      </div>
+      <div class="hc-id"><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146868" target="_blank" rel="noopener noreferrer">CVE-2026-146868</a></div>
+      <p>An arbitrary file upload vulnerability in the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) could allow an authenticated attacker to upload a crafted file d…</p>
+    </div>
+    </div>
+      <div class="table-grid-2">
+        <div class="mini-block"><h3 class="subhead">Top affected vendors</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Vendor</th><th>Count</th></tr></thead><tbody><tr><td>Google Chrome</td><td>59</td></tr><tr><td>Apple macOS</td><td>35</td></tr><tr><td>Apple iOS and iPadOS</td><td>18</td></tr><tr><td>Mitel MiCollab</td><td>12</td></tr><tr><td>Apple tvOS</td><td>11</td></tr><tr><td>Apple iPadOS</td><td>11</td></tr><tr><td>Apache Software Foundation Apache Tomcat</td><td>11</td></tr><tr><td>Apple HomeView Software</td><td>10</td></tr></tbody></table></div><div class="more-note">+ 202 more vendor(s) (301 occurrence(s) not shown)</div></div>
+        <div class="mini-block"><h3 class="subhead">Top CWE categories</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>CWE</th><th>Count</th></tr></thead><tbody><tr><td>Use After Free</td><td>57</td></tr><tr><td>OS Command Injection</td><td>38</td></tr><tr><td>Missing Authentication for Critical Function</td><td>28</td></tr><tr><td>Command Injection</td><td>24</td></tr><tr><td>Out-of-Bounds Write</td><td>23</td></tr><tr><td>Improper Privilege Management</td><td>18</td></tr><tr><td>Improper Authentication</td><td>17</td></tr><tr><td>Incorrect Authorization</td><td>15</td></tr></tbody></table></div><div class="more-note">+ 92 more CWE categor(ies) (229 occurrence(s) not shown)</div></div>
+      </div>
+      <h3 class="subhead">Critical, known-exploited &amp; high-EPSS CVEs — full list</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>CVE ID</th><th>Severity</th><th>CVSS</th><th>KEV</th><th>EPSS</th><th>News</th><th>Published</th><th>Vendor(s)</th><th>CWE(s)</th></tr></thead><tbody><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-131524" target="_blank" rel="noopener noreferrer">CVE-2026-131524</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td><span class="badge kev">KEV</span></td><td>10%</td><td><span class="badge news">NEWS</span></td><td><span class="nowrap">2026-12-16</span></td><td>Cisco Cisco Secure Firewall Adaptive Security Appliance (ASA) Software, Cisco Cisco Secure Firewall Threat Defense (FTD) Software</td><td>CWE-122</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146888" target="_blank" rel="noopener noreferrer">CVE-2026-146888</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.0</td><td><span class="badge kev">KEV</span></td><td>3%</td><td><span class="badge news">NEWS</span></td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151754" target="_blank" rel="noopener noreferrer">CVE-2026-151754</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td><span class="badge kev">KEV</span></td><td>3%</td><td><span class="badge news">NEWS</span></td><td><span class="nowrap">2026-12-16</span></td><td>Barracuda Networks Email Security Gateway (ESG)</td><td>OS Command Injection, Missing Authentication for Critical Function</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-133146" target="_blank" rel="noopener noreferrer">CVE-2026-133146</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td><span class="badge kev">KEV</span></td><td>2%</td><td><span class="badge news">NEWS</span></td><td><span class="nowrap">2026-12-17</span></td><td>Ping Identity PingAM</td><td>CWE-184</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146868" target="_blank" rel="noopener noreferrer">CVE-2026-146868</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.9</td><td><span class="badge kev">KEV</span></td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab, Mitel MiVoice Business Solution Virtual Instance (MiVB SVI)</td><td>Unrestricted Dangerous File Upload</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152079" target="_blank" rel="noopener noreferrer">CVE-2026-152079</a></td><td><span class="badge high">HIGH</span></td><td>8.8</td><td><span class="badge kev">KEV</span></td><td>4%</td><td>—</td><td><span class="nowrap">2026-12-17</span></td><td>Acronis Acronis Backup plugin for cPanel &amp; WHM</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146859" target="_blank" rel="noopener noreferrer">CVE-2026-146859</a></td><td><span class="badge high">HIGH</span></td><td>7.2</td><td><span class="badge kev">KEV</span></td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155112" target="_blank" rel="noopener noreferrer">CVE-2026-155112</a></td><td><span class="badge high">HIGH</span></td><td>8.8</td><td><span class="badge kev">KEV</span></td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146857" target="_blank" rel="noopener noreferrer">CVE-2026-146857</a></td><td><span class="badge high">HIGH</span></td><td>7.2</td><td><span class="badge kev">KEV</span></td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>SQL Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155111" target="_blank" rel="noopener noreferrer">CVE-2026-155111</a></td><td><span class="badge high">HIGH</span></td><td>8.1</td><td><span class="badge kev">KEV</span></td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>CWE-1188</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152070" target="_blank" rel="noopener noreferrer">CVE-2026-152070</a></td><td><span class="badge high">HIGH</span></td><td>8.8</td><td><span class="badge kev">KEV</span></td><td>1%</td><td>—</td><td><span class="nowrap">2026-12-17</span></td><td>Acronis Acronis Backup plugin for cPanel &amp; WHM</td><td>Incorrect Authorization</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155117" target="_blank" rel="noopener noreferrer">CVE-2026-155117</a></td><td><span class="badge high">HIGH</span></td><td>7.8</td><td><span class="badge kev">KEV</span></td><td>1%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>CWE-426</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154269" target="_blank" rel="noopener noreferrer">CVE-2026-154269</a></td><td><span class="badge medium">MEDIUM</span></td><td>5.3</td><td><span class="badge kev">KEV</span></td><td>2%</td><td><span class="badge news">NEWS</span></td><td><span class="nowrap">2026-12-17</span></td><td>Drupal Drupal core</td><td>Incorrect Authorization</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-146879" target="_blank" rel="noopener noreferrer">CVE-2026-146879</a></td><td><span class="badge medium">MEDIUM</span></td><td>6.5</td><td><span class="badge kev">KEV</span></td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>Use of Hard-Coded Credentials</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-127507" target="_blank" rel="noopener noreferrer">CVE-2026-127507</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>7%</td><td>—</td><td><span class="nowrap">2026-12-15</span></td><td>Oracle Corporation Oracle Database Server</td><td>Improper Access Control</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155121" target="_blank" rel="noopener noreferrer">CVE-2026-155121</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>5%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155119" target="_blank" rel="noopener noreferrer">CVE-2026-155119</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>5%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-143945" target="_blank" rel="noopener noreferrer">CVE-2026-143945</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>5%</td><td>—</td><td><span class="nowrap">2026-12-17</span></td><td>nodejs node</td><td>Use After Free</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151154" target="_blank" rel="noopener noreferrer">CVE-2026-151154</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>5%</td><td>—</td><td><span class="nowrap">2026-12-14</span></td><td>fusionpbx fusionpbx</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-153034" target="_blank" rel="noopener noreferrer">CVE-2026-153034</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.9</td><td>—</td><td>5%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Canonical LXD</td><td>OS Command Injection, Argument Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155219" target="_blank" rel="noopener noreferrer">CVE-2026-155219</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.1</td><td>—</td><td>4%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Linksys LN1400, Linksys MBE7000</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155183" target="_blank" rel="noopener noreferrer">CVE-2026-155183</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.1</td><td>—</td><td>4%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>DrayTek Vigor2960</td><td>CWE-74, Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151105" target="_blank" rel="noopener noreferrer">CVE-2026-151105</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>4%</td><td>—</td><td><span class="nowrap">2026-12-14</span></td><td>Fanvil V64</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155114" target="_blank" rel="noopener noreferrer">CVE-2026-155114</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.1</td><td>—</td><td>4%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154146" target="_blank" rel="noopener noreferrer">CVE-2026-154146</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.9</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-16</span></td><td>HestiaCP</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-83529" target="_blank" rel="noopener noreferrer">CVE-2026-83529</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-15</span></td><td>rustaurius Front End Users</td><td>Improper Privilege Management</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155217" target="_blank" rel="noopener noreferrer">CVE-2026-155217</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Tenda HG9, Tenda HG10</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-154143" target="_blank" rel="noopener noreferrer">CVE-2026-154143</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.9</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-16</span></td><td>HestiaCP</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152163" target="_blank" rel="noopener noreferrer">CVE-2026-152163</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-15</span></td><td>D-Link DIR-629</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151118" target="_blank" rel="noopener noreferrer">CVE-2026-151118</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-14</span></td><td>TRENDnet TEW-635BRM</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151302" target="_blank" rel="noopener noreferrer">CVE-2026-151302</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-14</span></td><td>Tenda W18E</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-153405" target="_blank" rel="noopener noreferrer">CVE-2026-153405</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-16</span></td><td>Tenda AC18</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-153349" target="_blank" rel="noopener noreferrer">CVE-2026-153349</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-16</span></td><td>Tenda AC6</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151994" target="_blank" rel="noopener noreferrer">CVE-2026-151994</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-15</span></td><td>D-Link AQUILA PRO AI M32</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152164" target="_blank" rel="noopener noreferrer">CVE-2026-152164</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>3%</td><td>—</td><td><span class="nowrap">2026-12-15</span></td><td>D-Link AQUILA PRO AI M60</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155120" target="_blank" rel="noopener noreferrer">CVE-2026-155120</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>Mitel MiCollab</td><td>OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151117" target="_blank" rel="noopener noreferrer">CVE-2026-151117</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.9</td><td>—</td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-14</span></td><td>TRENDnet TEW-635BRM</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-152161" target="_blank" rel="noopener noreferrer">CVE-2026-152161</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-15</span></td><td>Netis NC63</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-151104" target="_blank" rel="noopener noreferrer">CVE-2026-151104</a></td><td><span class="badge critical">CRITICAL</span></td><td>10.0</td><td>—</td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-14</span></td><td>Fanvil i16S</td><td>Command Injection, OS Command Injection</td></tr><tr><td><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155912" target="_blank" rel="noopener noreferrer">CVE-2026-155912</a></td><td><span class="badge critical">CRITICAL</span></td><td>9.8</td><td>—</td><td>2%</td><td>—</td><td><span class="nowrap">2026-12-18</span></td><td>LinkPi ENC1</td><td>OS Command Injection</td></tr></tbody></table></div>
+      <p class="more-note">+ 342 more Critical/KEV/high-EPSS CVE(s) not shown in this table — see cve.html for the full archive.</p>
+    
+    </section>
+    
+    
+    <section class="section" id="sec-4">
+      <div class="section-head"><span class="section-num">04</span><h2 class="section-title">Research &amp; Analysis Coverage</h2></div>
+      
+      <p class="analysis">11 deep-dive write-ups were published across 4 specialist publications this week. Malware descriptions was the most common coverage category this week (2 articles).</p>
+      <div class="table-grid-2">
+        <div class="mini-block"><h3 class="subhead">Volume by publication</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Publication</th><th>Count</th></tr></thead><tbody><tr><td>Securelist</td><td>5</td></tr><tr><td>Elastic Security Labs</td><td>4</td></tr><tr><td>SentinelOne Labs</td><td>1</td></tr><tr><td>Check Point Research</td><td>1</td></tr></tbody></table></div></div>
+        <div class="mini-block"><h3 class="subhead">Top categories</h3><div class="table-scroll"><table class="data-table"><thead><tr><th>Category</th><th>Count</th></tr></thead><tbody><tr><td>Malware descriptions</td><td>2</td></tr><tr><td>Malware Technologies</td><td>2</td></tr><tr><td>Malware</td><td>2</td></tr><tr><td>Detection Engineering</td><td>2</td></tr><tr><td>AI Security</td><td>2</td></tr><tr><td>Security technologies</td><td>2</td></tr><tr><td>Malware Analysis</td><td>1</td></tr><tr><td>Threat Intelligence</td><td>1</td></tr></tbody></table></div><div class="more-note">+ 38 more categor(ies) (38 occurrence(s) not shown)</div></div>
+      </div>
+      <h3 class="subhead">All write-ups this week</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Publication</th><th>Title</th><th>Categories</th><th>Published</th></tr></thead><tbody><tr><td>Elastic Security Labs</td><td><a href="https://www.elastic.co/security-labs/threat-command/suomirat-rust-backdoor-clickfix-kongtuke" target="_blank" rel="noopener noreferrer">SUOMIRAT: Meet the Rust backdoor distributed via KongTuke with worm capabilities</a></td><td>Malware Analysis, Threat Intelligence</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td></tr><tr><td>Securelist</td><td><a href="https://securelist.com/new-rekoobe-variant-linux-backdoor/122374/" target="_blank" rel="noopener noreferrer">A new Rekoobe variant seen in the wild</a></td><td>SOC, TI and IR posts, Malware descriptions, Malware Technologies</td><td><span class="nowrap">Fri, 18 Dec 2026</span></td></tr><tr><td>Elastic Security Labs</td><td><a href="https://www.elastic.co/security-labs/threat-command/agentic-telemetry-security-detections" target="_blank" rel="noopener noreferrer">Agentic telemetry is evolving; are your security detections keeping up?</a></td><td>Detection Engineering, AI Security</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td></tr><tr><td>Securelist</td><td><a href="https://securelist.com/industrial-threat-report-q3-2026/122383/" target="_blank" rel="noopener noreferrer">Threat landscape for industrial automation systems. Q3 2026</a></td><td>Industrial threats, Malware Statistics, Industrial control systems</td><td><span class="nowrap">Thu, 17 Dec 2026</span></td></tr><tr><td>Elastic Security Labs</td><td><a href="https://www.elastic.co/security-labs/blog/auditbeat-linux-cloud-server-monitoring" target="_blank" rel="noopener noreferrer">How the Elastic InfoSec team collects Linux security telemetry from 2 million containers a day with Auditbeat</a></td><td>Cloud Security, Security Operations, Integrations &amp; Tools</td><td><span class="nowrap">Wed, 16 Dec 2026</span></td></tr><tr><td>SentinelOne Labs</td><td><a href="https://www.sentinelone.com/labs/labscon26-replay-cybermaxxing-models-why-flexing-offensive-muscles-teaches-us-how-to-defend-in-the-age-of-ai/" target="_blank" rel="noopener noreferrer">LABScon26 Replay | Cybermaxxing Models: Why Flexing Offensive Muscles Teaches Us How To Defend In The Age Of AI</a></td><td>LABScon, ai</td><td><span class="nowrap">Wed, 16 Dec 2026</span></td></tr><tr><td>Securelist</td><td><a href="https://securelist.com/python-pickle-exploitation/122317/" target="_blank" rel="noopener noreferrer">Pickle attacks: how threat actors use AI models and PyInstaller for stealthy code execution</a></td><td>Malware descriptions, Security technologies, Microsoft Windows</td><td><span class="nowrap">Wed, 16 Dec 2026</span></td></tr><tr><td>Securelist</td><td><a href="https://securelist.com/tr/valleyrat-targets-belarus/122281/" target="_blank" rel="noopener noreferrer">Tracking Silver Fox in Belarus: from messenger phishing to ValleyRAT</a></td><td>Malware, Malware Technologies, Instant Messengers</td><td><span class="nowrap">Tue, 15 Dec 2026</span></td></tr><tr><td>Check Point Research</td><td><a href="https://research.checkpoint.com/2026/14th-december-threat-intelligence-report/" target="_blank" rel="noopener noreferrer">14th December– Threat Intelligence Report</a></td><td>Global Cyber Attack Reports</td><td><span class="nowrap">Mon, 14 Dec 2026</span></td></tr><tr><td>Elastic Security Labs</td><td><a href="https://www.elastic.co/security-labs/threat-command/aws-healthomics-mcp-code-execution-cve-2026-142134" target="_blank" rel="noopener noreferrer">One extra file turns AWS HealthOmics MCP linting into code execution</a></td><td>AI Security, Detection Engineering</td><td><span class="nowrap">Mon, 14 Dec 2026</span></td></tr><tr><td>Securelist</td><td><a href="https://securelist.com/how-pentesters-cross-the-first-trust-boundary/122280/" target="_blank" rel="noopener noreferrer">The cloud’s External layer: how pentesters cross the first trust boundary</a></td><td>Security technologies, Publications, Cloud Computing</td><td><span class="nowrap">Mon, 14 Dec 2026</span></td></tr></tbody></table></div>
+    
+    </section>
+    
+    
+    <section class="section" id="sec-5">
+      <div class="section-head"><span class="section-num">05</span><h2 class="section-title">Ransomware &amp; Data Breach Activity</h2></div>
+      
+      <p class="analysis">586 new ransomware victim postings were logged across 58 active groups, led by medusalocker (223 postings). 1 newly disclosed breach were added to the tracker this week, together exposing approximately 1,048,287 records.</p>
+      <div class="mini-block">
+        <h3 class="subhead">Most active ransomware groups</h3>
+        <div class="table-scroll"><table class="data-table"><thead><tr><th>Group</th><th>Victim postings</th></tr></thead><tbody><tr><td>medusalocker</td><td>223</td></tr><tr><td>2027 Dataleaks</td><td>87</td></tr><tr><td>thegentlemen</td><td>28</td></tr><tr><td>N0n</td><td>25</td></tr><tr><td>BrainCipher</td><td>22</td></tr><tr><td>ven0m</td><td>13</td></tr><tr><td>qilin</td><td>13</td></tr><tr><td>emperador</td><td>11</td></tr></tbody></table></div>
+        <div class="more-note">+ 50 more group(s) (164 victim posting(s) not shown)</div>
+      </div>
+      <h3 class="subhead">Victim postings</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Group</th><th>Victim</th><th>Sector</th><th>Country</th><th>Date</th></tr></thead><tbody><tr><td>lockbit5</td><td>catalyst.com</td><td>Technology</td><td>—</td><td><span class="nowrap">2026-12-20</span></td></tr><tr><td>rhysida</td><td>Hotel Central GmbH</td><td>Hospitality</td><td>AT</td><td><span class="nowrap">2026-12-20</span></td></tr><tr><td>Syntax</td><td>Bolttech</td><td>Financial Services</td><td>SG</td><td><span class="nowrap">2026-12-20</span></td></tr><tr><td>Panzer</td><td>MC Real Estate Investments</td><td>Other</td><td>—</td><td><span class="nowrap">2026-12-20</span></td></tr><tr><td>Shiba</td><td>Brady</td><td>Manufacturing</td><td>US</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>Kimai Valais</td><td>Other</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>BTEE Airport Leak</td><td>Transportation</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>Letunnel.com</td><td>Technology</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>City of Liddes</td><td>Government &amp; Defense</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>Valais State Employee Union</td><td>Government &amp; Defense</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>JMCO Full Festivals</td><td>Hospitality</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>Sub-Rosa</td><td>W_______ Law Firm</td><td>Professional Services</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>ven0m</td><td>Cens</td><td>Not Found</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>Barracuda</td><td>Industrial Louvers, Inc.</td><td>Manufacturing</td><td>US</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Prima Hak d.o.o.</td><td>Other</td><td>HR</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Kailash Trader and Broker</td><td>Financial Services</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Modern Beauty Supplies</td><td>Retail &amp; E-Commerce</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Equity Chartered Accountants Ltd</td><td>Professional Services</td><td>GB</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Save Direct (UK) Limited</td><td>Financial Services</td><td>GB</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Thermo Group, C.A.</td><td>Manufacturing</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Alvarez Asesoría</td><td>Professional Services</td><td>ES</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Domcor Health, Safety &amp; Security Inc.</td><td>Professional Services</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Dika Account EOOD</td><td>Not Found</td><td>BG</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>EuSiB gAG Europäische Stiftung für innovative Bildung</td><td>Education</td><td>DE</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>1 Point Interactive</td><td>Technology</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>FAS Automotive</td><td>Manufacturing</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Fitas Elasticas Estrela Do Nordeste Ltda</td><td>Manufacturing</td><td>BR</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Robusta OOD</td><td>Technology</td><td>BG</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Tanzania Immigration Services Department</td><td>Government &amp; Defense</td><td>TZ</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Magnolia Silver Jewellery Group Ltd</td><td>Retail &amp; E-Commerce</td><td>GB</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>Falcon</td><td>Hilcorp Energy Company</td><td>Energy &amp; Utilities</td><td>US</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>Falcon</td><td>Transocean Ltd</td><td>Energy &amp; Utilities</td><td>CH</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>J. &amp; G. Twist (Retail) Limited</td><td>Retail &amp; E-Commerce</td><td>GB</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>AROBS Transilvania Software</td><td>Technology</td><td>RO</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Volkswagen Konzernlogistik GmbH &amp; Co. OHG</td><td>Transportation</td><td>DE</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Rumahduit</td><td>Other</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Jai Industries</td><td>Manufacturing</td><td>—</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Hebei Zhongye Communication Technology Service Co., Ltd.</td><td>Technology</td><td>CN</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Rosado 13 - Comercial De Combustiveis Ltda</td><td>Energy &amp; Utilities</td><td>BR</td><td><span class="nowrap">2026-12-19</span></td></tr><tr><td>medusalocker</td><td>Azienda Ospedaliero-Universitaria Pisana</td><td>Healthcare</td><td>IT</td><td><span class="nowrap">2026-12-19</span></td></tr></tbody></table></div>
+      <p class="more-note">+ 545 more posting(s) not shown — see leaktracker.html for the full archive.</p>
+      <h3 class="subhead">Disclosed breaches</h3>
+      <div class="table-scroll"><table class="data-table"><thead><tr><th>Organization</th><th>Domain</th><th>Records</th><th>Disclosed</th></tr></thead><tbody><tr><td><a href="https://haveibeenpwned.com/PwnedWebsites#Nestle" target="_blank" rel="noopener noreferrer">Nestlé</a></td><td>nestle.com</td><td>1,048,287</td><td><span class="nowrap">2026-12-20</span></td></tr></tbody></table></div>
+      
+    
+    </section>
+    
+    
+    <section class="section" id="sec-6">
+      <div class="section-head"><span class="section-num">06</span><h2 class="section-title">Methodology &amp; Sources</h2></div>
+      
+      <p>This report is generated automatically by THE SIGNAL's data pipeline from the sources below,
+      with no independent analyst review of individual findings:</p>
+      <ul class="source-list">
+        <li><b>Threat Feed</b> — RSS from The Hacker News, Krebs on Security, BleepingComputer, Dark Reading,
+        SecurityWeek, The Record, SANS ISC, Microsoft Security Blog, Unit 42, and NCSC UK. Severity is a
+        keyword-based heuristic, not a scored assessment.</li>
+        <li><b>CVE Detail</b> — NVD CVE API 2.0, cross-referenced against CISA's Known Exploited Vulnerabilities
+        (KEV) catalog. Only Critical/High severity records, plus any KEV-listed CVE regardless of score, are
+        retained.</li>
+        <li><b>Research Detail</b> — The DFIR Report, Securelist, Elastic Security Labs, SentinelOne Labs, and
+        Check Point Research.</li>
+        <li><b>Ransomware</b> — leak-site postings tracked via ransomware.live.</li>
+        <li><b>Breaches</b> — Have I Been Pwned.</li>
+      </ul>
+      <p>Detail tables in this report are capped for length where a dataset's weekly volume is large; each
+      section links to the corresponding live page on THE SIGNAL for the complete, current archive.</p>
+    
+    </section>
+    
+    
+    <section class="section" id="sec-7">
+      <div class="section-head"><span class="section-num">07</span><h2 class="section-title">Report Versioning</h2></div>
+      
+      <p>This report format is under active development and is expected to change between editions — new
+      sections, refined statistics, and better attribution as the underlying data pipeline improves. This
+      edition was generated using <b>template v1.2</b>.</p>
+      <div class="mini-block">
+        <table class="data-table"><thead><tr><th>Version</th><th>Date</th><th>Notes</th></tr></thead><tbody><tr><td>v1.2</td><td><span class="nowrap">2026-09-08</span></td><td>Every page of the PDF now has a real, colored top/bottom margin — including where a table or paragraph continues right after a page break, not just the first page — via a blank (no title, no page numbers) header/footer used solely to paint that space; report files renamed to a descriptive the-signal-weekly-report-&lt;week&gt; pattern instead of the bare ISO week code. Fixed a real stats bug: breakdown tables (sources, CWEs, vendors, categories, ransomware groups) now disclose &quot;+N more&quot; when capped at their top-8 display instead of silently truncating, after one shipped with a total that didn&#x27;t reconcile. Ransomware victim postings are no longer linked (their source is a Tor .onion address, unsuitable for this report). The full report layout is now also published as its own HTML page, not just as a PDF-conversion input.</td></tr><tr><td>v1.1</td><td><span class="nowrap">2026-09-08</span></td><td>PDF is now a purpose-built print document (cover page, table of contents, numbered sections, real data tables with repeating headers, narrative analysis paragraphs) rendered from its own layout, not a screenshot of the web-view report — full-bleed dark theme to every page edge. Web-view dashboard panels no longer truncate long category/vendor names.</td></tr><tr><td>v1.0</td><td><span class="nowrap">2026-09-08</span></td><td>Initial report format: executive summary, dashboard view, and detail sections for CVEs, research articles, notable feed items, and ransomware/breach activity.</td></tr></tbody></table>
+      </div>
+    
+    </section>
+    
+  </div>
+</body>
+</html>
