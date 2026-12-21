@@ -1,6 +1,84 @@
 {
-  "fetched_at": "2026-12-20T15:00:02.135436+00:00",
+  "fetched_at": "2026-12-21T09:58:11.906145+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10226",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10226",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10226.mp3",
+      "title": "Proactive Leadership Communication; Mitel and SonicWall 0-Days; LiteLLM Patch (Dec 21st, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Proactive Leadership Communication; Mitel and SonicWall 0-Days; LiteLLM Patch (Dec 21st, 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast for December 21, 2026, Johannes Ullrich discusses Rick's ISC diary on proactive leadership communication in incident management, the actively exploited Mitel MiCollab and MiVoice Business SVI vulnerabilities in advisory MISA-2026-0015, the SonicWall SMA 1000 management API authentication bypass CVE-2026-152654, and a critical LiteLLM proxy vulnerability that exposes AI provider credentials.",
+          "links": []
+        },
+        {
+          "heading": "Proactive Leadership Communication as Part of Incident Management",
+          "links": []
+        },
+        {
+          "heading": "Rick's ISC diary from this weekend looks at what happens before an incident, including tabletop exercises and keeping leadership informed, so that questions from leadership during an incident are not a surprise. Johannes notes that the diary is also useful for people who work around incident handling and with the responders.",
+          "links": [
+            "https://isc.sans.edu/diary/Proactive%20Leadership%20Communication%20as%20Part%20of%20Incident%20Management/33636"
+          ]
+        },
+        {
+          "heading": "Mitel Product Security Advisory MISA-2026-0015",
+          "links": []
+        },
+        {
+          "heading": "Mitel says vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being actively exploited and has confirmed active exploitation of eight CVEs, including the critical command injection CVE-2026-146888. Mitel recommends upgrading MiCollab 10.3 (10.3.0.18) and earlier to 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-5 and earlier to R2.1.0.9-6, and reviewing its hardening measures.",
+          "links": [
+            "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+          ]
+        },
+        {
+          "heading": "SonicWall SMA 1000 Series Management API Authentication Bypass Vulnerability CVE-2026-152654",
+          "links": []
+        },
+        {
+          "heading": "An authentication bypass in the management console REST API (application programming interface) of SonicWall SMA 1000 series appliances lets an unauthenticated attacker read the appliance configuration, which could leak secrets, and take control of the underlying operating system if SSH is also reachable. Johannes advises patching before the holidays and assuming a compromise if the API and SSH are exposed to the internet; SonicWall fixed the flaw in 12.4.3-04052 (platform-hotfix) and reports suspected exploitation attempts.",
+          "links": [
+            "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+          ]
+        },
+        {
+          "heading": "LiteLLM Vulnerability",
+          "links": []
+        },
+        {
+          "heading": "LiteLLM is a proxy that lets an organization hand out keys to users and forward their AI prompts to various AI models without revealing its own AI provider credentials. A critical vulnerability lets a caller with any valid virtual key access those provider credentials and other environment variables, such as the master key and database settings; fixes are in 1.108.33, 1.112.9, 1.113.7, and 1.114.1, and enterprise images had the fix during a two-week embargo.",
+          "links": [
+            "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-21T02:05:03+00:00",
+      "duration_seconds": 307,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10226.mp3",
+      "audio_length_bytes": 4314981,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10226",
+      "categories": [
+        "litellm",
+        "cve-2026-152654",
+        "sonicwall sma 1000",
+        "mitel micollab",
+        "authentication bypass"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10226",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Monday, December 21st, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Master's Degree Program in Information\n Security Engineering. We all heard the stories about how\n people dealing with incidents are sort of at their breaking\n point or fully booked due to just the sheer number of\n incidents that they have to deal with. Rick is in his\n diary this weekend really addressing one important part\n of incident handling and that's also a little bit sort\n of what happens before the incident. So Rick is talking\n here about proactive leadership communication. Part\n of this is of course just, you know, things like tabletop\n exercises, but also how do you keep sort of the leadership\n involved in what's going on with incidents? I think one\n part here is that questions coming from leadership to the\n people dealing with incident, first of all, shouldn't really\n be a surprise. That, you know, should be pretty obvious what\n they're asking for. If they are a surprise, then probably\n you didn't talk enough to them in the first place.\n Leadership, on the other hand, well, if you feel like your\n questions are coming as a surprise to the people dealing\n with the incident, maybe you should have talked to them\n before the incident and really sort of established what\n they're doing and what they also need in order to be ready\n for an incident or in case of an incident. So good diary\n here from Rick. Take a look at it. Even if you're not\n directly involved incident handling, this is also\n addressing a lot of the people that are sort of, you know,\n really dealing around the incident. They have to work\n with the people who actually deal with the incident.\n Another vulnerability I want you to be aware of before the\n holidays and I want you to address before the holidays is\n an API authentication bypass vulnerability in SonicWall SMA\n 1000 series appliances. This API authentication bypass\n vulnerability does at least provide access to the\n configuration of the appliance, which of course\n could then leak secrets. Now this is if you're nice to the\n attacker and expose your API. If you really want to be nice\n to your attacker, then you're also exposed SSH in addition\n to the API, which would get full access to the appliance\n for the attacker. So definitely get this patched.\n If SSH and API are exposed to the internet, well, then\n please assume a compromise. And if your organization uses\n LiteLLM or if you were planning on using it to play\n with over the holidays, make sure that you're using the\n latest version. Fairly easy to exploit vulnerability was\n patched in LiteLLM. Now to explain the impact, just a\n little bit about LiteLLM for the few people that aren't\n that aware of it. LiteLLM is basically a proxy and you can\n hand out keys to your users. They can use them to connect to\n LiteLLM and LiteLLM will then forward any AI prompts\n that they have to various AI models. The advantage is that\n your organization's credentials to connect to the\n actual model do not have to be revealed. And you can sort of\n assign who is allowed to use how many tokens out of your\n total token budget. Now this vulnerability does allow\n attackers access to exactly those secrets that LiteLLM\n is supposed to protect. And those are the credentials that\n you're using to connect to the respective AI provider. It\n also allows access to any other environment variables or\n such that you may have stored, which of course could reveal\n other critical configuration details like database\n configurations and the like. Definitely get this patched.\n Patches have been available for the enterprise versions\n for two weeks now, I believe. But the vulnerability itself\n and the patches for the other versions have just been made\n available. Well, and that's it for today. Reminder, there\n will be only three podcasts this week. Haven't quite\n worked out what to do between Christmas and New Year. If\n there will be maybe a podcast or not. Will depend a little\n bit on what's going on sort of around the Internet. What's\n worthwhile covering here. And with that, thanks and talk to\n you again tomorrow. Bye.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10224",
       "show": "stormcast",
@@ -4497,58 +4575,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10118",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Thursday, October 1st, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in Applied\n Cybersecurity. Well, every day is zero day these days and we\n have another one from Cisco. This one affects the Cisco\n Catalyst SD-WAN manager. It's yet another API authentication\n bypass vulnerability and according to Cisco, it's one\n of those URI encoding issues. So if you URI encode part of\n the URL and send it to the API, it won't be recognized\n properly because apparently to Cisco, URI encoding is\n something completely new that's really not worth\n testing in their critical security products. A patch has\n been made available and this vulnerability has already been\n exploited and I bet probably by highly sophisticated\n attackers because nobody else could figure out URI encoding.\n Better make sure that you double check whether or not\n you have already been compromised ahead of this\n patch being released. Another zero day but still something\n that you probably want to patch. WatchGuard release an\n update for its access points. The internal management API\n allows command execution. Doesn't state if it does\n require authentication but the same patch also fixes another\n vulnerability that actually bypasses access control. So\n that may not really be an issue in this particular case.\n Not yet exploited so you may still have a couple days to\n patch this vulnerability. And then we got a critical patch\n for HashiCorp's vault as well as for OpenBow. OpenBow is an\n open source fork of vault so no surprise that it suffers\n from similar vulnerabilities. And I think this particular\n issue was actually sort of discovered using OpenBow. Now\n this one is actually a complex vulnerability. Some of these\n vulnerabilities that yes, you know, can happen. And one of\n the root issues here is actually four different\n vulnerabilities that have sort of been chained together to\n gain then command execution. But one of the root issue here\n that sort of gets the exploit chain started is that an\n attacker is able to essentially get an authorized\n certificate using the ACME protocol. So basically a bad\n implementation of the ACME protocol gets it all started.\n And since all of these modern credential systems rely\n heavily on certificates like your Spire and Spiffy kind of\n protocols that are implemented here by OpenBow and Vault.\n Well, that then sort of gets it basically started and then\n leads over three additional steps to remote code\n execution. So definitely get this addressed, get it\n addressed quickly, given the huge importance of these\n products in security architecture. And then a great\n blog post by Cloudflare explaining how they're going\n to move forward as a certificate authority, in\n particular when it comes to post-quantum certificates. So\n with the standards now solidifying around post\n -quantum cryptography and the TLS and now certificates,\n Cloudflare is going ahead and actually starting to deploy\n some of this in their infrastructure. One of the\n challenges with post-quantum certificates is that they're\n about 40 times the size of good old fashioned non-quantum\n safe certificates. Well, they have some interesting\n solutions here that have been developed and incorporated\n into the standards or at least draft standards in part at\n this point. One of them, Merkle trees, where you no\n longer need the entire certificate being sent forth\n and back, but really sort of just proofs of presence inside\n a Merkle tree in order to verify the certificates. Well,\n interesting stuff here. Too much for this podcast, but if\n you have an hour or so, certainly worthwhile reading\n up on it to really understand how this works, because this,\n again, is going to be deployed soon by Cloudflare and likely\n others as well. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for subscribing to this\n podcast and talk to you again tomorrow. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10116",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10116",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10116.mp3",
-      "title": "SANS Stormcast Wednesday, September 30th, 2026: Wordfence Scans; MikroTik Vulnerability; Poper Blocker Spyware",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Wednesday, September 30th, 2026: Wordfence Scans; MikroTik Vulnerability; Poper Blocker Spyware",
-      "show_notes": [
-        {
-          "heading": "Scans for Wordfence Protected Websites",
-          "links": [
-            "https://isc.sans.edu/diary/Scans%20for%20Wordfence%20Protected%20Websites/33382"
-          ]
-        },
-        {
-          "heading": "MikroTik RouterOS Vulnerability (CVE-2026-84411)",
-          "links": [
-            "https://www.cisa.gov/news-events/ics-advisories/icsa-26-272-06"
-          ]
-        },
-        {
-          "heading": "Poper Blocker: The Adblocker That Spies on You",
-          "links": [
-            "https://amibeingpwned.com/blog/poper-blocker-the-adblocker-that-spies-on-you"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-09-30T02:00:03+00:00",
-      "duration_seconds": 355,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10116.mp3",
-      "audio_length_bytes": 4975563,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10116",
-      "categories": [
-        "mikrotik",
-        "poper blocker",
-        "adblocker",
-        "spyware",
-        "wordfence"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10116",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Wednesday, September 30th,\n 2026 edition of the SANS Internet Storm Center's Stormcast.\n My name is Johannes Ullrich, recording today from Ottawa,\n Canada. And this episode is brought to you by the SANS.edu\n Graduate Certificate Program in Cyber Defense Operations.\n In today's diary we are seeing in our honeypots some requests\n for wordfence-wav.php. This file is typically associated\n with WordFence, a company that is protecting WordPress\n instances. The way WordFence works is essentially a web\n application firewall that is specifically targeting\n WordPress. WordPress and this file wordfence-wav.php is\n installed as part of its more advanced extended protection\n feature. Now there are a couple reasons why attackers\n may scan for this file. Most likely they are trying to find\n sites that are protected by a wordfence or maybe sites that\n were protected by wordfence in the past. So either way they\n are likely trying to evade the wordfence protection by either\n hitting these sites directly without going through the\n proxy or by maybe targeting sites that used to have\n wordfence installed but are no longer using their service.\n And with that of course they may still be relying on that\n protection. If you have any more insight, if you are using\n wordfence or more familiar with this particular file and\n configuration directives around it, let us know. But\n this file does not actually contain any secrets or\n anything that a nethacker could use to gain an advantage\n over the site other than figuring out that it is\n protected by wordfence. So in these days running an ad\n blocker is sort of a must for many users in particular since\n we have often mentioned how advertisements are being used\n to advertise malicious software. However, not all ad\n blockers are created the same. The am I being pwned blog has\n an interesting post about Popper Blocker. Popper Blocker\n advertised itself as an ad blocker and pop-up blocker but\n instead it's really more spyware. It exfiltrates every\n single URL that you're visiting which may make some\n sense if you consider that it may check whether or not\n they're hosting ads. But in addition to that they're also\n exfiltrating all the chats that you're having with some\n of the top AI tools. So definitely malware or spyware\n and violating Google's own policies about this. More\n details in the blog about what it exactly logs. Now one way\n how it probably makes it past some of the tests being run on\n these plugins before they're being added to the Google Play\n Store is that when you first download it it doesn't really\n do much. It then loads a script that it interprets in\n its own custom scripting language and these additional\n scripts that it loads are actually enabling the spyware\n functionality. Looks like more than two million users have\n downloaded it so far and are amazingly happy with it based\n on the 4.8 star rating.\n I think we got a little bit of weird interesting story about\n a MikroTik and router OS. CISA published an advisory\n with a summary of a new vulnerability in router OS.\n CVE 2026 84 411. This vulnerability is distinct from\n vulnerabilities being associated with the MikroTrick\n vulnerabilities released earlier in September. Problem\n is there is no real advisory like this on the MikroTik\n website. Also CISA states that router OS 7.24 is safe, is\n patched which was released in August. So I can only assume\n that this may be a silently patched vulnerability. It is\n critical because HTTP requests can be used before\n authentication to actually trigger an integer underflow\n and with that unauthenticated remote code execution as root.\n So definitely something that you must have on the radar.\n There is also a long term support version of router OS\n which is not yet on 7.24 so it may be vulnerable. But if\n you're running router OS double check that you're\n running the latest version and maybe double check with MikroTik\nMaybe by the time I'm publishing this and you're\n listening to this there is some advisory available from\n MikroTik. Well and that's it for today. Thanks for\n listening. Thanks for liking. Thanks for recommending this\n podcast. Thanks for everybody attending my talk here today\n and talk to you again tomorrow. Bye. Bye.",
       "transcript_checked": true
     }
   ]

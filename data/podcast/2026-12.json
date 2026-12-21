@@ -2,6 +2,84 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10226",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10226",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10226.mp3",
+      "title": "Proactive Leadership Communication; Mitel and SonicWall 0-Days; LiteLLM Patch (Dec 21st, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Proactive Leadership Communication; Mitel and SonicWall 0-Days; LiteLLM Patch (Dec 21st, 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast for December 21, 2026, Johannes Ullrich discusses Rick's ISC diary on proactive leadership communication in incident management, the actively exploited Mitel MiCollab and MiVoice Business SVI vulnerabilities in advisory MISA-2026-0015, the SonicWall SMA 1000 management API authentication bypass CVE-2026-152654, and a critical LiteLLM proxy vulnerability that exposes AI provider credentials.",
+          "links": []
+        },
+        {
+          "heading": "Proactive Leadership Communication as Part of Incident Management",
+          "links": []
+        },
+        {
+          "heading": "Rick's ISC diary from this weekend looks at what happens before an incident, including tabletop exercises and keeping leadership informed, so that questions from leadership during an incident are not a surprise. Johannes notes that the diary is also useful for people who work around incident handling and with the responders.",
+          "links": [
+            "https://isc.sans.edu/diary/Proactive%20Leadership%20Communication%20as%20Part%20of%20Incident%20Management/33636"
+          ]
+        },
+        {
+          "heading": "Mitel Product Security Advisory MISA-2026-0015",
+          "links": []
+        },
+        {
+          "heading": "Mitel says vulnerabilities in MiCollab and MiVoice Business Solution Virtual Instance (MiVB SVI) are being actively exploited and has confirmed active exploitation of eight CVEs, including the critical command injection CVE-2026-146888. Mitel recommends upgrading MiCollab 10.3 (10.3.0.18) and earlier to 10.3 HF1 (10.3.0.105) and MiVB SVI R2.1.0.9-5 and earlier to R2.1.0.9-6, and reviewing its hardening measures.",
+          "links": [
+            "https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0015"
+          ]
+        },
+        {
+          "heading": "SonicWall SMA 1000 Series Management API Authentication Bypass Vulnerability CVE-2026-152654",
+          "links": []
+        },
+        {
+          "heading": "An authentication bypass in the management console REST API (application programming interface) of SonicWall SMA 1000 series appliances lets an unauthenticated attacker read the appliance configuration, which could leak secrets, and take control of the underlying operating system if SSH is also reachable. Johannes advises patching before the holidays and assuming a compromise if the API and SSH are exposed to the internet; SonicWall fixed the flaw in 12.4.3-04052 (platform-hotfix) and reports suspected exploitation attempts.",
+          "links": [
+            "https://psirt.global.sonicwall.com/vuln-detail/SNWLID-2026-0024"
+          ]
+        },
+        {
+          "heading": "LiteLLM Vulnerability",
+          "links": []
+        },
+        {
+          "heading": "LiteLLM is a proxy that lets an organization hand out keys to users and forward their AI prompts to various AI models without revealing its own AI provider credentials. A critical vulnerability lets a caller with any valid virtual key access those provider credentials and other environment variables, such as the master key and database settings; fixes are in 1.108.33, 1.112.9, 1.113.7, and 1.114.1, and enterprise images had the fix during a two-week embargo.",
+          "links": [
+            "https://github.com/BerriAI/litellm/security/advisories/GHSA-6g5v-v6mm-qqfv"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-21T02:05:03+00:00",
+      "duration_seconds": 307,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10226.mp3",
+      "audio_length_bytes": 4314981,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10226",
+      "categories": [
+        "litellm",
+        "cve-2026-152654",
+        "sonicwall sma 1000",
+        "mitel micollab",
+        "authentication bypass"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10226",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Monday, December 21st, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Master's Degree Program in Information\n Security Engineering. We all heard the stories about how\n people dealing with incidents are sort of at their breaking\n point or fully booked due to just the sheer number of\n incidents that they have to deal with. Rick is in his\n diary this weekend really addressing one important part\n of incident handling and that's also a little bit sort\n of what happens before the incident. So Rick is talking\n here about proactive leadership communication. Part\n of this is of course just, you know, things like tabletop\n exercises, but also how do you keep sort of the leadership\n involved in what's going on with incidents? I think one\n part here is that questions coming from leadership to the\n people dealing with incident, first of all, shouldn't really\n be a surprise. That, you know, should be pretty obvious what\n they're asking for. If they are a surprise, then probably\n you didn't talk enough to them in the first place.\n Leadership, on the other hand, well, if you feel like your\n questions are coming as a surprise to the people dealing\n with the incident, maybe you should have talked to them\n before the incident and really sort of established what\n they're doing and what they also need in order to be ready\n for an incident or in case of an incident. So good diary\n here from Rick. Take a look at it. Even if you're not\n directly involved incident handling, this is also\n addressing a lot of the people that are sort of, you know,\n really dealing around the incident. They have to work\n with the people who actually deal with the incident.\n Another vulnerability I want you to be aware of before the\n holidays and I want you to address before the holidays is\n an API authentication bypass vulnerability in SonicWall SMA\n 1000 series appliances. This API authentication bypass\n vulnerability does at least provide access to the\n configuration of the appliance, which of course\n could then leak secrets. Now this is if you're nice to the\n attacker and expose your API. If you really want to be nice\n to your attacker, then you're also exposed SSH in addition\n to the API, which would get full access to the appliance\n for the attacker. So definitely get this patched.\n If SSH and API are exposed to the internet, well, then\n please assume a compromise. And if your organization uses\n LiteLLM or if you were planning on using it to play\n with over the holidays, make sure that you're using the\n latest version. Fairly easy to exploit vulnerability was\n patched in LiteLLM. Now to explain the impact, just a\n little bit about LiteLLM for the few people that aren't\n that aware of it. LiteLLM is basically a proxy and you can\n hand out keys to your users. They can use them to connect to\n LiteLLM and LiteLLM will then forward any AI prompts\n that they have to various AI models. The advantage is that\n your organization's credentials to connect to the\n actual model do not have to be revealed. And you can sort of\n assign who is allowed to use how many tokens out of your\n total token budget. Now this vulnerability does allow\n attackers access to exactly those secrets that LiteLLM\n is supposed to protect. And those are the credentials that\n you're using to connect to the respective AI provider. It\n also allows access to any other environment variables or\n such that you may have stored, which of course could reveal\n other critical configuration details like database\n configurations and the like. Definitely get this patched.\n Patches have been available for the enterprise versions\n for two weeks now, I believe. But the vulnerability itself\n and the patches for the other versions have just been made\n available. Well, and that's it for today. Reminder, there\n will be only three podcasts this week. Haven't quite\n worked out what to do between Christmas and New Year. If\n there will be maybe a podcast or not. Will depend a little\n bit on what's going on sort of around the Internet. What's\n worthwhile covering here. And with that, thanks and talk to\n you again tomorrow. Bye.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10224",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
