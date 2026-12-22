@@ -1,6 +1,77 @@
 {
-  "fetched_at": "2026-12-21T18:31:25.973584+00:00",
+  "fetched_at": "2026-12-22T09:45:22.223587+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10228",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10228",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10228.mp3",
+      "title": "Honeypot Log Analysis Script; Post-Quantum YubiKey SSH; Google Messages RCS RCE (Dec 22nd, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Honeypot Log Analysis Script; Post-Quantum YubiKey SSH; Google Messages RCS RCE (Dec 22nd, 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast for December 22, 2026, Johannes Ullrich discusses SANS.edu intern Alain Jesulus's guest diary on using a script to find interesting activity in DShield honeypot logs, Filippo Valsorda's yubikey-agent update that adds post-quantum SSH keys for YubiKeys, and Gabriele Digregorio's write-up of a zero-click remote code execution (RCE) chain in Google Messages that starts with an RCS path traversal.",
+          "links": []
+        },
+        {
+          "heading": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary]",
+          "links": []
+        },
+        {
+          "heading": "SANS.edu intern Alain Jesulus describes hunt.py, a script he designed with help from Claude to summarize DShield sensor web, SSH, Telnet, and firewall logs so interesting activity stands out. Johannes notes that truncated request bodies can hide details, as happened with the NemesIIS vulnerability when the honeypot did not always record the full URL.",
+          "links": [
+            "https://isc.sans.edu/diary/How%20One%20Script%20Turned%20Thousands%20of%20Honeypot%20Events%20Into%20Attack%20Observations%20%5BGuest%20Diary%5D/33644"
+          ]
+        },
+        {
+          "heading": "YubiKey-Agent, Now with Post-Quantum SSH Keys",
+          "links": []
+        },
+        {
+          "heading": "Filippo Valsorda released yubikey-agent v0.2.0, which supports post-quantum hybrid SSH keys on current YubiKey 4 and 5 models and on the upcoming YubiKey 6, so older hardware keys can be used with post-quantum SSH. Johannes notes that Filippo also points out differences in which key algorithms each version of SSH supports.",
+          "links": [
+            "https://words.filippo.io/yubikey-agent-pqc/"
+          ]
+        },
+        {
+          "heading": "From RCS Path Traversal to Zero-Click RCE in Google Messages",
+          "links": []
+        },
+        {
+          "heading": "Gabriele Digregorio details a zero-click remote code execution chain in Google Messages that uses a path traversal in Rich Communication Services (RCS) attachment filenames to plant files that are later executed, but only when the message goes through the spam classifier used for senders who are not contacts. The write-up does not include proof-of-concept code but is detailed, and Google has fixed the entry point and changed Google Messages to break the chain.",
+          "links": [
+            "https://towerofhanoi.it/writeups/google-messages-rcs-rce/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-22T02:00:02+00:00",
+      "duration_seconds": 374,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10228.mp3",
+      "audio_length_bytes": 5247301,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10228",
+      "categories": [
+        "honeypot",
+        "dshield",
+        "yubikey-agent",
+        "post-quantum ssh",
+        "yubikey",
+        "google messages",
+        "rcs",
+        "zero-click rce"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10228",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Tuesday, December 22, 2026\n edition of the SANS Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in Applied\n Cybersecurity. If you've seen me speak or teach before, you\n probably noticed that I'm a fan of a good script that\n makes my life easier. Today we do have another diary by one\n of our undergraduate interns. This time it's Alain Jesulus\n who is writing about how to identify interesting activity\n in the honeypot. And of course, the biggest problem,\n and that's surprising to a lot of these interns actually as\n they're sort of first starting up their honeypots, is that\n you're ending up with too much logs often. And it's hard to\n sort of find the interesting stuff because that's hidden in\n all of that noise of sort of normal activity. So what\n Alain did here is that he wrote a little script with the\n help of Claude. And that's perfectly fine and acceptable\n because now why waste time if Claude or whatever AI you\n prefer can do it faster for you. And then essentially\n create scripts that summarize the logs for you. And that of\n course then makes it easier sort of for these anomalies to\n stick out. Interesting diary here looking at different web\n logs. Also some of the challenges, for example,\n misreading logs by not having the complete body of a request\n available. That's something we actually ran into a little bit\n with the NemesIIS vulnerability where our honeypot didn't\n always sort of record the full URL. And then we had to sort\n of reach out to the honeypot, to the original logs that the\n honeypot created on the system itself in order to figure out\n what the actual URL was that the attacker attempted to\n attack. Not just sort of the abbreviated that's reported\n back to the DShield collection system. And then we have,\n well, some good news for everybody attempting to\n implement post-quantum security, in particular when\n it comes to SSH. Recent versions of SSH have had\n support for post-quantum algorithms. The problem was\n that hardware keys, people used in particular, YubiKeys,\n did not support them yet. Now, you may have seen that\n YubiKeys has like version 6 of their keys in beta right now\n that will support quantum safe algorithms out of the box. But\n of course, there are probably millions of older version 4\n and 5 keys out there and what to do with them. Well, thanks\n to Filippo Valsorda who did create an updated version of\n yubikey-agent. That's the command line utility that\n you're using to initialize and manage the keys on the\n YubiKeys. And yes, now the yubikey-agent does support\n quantum safe algorithms for SSH keys. So that's good news\n here. And yes, this is officially backed by YubiKeys\n and Filippo is one of the experts when it comes to\n encryption. So definitely an implementation that should be\n trusted and something that you probably want to use and at\n least experiment with right now. With YubiKey 6 coming out\n then in the hopefully near future, they're also supported\n by this version of yubikey-agent. And then you get\n somewhat better key algorithms than you are getting now with\n the older versions. But as Filippo points out in his blog\n post, there are also some issues with what exact key\n algorithms are supported by what version of SSH right now.\n And we've got details regarding a recently patched\n vulnerability in Android. Gabriele Digregorio did\n publish details regarding a zero-click remote code\n execution in Google Messages that takes advantage of RCS.\n RCS is the successor for SMS and stands for Rich\n Communication Services. And yes, as part of the RCS\n standard, it's possible to send attachments. In SMS, you\n sort of had that special MMS kind of system in order to\n send images. But RCS sort of properly integrates this. And\n this sort of is being abused here via a path traversal to\n upload malicious content to the phone that is then later\n executed. What makes this also interesting is that the\n exploit chain really only works if the data is first\n going through the spam classifier that's included in\n Android, which only happens if the from address is not yet in\n the user's contact list. So makes kind of sense that if\n it's an existing contact, you shouldn't expect spam. So the\n spam classifier is skipped. And that's sort of part of the\n exploit chain here. Now, the blog post here by Gabriele\n does not deliver any kind of proof of concept code, but\n lots of detail to probably make it not that terribly\n difficult for someone who is familiar with sending RCS and\n familiar with exploiting Android to come up with a\n working exploit. Definitely something that you want to\n patch quickly. The exploit looks reliable, at least more\n reliable than many of these sort of other sort of zero\n -click messaging exploits.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10226",
       "show": "stormcast",
@@ -4514,67 +4585,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10120",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Friday, October 2nd, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in\n Incident Response. Xavier today is walking us through a\n real simple attack that doesn't require any malware\n and will actually use a legitimate remote admin tool,\n not one of the malicious ones that we often see. In this\n particular case, it uses Screen Connect and this is not\n really a problem with Screen Connect itself. It could have\n been done with many similar tools. So the way these tools\n are often used is to provide remote assistance to users,\n users that are often not very technically versed. And as a\n result, it's easy to set up these tools. So what the\n attacker does here is that they email you a copy of\n Screen Connect, again, a legitimate copy of Screen\n Connect, that includes a configuration that once Screen\n Connect is started will immediately connect with the\n attacker and provide the attacker with remote access to\n the system. So here, replace attacker with tech support,\n and you kind of can see how this is a legitimate feature\n that is quite useful. I've mentioned this before here in\n this podcast, but you must control these remote admin\n tools. Many, many attacks are using legitimate remote admin\n tools. Sometimes they install them on your system. Sometimes\n they do use remote admin tools that they may already find\n installed on your system. So it's not always the ones that\n the attacker installed, but maybe some that you installed\n to help instrument the network for the attacker. And Huntress\n is observing the abuse of OpenAI's custom GPT feature in\n order to deliver phishing messages and essentially\n directing users to click-fix attack. The way this works is\n that OpenAI, at least up to now, has a feature that allows\n you to create what they're calling custom GPTs. So\n instead of sending a user to the default ChatGPT website,\n you send them to a custom version of yours, which is\n still a valid, it's still ChatGPT you're sending them\n to, but this version now comes with a number of additional\n instructions, often used to tailor responses for a\n specific audience or to solve specific types of problems. So\n you can include essentially special prompts and documents\n and such that are being used to create the answer. And\n hackers are using this feature to then deliver back a link to\n the click-fix page, which will then attack the user, well,\n the way click-fix does attack users by making them copy\n -paste strings into the terminal. So from a user point\n of view, that's really hard to detect because you're going to\n a legitimate ChatGPT website. Also sort of from an automatic\n defense point of view, that's also not that easy to figure\n out that you're not going to the default page, but to a\n user-created page. And many of these custom GPTs are useful\n and are definitely something that your users may want to\n experiment with occasionally. Now, I believe that this\n custom GPT feature is actually going away in ChatGPT. So this\n may just be a temporary problem now, but definitely\n something to keep on the radar. And SecConsult did\n publish an interesting blog post with details how it was\n possible to spoof Apple iCloud identities. It's a problem\n that many sort of cloud providers have that they are\n delivering emails for a wide range of users. So they all\n have their own mechanism that you're only able to send email\n for email addresses that are actually assigned to you.\n Similar with iCloud. Now, the other problem, of course,\n then, is that SMTP is, as so many protocols, a little bit\n more flexible than some people sometimes imagine. And one\n feature that's particularly causing issues here is how\n lines are terminated. The standard requires carriage\n return line feed, but by creatively injecting some\n carriage returns without a line feed, you can confuse\n Apple iCloud, or you were able to confuse Apple iCloud as to\n what the actual from header is. And with this, you were\n able to then spoof the from address, essentially send\n email from another iCloud identity than the one assigned\n to you. Another notable issue here, and part of the reason\n why I did mention this particular story is that\n SecConsult was amazingly patient in actually releasing\n the details about this vulnerability. They originally\n reported it to Apple back in 2024, and then after a lot of\n forth and back, well, finally, this issue is now patched.\n There was a similar issue here with ProtonMail. Well, not\n quite sure if it's really similar, but in that case, the\n email spoofing actually used homographs, so basically\n letters that look alike, in particular Unicode letters\n that look alike, in order to impersonate others' names.\n That has not been patched yet, and in my opinion, it's a\n lesser issue in some ways, because while you're still\n presenting what was supposed to show up there, it's just\n sort of the nature of Unicode that you have multiple letters\n that look alike. Well, and that's it for today. Any CRDs\n can wait till Monday, turn off your IDS alerts on the\n weekend, so you won't get bothered by any of them, and\n we'll talk to you again on Monday. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10118",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10118",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10118.mp3",
-      "title": "SANS Stormcast Thursday, October 1st, 2026: Cisco Catalyst SD-WAN Manager 0-day; Watchguard AP RCE; OpenBao/Vault RCE; Post Quantum Certs",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Thursday, October 1st, 2026: Cisco Catalyst SD-WAN Manager 0-day; Watchguard AP RCE; OpenBao/Vault RCE; Post Quantum Certs",
-      "show_notes": [
-        {
-          "heading": "Cisco Catalyst SD-WAN Manager API Authentication Bypass Vulnerability CVE-2026-76504",
-          "links": [
-            "https://sec.cloudapps.cisco.com/security/center/content/CiscoSecurityAdvisory/cisco-sa-sdwan-webauth-xr8beuuU"
-          ]
-        },
-        {
-          "heading": "WatchGuard AP Command Injection in Internal Management API Allows Command Execution",
-          "links": [
-            "https://psirt.watchguard.com/CVE-2026-86102/"
-          ]
-        },
-        {
-          "heading": "A Realistic Code Execution Exploit Chain in OpenBao and Vault",
-          "links": [
-            "https://control-plane.io/posts/unauthed-to-rce-in-vault-and-openbao/"
-          ]
-        },
-        {
-          "heading": "Building a post-quantum certificate authority with Merkle Tree Certificates",
-          "links": [
-            "https://blog.cloudflare.com/pq-ca-with-mtcs/"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-10-01T02:00:02+00:00",
-      "duration_seconds": 307,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10118.mp3",
-      "audio_length_bytes": 4306774,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10118",
-      "categories": [
-        "merkle tree",
-        "certificate",
-        "post-quantum",
-        "quantum-safe",
-        "openbao",
-        "vault",
-        "watchguard",
-        "cisco"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10118",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Thursday, October 1st, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in Applied\n Cybersecurity. Well, every day is zero day these days and we\n have another one from Cisco. This one affects the Cisco\n Catalyst SD-WAN manager. It's yet another API authentication\n bypass vulnerability and according to Cisco, it's one\n of those URI encoding issues. So if you URI encode part of\n the URL and send it to the API, it won't be recognized\n properly because apparently to Cisco, URI encoding is\n something completely new that's really not worth\n testing in their critical security products. A patch has\n been made available and this vulnerability has already been\n exploited and I bet probably by highly sophisticated\n attackers because nobody else could figure out URI encoding.\n Better make sure that you double check whether or not\n you have already been compromised ahead of this\n patch being released. Another zero day but still something\n that you probably want to patch. WatchGuard release an\n update for its access points. The internal management API\n allows command execution. Doesn't state if it does\n require authentication but the same patch also fixes another\n vulnerability that actually bypasses access control. So\n that may not really be an issue in this particular case.\n Not yet exploited so you may still have a couple days to\n patch this vulnerability. And then we got a critical patch\n for HashiCorp's vault as well as for OpenBow. OpenBow is an\n open source fork of vault so no surprise that it suffers\n from similar vulnerabilities. And I think this particular\n issue was actually sort of discovered using OpenBow. Now\n this one is actually a complex vulnerability. Some of these\n vulnerabilities that yes, you know, can happen. And one of\n the root issues here is actually four different\n vulnerabilities that have sort of been chained together to\n gain then command execution. But one of the root issue here\n that sort of gets the exploit chain started is that an\n attacker is able to essentially get an authorized\n certificate using the ACME protocol. So basically a bad\n implementation of the ACME protocol gets it all started.\n And since all of these modern credential systems rely\n heavily on certificates like your Spire and Spiffy kind of\n protocols that are implemented here by OpenBow and Vault.\n Well, that then sort of gets it basically started and then\n leads over three additional steps to remote code\n execution. So definitely get this addressed, get it\n addressed quickly, given the huge importance of these\n products in security architecture. And then a great\n blog post by Cloudflare explaining how they're going\n to move forward as a certificate authority, in\n particular when it comes to post-quantum certificates. So\n with the standards now solidifying around post\n -quantum cryptography and the TLS and now certificates,\n Cloudflare is going ahead and actually starting to deploy\n some of this in their infrastructure. One of the\n challenges with post-quantum certificates is that they're\n about 40 times the size of good old fashioned non-quantum\n safe certificates. Well, they have some interesting\n solutions here that have been developed and incorporated\n into the standards or at least draft standards in part at\n this point. One of them, Merkle trees, where you no\n longer need the entire certificate being sent forth\n and back, but really sort of just proofs of presence inside\n a Merkle tree in order to verify the certificates. Well,\n interesting stuff here. Too much for this podcast, but if\n you have an hour or so, certainly worthwhile reading\n up on it to really understand how this works, because this,\n again, is going to be deployed soon by Cloudflare and likely\n others as well. Well, and this is it for today. So thanks for\n listening. Thanks for liking. Thanks for subscribing to this\n podcast and talk to you again tomorrow. Bye.",
       "transcript_checked": true
     }
   ]

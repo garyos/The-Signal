@@ -2,6 +2,77 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10228",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10228",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10228.mp3",
+      "title": "Honeypot Log Analysis Script; Post-Quantum YubiKey SSH; Google Messages RCS RCE (Dec 22nd, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. Honeypot Log Analysis Script; Post-Quantum YubiKey SSH; Google Messages RCS RCE (Dec 22nd, 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast for December 22, 2026, Johannes Ullrich discusses SANS.edu intern Alain Jesulus's guest diary on using a script to find interesting activity in DShield honeypot logs, Filippo Valsorda's yubikey-agent update that adds post-quantum SSH keys for YubiKeys, and Gabriele Digregorio's write-up of a zero-click remote code execution (RCE) chain in Google Messages that starts with an RCS path traversal.",
+          "links": []
+        },
+        {
+          "heading": "How One Script Turned Thousands of Honeypot Events Into Attack Observations [Guest Diary]",
+          "links": []
+        },
+        {
+          "heading": "SANS.edu intern Alain Jesulus describes hunt.py, a script he designed with help from Claude to summarize DShield sensor web, SSH, Telnet, and firewall logs so interesting activity stands out. Johannes notes that truncated request bodies can hide details, as happened with the NemesIIS vulnerability when the honeypot did not always record the full URL.",
+          "links": [
+            "https://isc.sans.edu/diary/How%20One%20Script%20Turned%20Thousands%20of%20Honeypot%20Events%20Into%20Attack%20Observations%20%5BGuest%20Diary%5D/33644"
+          ]
+        },
+        {
+          "heading": "YubiKey-Agent, Now with Post-Quantum SSH Keys",
+          "links": []
+        },
+        {
+          "heading": "Filippo Valsorda released yubikey-agent v0.2.0, which supports post-quantum hybrid SSH keys on current YubiKey 4 and 5 models and on the upcoming YubiKey 6, so older hardware keys can be used with post-quantum SSH. Johannes notes that Filippo also points out differences in which key algorithms each version of SSH supports.",
+          "links": [
+            "https://words.filippo.io/yubikey-agent-pqc/"
+          ]
+        },
+        {
+          "heading": "From RCS Path Traversal to Zero-Click RCE in Google Messages",
+          "links": []
+        },
+        {
+          "heading": "Gabriele Digregorio details a zero-click remote code execution chain in Google Messages that uses a path traversal in Rich Communication Services (RCS) attachment filenames to plant files that are later executed, but only when the message goes through the spam classifier used for senders who are not contacts. The write-up does not include proof-of-concept code but is detailed, and Google has fixed the entry point and changed Google Messages to break the chain.",
+          "links": [
+            "https://towerofhanoi.it/writeups/google-messages-rcs-rce/"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-22T02:00:02+00:00",
+      "duration_seconds": 374,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10228.mp3",
+      "audio_length_bytes": 5247301,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10228",
+      "categories": [
+        "honeypot",
+        "dshield",
+        "yubikey-agent",
+        "post-quantum ssh",
+        "yubikey",
+        "google messages",
+        "rcs",
+        "zero-click rce"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10228",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Tuesday, December 22, 2026\n edition of the SANS Internet Storm Center's\n Stormcast. My name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Undergraduate Certificate Program in Applied\n Cybersecurity. If you've seen me speak or teach before, you\n probably noticed that I'm a fan of a good script that\n makes my life easier. Today we do have another diary by one\n of our undergraduate interns. This time it's Alain Jesulus\n who is writing about how to identify interesting activity\n in the honeypot. And of course, the biggest problem,\n and that's surprising to a lot of these interns actually as\n they're sort of first starting up their honeypots, is that\n you're ending up with too much logs often. And it's hard to\n sort of find the interesting stuff because that's hidden in\n all of that noise of sort of normal activity. So what\n Alain did here is that he wrote a little script with the\n help of Claude. And that's perfectly fine and acceptable\n because now why waste time if Claude or whatever AI you\n prefer can do it faster for you. And then essentially\n create scripts that summarize the logs for you. And that of\n course then makes it easier sort of for these anomalies to\n stick out. Interesting diary here looking at different web\n logs. Also some of the challenges, for example,\n misreading logs by not having the complete body of a request\n available. That's something we actually ran into a little bit\n with the NemesIIS vulnerability where our honeypot didn't\n always sort of record the full URL. And then we had to sort\n of reach out to the honeypot, to the original logs that the\n honeypot created on the system itself in order to figure out\n what the actual URL was that the attacker attempted to\n attack. Not just sort of the abbreviated that's reported\n back to the DShield collection system. And then we have,\n well, some good news for everybody attempting to\n implement post-quantum security, in particular when\n it comes to SSH. Recent versions of SSH have had\n support for post-quantum algorithms. The problem was\n that hardware keys, people used in particular, YubiKeys,\n did not support them yet. Now, you may have seen that\n YubiKeys has like version 6 of their keys in beta right now\n that will support quantum safe algorithms out of the box. But\n of course, there are probably millions of older version 4\n and 5 keys out there and what to do with them. Well, thanks\n to Filippo Valsorda who did create an updated version of\n yubikey-agent. That's the command line utility that\n you're using to initialize and manage the keys on the\n YubiKeys. And yes, now the yubikey-agent does support\n quantum safe algorithms for SSH keys. So that's good news\n here. And yes, this is officially backed by YubiKeys\n and Filippo is one of the experts when it comes to\n encryption. So definitely an implementation that should be\n trusted and something that you probably want to use and at\n least experiment with right now. With YubiKey 6 coming out\n then in the hopefully near future, they're also supported\n by this version of yubikey-agent. And then you get\n somewhat better key algorithms than you are getting now with\n the older versions. But as Filippo points out in his blog\n post, there are also some issues with what exact key\n algorithms are supported by what version of SSH right now.\n And we've got details regarding a recently patched\n vulnerability in Android. Gabriele Digregorio did\n publish details regarding a zero-click remote code\n execution in Google Messages that takes advantage of RCS.\n RCS is the successor for SMS and stands for Rich\n Communication Services. And yes, as part of the RCS\n standard, it's possible to send attachments. In SMS, you\n sort of had that special MMS kind of system in order to\n send images. But RCS sort of properly integrates this. And\n this sort of is being abused here via a path traversal to\n upload malicious content to the phone that is then later\n executed. What makes this also interesting is that the\n exploit chain really only works if the data is first\n going through the spam classifier that's included in\n Android, which only happens if the from address is not yet in\n the user's contact list. So makes kind of sense that if\n it's an existing contact, you shouldn't expect spam. So the\n spam classifier is skipped. And that's sort of part of the\n exploit chain here. Now, the blog post here by Gabriele\n does not deliver any kind of proof of concept code, but\n lots of detail to probably make it not that terribly\n difficult for someone who is familiar with sending RCS and\n familiar with exploiting Android to come up with a\n working exploit. Definitely something that you want to\n patch quickly. The exploit looks reliable, at least more\n reliable than many of these sort of other sort of zero\n -click messaging exploits.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10226",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
