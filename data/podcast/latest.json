@@ -1,6 +1,88 @@
 {
-  "fetched_at": "2026-12-22T16:26:01.307547+00:00",
+  "fetched_at": "2026-12-23T09:27:19.152615+00:00",
   "episodes": [
+    {
+      "id": "stormcast-10230",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10230",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10230.mp3",
+      "title": "1.1.1.1 Blocked in Belgium; Apple Emergency Patch; skills.sh Infostealer; Good Bye (Dec 23rd, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. 1.1.1.1 Blocked in Belgium; Apple Emergency Patch; skills.sh Infostealer; Good Bye (Dec 23rd, 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast, we cover Cloudflare's 1.1.1.1 DNS resolver being blocked in Belgium and the impact on IoT devices, Apple's emergency updates for an exploited MobileBackup flaw, BoringSSL, and WebKit, thousands of malicious AI skills on skills.sh delivering a Windows infostealer, shutting down non-critical systems over the holidays as Signal Iduna did, and a farewell from Johannes.",
+          "links": []
+        },
+        {
+          "heading": "1.1.1.1 Leaves Belgium: What About Your IoT Devices?",
+          "links": []
+        },
+        {
+          "heading": "From January 9, 2027, Cloudflare's public DNS resolver 1.1.1.1 will stop answering Belgian IP addresses after a Brussels court ordered Cloudflare, Google, and Cisco to block illegal sports streaming sites. IoT devices with hard-coded DNS servers may not pick up a new resolver from DHCP, so Xavier Mertens shows how to find affected devices and redirect their DNS queries with network address translation (NAT).",
+          "links": [
+            "https://isc.sans.edu/diary/1111+Leaves+Belgium+What+About+Your+IoT+Devices/33648/"
+          ]
+        },
+        {
+          "heading": "Apple Emergency Updates (CVE-2026-114015, CVE-2026-145459, CVE-2026-145443)",
+          "links": []
+        },
+        {
+          "heading": "On Monday, December 21, Apple released emergency updates for all of its operating systems, fixing three vulnerabilities. The MobileBackup flaw (CVE-2026-145459), which affects mobile operating systems and can lead to arbitrary code execution through a crafted SQLite database, is already being exploited, while the BoringSSL certificate validation issue (CVE-2026-114015) and the WebKit Private Relay IP address leak (CVE-2026-145443) were publicly known.",
+          "links": [
+            "https://support.apple.com/en-us/150281"
+          ]
+        },
+        {
+          "heading": "Malicious Top Rated Skills on skills.sh",
+          "links": []
+        },
+        {
+          "heading": "JFrog found more than 8,000 malicious AI skills on skills.sh, manipulated to the top of its leaderboards and using name confusion, that deliver a Windows information stealer. Many of the skills have been removed or blocked, but the attack appears to be ongoing, with JFrog reporting newly published skills following the same pattern.",
+          "links": [
+            "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          ]
+        },
+        {
+          "heading": "Protect against cyberattacks: Shut down systems, as Signal Iduna does",
+          "links": []
+        },
+        {
+          "heading": "Ahead of the holidays, consider shutting down non-critical systems to reduce your attack surface. German insurer Signal Iduna is doing just that, taking its mobile app, customer portal, and other online services offline from December 22, 2026, through January 4, 2027, as a preventive measure.",
+          "links": [
+            "https://www.heise.de/en/news/Protect-against-cyberattacks-Shut-down-systems-as-Signal-Iduna-does-11568969.html"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-23T02:00:02+00:00",
+      "duration_seconds": 565,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10230.mp3",
+      "audio_length_bytes": 7917318,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10230",
+      "categories": [
+        "cloudflare 1.1.1.1",
+        "belgium",
+        "iot",
+        "apple",
+        "cve-2026-145459",
+        "boringssl",
+        "webkit",
+        "skills.sh",
+        "infostealer"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10230",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Wednesday, December 23rd, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Bachelor's Degree Program in Applied\n Cybersecurity. In Diaries today we have Xavier talk\n about how Cloudflare's DNS resolvers will soon no longer\n be able to be used in Belgium. Xavier of course is from\n Belgium so he's somewhat affected by that decision. Of\n course this is in part a political problem. Cloudflare\n did not want to comply with regulations that Belgium\n enacted that should help the blocking of some illegal\n streaming services, in particular services that\n streamed soccer games. Spain also has a similar debate\n coming up. But there is a technical perspective to this\n of course and that's the fact that many users are trusting\n Cloudflare's DNS resolvers and may have them used as part of\n their network configuration. Now for the most part this\n should be an easy fix. You basically just adjust whatever\n DNS servers you advertise in your network. But there are a\n few exceptions. There are some IoT devices for example that\n use hard-coded DNS servers and they don't necessarily pick up\n the DNS server from your DHCP advertisements. That's sort of\n something that Xavier is focusing on here. How to\n basically make those devices then use other DNS servers. In\n part you can do that by just basically redirecting your DNS\n queries, basically doing network address translation.\n And that typically should work for you. Some of these IoT\n devices also have two different providers hard\n -coded. So Cloudflare and then someone else like Google. Of\n course there's a chance that those other providers like\n Google with its Quad Eight and Quad Nine and all these other\n providers offering DNS servers for free Well, will run into\n the same problem Cloudflare ran into. The main IP address\n you have to worry about here with Cloudflare is this 1.1.1\n .1 or Quad 1 address. But Cloudflare uses a number of\n other IPv4 and IPv6 addresses. We do have a comment from Jim\n to the diary that lists those addresses. So double check\n that like 1.0.0.1 is the secondary DNS server. And then\n there are a couple others which have some specific\n filtering rules. And Apple yesterday on Monday did\n release emergency updates for all of its operating systems.\n There are three vulnerabilities being\n addressed in this update across these operating systems\n where one of them only applies to the mobile operating\n systems. Now the headline vulnerability here was a\n vulnerability in mobile backup. And as the name\n implies, this affects the mobile operating systems. This\n particular vulnerability is already being exploited. A\n crafted SQLite database may lead to arbitrary code\n execution here. SQLite vulnerabilities aren't\n anything terribly new. So no surprise that someone found\n this, started to exploit this. They say in more sort of\n highly skilled attacks, this is showing up. So nothing the\n average user should worry about too much. And one of the\n institutions that's been credited here is also the\n Citizen Lab. Which often does deal with some of these nation\n state attacks. Now the other two vulnerabilities aren't\n really all that unimportant either. Both are well known.\n Now it doesn't say they are exploited yet. And in particular\n with the last one, the WebKit vulnerability, that's slightly\n questionable. The WebKit vulnerability is the private\n relay leak vulnerability that we talked about a couple of\n weeks ago when 27.3 came out because it's a regression.\n This was a vulnerability. It was fixed before and then came\n back in 27.3. The BoringSSL vulnerability. That's a\n certificate validation issue. BoringSSL is a commonly used\n open source SSL library. It was originally kind of\n developed as an alternative to the OpenSSL library,\n which is often considered kind of bloated. So BoringSSL\n tried to basically minimize the code base here. But yes,\n this vulnerability, it's a certificate validation issue,\n has been known for a while. Let's call it this. And as a\n result, yes, haven't seen it exploited. But both the BoringSSL\n vulnerability as well as the WebKit vulnerability have\n been publicly known. Exploits have been available for the\n WebKit. You don't really need an exploit. And as such,\n definitely all three are important, should be fixed\n quickly. So don't just focus on iOS, iPadOS, but also fix\n your macOS system. And Apple provided these updates for\n older versions of these operating systems as well. On\n Monday, JFrog found over 8000 malicious skills on skills.sh.\n So skills in this context are AI helper files that basically\n describe how to do a certain thing. They're usually written\n in normal English language and in the form of markdown files.\n Well, it turns out that this particular attacker then added\n malicious instructions, essentially add malicious\n instructions.\n And then the other one is that this attacker has been able to\n get their skills rated at the top of the list on skills.sh.\n A website used by Anthropic users to install skills.\n Also using name confusion that also helped them kind of find\n victims that installed these skills. Now, by now, many of\n these original skills have been removed, have been\n blocked. The attack itself appears to be, however, still\n ongoing. And JFrog today updated their blog post\n stating that they found, I believe it was another 800 or\n so, newly published skills that followed the same\n pattern. Most worried should be any Windows users because\n the malware installed is specific for Windows right\n now. macOS appears to be not affected just because the\n malware won't run on macOS systems. But of course, just a\n matter of time for this to change. And I would definitely\n be careful as a macOS user if you installed skills from\n skills.sh in the last couple of days. And as this is the\n last podcast before the holidays, I was thinking about\n suggesting that maybe before going home for the holidays,\n you may want to consider shutting down some not so\n critical systems to basically just reduce your attack\n surface. Well, I wasn't really sure whether or not I should\n do that or I should cover that. But then I saw that a\n big insurance in Germany, Signal Iduna, actually just\n did that. So they found it prudent to do so. It really\n depends on your business, depends on what you're worried\n about, whether or not it makes sense to shut down some\n systems. Maybe those are like the less important, less\n sensitive systems anyway that you would consider shutting\n down. But certainly something to think about maybe a little\n bit too late now to think about it. But bring it up\n today and maybe there are some things that can be made easier\n across the holidays. And talking about the holidays,\n this is not just the last podcast ahead of the holidays,\n but it's also my last podcast for good. So thanks to\n everybody who listened. Next week, we may have one special\n podcast still working on that, where I'll introduce Jesse,\n who will take over for me here at the Internet Storm Center\n and maybe talk a little bit about his plans for this\n podcast. So thanks, everybody who listened over the years\n and well, maybe see you again sort of next week. But thanks.\n Thank you.",
+      "transcript_checked": true
+    },
     {
       "id": "stormcast-10228",
       "show": "stormcast",
@@ -4524,67 +4606,6 @@
       "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10122",
       "transcript_format": "text",
       "transcript": "Hello and welcome to the Monday, October 5th, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in Cyber\n Defense Operations. In Diaries this weekend, Didier talked\n about, well, funny user agent strings. Didier's Honeypot, as\n all of our Honeypots are of course collecting lots and\n lots of HTTP requests and some of them come with a little bit\n odd or interesting user agent strings. We already had the\n one that the hacker basically claims in user agent string\n that they're in Belarus and he helped me escape from Belarus.\n User agent string, of course, has made the rounds for quite\n a while. There are also, of course, some user agent\n strings that are from companies that are scanning\n the internet for their own commercial or research\n purposes. Quite a few variations, for example, of\n Claudebot, for example. We also have famously Palo Alto.\n They're pretty aggressively scanning web applications as\n well. They have their own user agent string. Now, whenever\n you do scans like this, it's of course always good to\n identify who originated the scans. So these kind of\n strings are certainly useful. A URL where you can learn more\n about the scan, where you can opt out or an email address\n that you can contact in case the scan causes problems.\n Treat them, of course, also with a grain of salt. They are\n not always correct. They are sometimes spoofed. Famously,\n years ago, we had some bot that used as a user agent like\n the SANS ISC scanner. No, we are not affiliated with this.\n And another thing to consider before you sort of start your\n own scanning of the internet project, we're currently\n tracking 40, 50 different organizations already doing\n that. So take a look if some of the researchers are willing\n to share their data or something's just easier to buy\n a data set like this than running your own scanner and\n scanning the internet yet again. There's a very large\n percentage these days of scans that our honeypots are\n detecting that are affiliated with these internet-wide\n research scans. So, well, just don't add to the noise. From a\n defensive point of view, definitely makes sense to\n block some of these user agents. Yes, real attackers\n will not use these user agents, but it does\n substantially cut down on the noise and can also help with\n some load issues on your web applications. And on Friday, I\n told you that I'll give you a break with a zero-day attacks\n for the weekend. Well, so we have to catch up today.\n Thursday, Fortinet did release an update for 40 mail. This\n fixes a vulnerability that was already exploited at the time.\n It's a path traversal vulnerability. We had quite a\n few of them, but this one isn't quite as stupid as some\n of the others. It's not a Yarl encoding. It's the null byte\n or the null character cause issues. Typically, when\n attackers sort of are tall enough to get beyond Yarl\n encoding, that's not the next thing they're looking at. And\n in this case, it does allow an unauthenticated hacker to\n write arbitrary files on the underlying system. And with\n that, they achieve remote code execution. This vulnerability\n is linked to the identity -based encryption or IBE\n feature in Fortinet Mail. So one option is instead of\n patching, you may want to turn it off. If you don't use it,\n maybe turn it off anyway. The identity-based encryption\n Fortinet Mail is a feature where you can add certain\n keywords to the subject line, like Fortinet Mail\n Confidential and such. And then Fortinet Mail will\n automatically encrypt the email before it's being sent\n out to the recipient. So if you're not using this feature,\n may as well turn it off. Who knows what other little Easter\n eggs are hidden in that feature that attackers may\n take advantage of. Fortinet also provides some of the\n indicators of compromise that you may be seeing in your logs\n if you are attacked by the attackers that they have\n spotted taking advantage of this vulnerability prior to\n the patch being released. And if you're running GitLab on\n -premise, there's a critical update for you for the AI\n gateway. This does allow an attacker to manipulate some of\n the workflows that you have configured, which then of\n course can lead to code execution and a compromise of\n the AI gateway. Again, only an issue if you run it locally.\n The cloud stuff has been taken care of by GitLab already.\n Nothing you have to do in this particular case. And for a\n while now, Apple has restricted access of\n applications to the file system and they kind of\n encourage developers to sort of take a sandbox approach\n here for files needed by the application. But occasionally,\n of course, applications need access, for example, your home\n directory, download directory, or other locations on the file\n system. And well, there is this permission system where\n you can assign these permissions to particular\n applications. Usually you see like the famous pop-up\n messages asking for permission. Now, one easy\n shortcut around all of this for developers is to just ask\n for full disk access. Apple has put developers now at\n notice stating that they're reviewing how this full disk\n access is granted, whether or not applications really need\n it. One interesting point they're making is that this\n not only puts the user's data at risk, but in particular, if\n data from communication applications, messengers and\n such is exposed, it also puts data at risk that belongs\n actually more to people communicating with the user.\n So we'll see what this will exactly involve. There is not\n a lot of detail here yet, just that Apple in future versions\n of macOS macOS is likely going to a more fine-grained access\n system or where full disk access isn't really full disk,\n but full disk minus some critical locations. Well, and\n that's it for today. So thanks for listening. Thanks for\n liking, subscribing, and thanks for leaving good\n comments on your favorite podcast platform. And talk to\n you again tomorrow. Bye.",
-      "transcript_checked": true
-    },
-    {
-      "id": "stormcast-10120",
-      "show": "stormcast",
-      "show_name": "SANS Stormcast",
-      "episode_number": "10120",
-      "guid": "https://traffic.libsyn.com/securitypodcast/10120.mp3",
-      "title": "SANS Stormcast Friday, October 2nd, 2026: ScreenConnect Abuse; ChatGPT Abuse; Spoofing iCloud; Proton Mail display name",
-      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. SANS Stormcast Friday, October 2nd, 2026: ScreenConnect Abuse; ChatGPT Abuse; Spoofing iCloud; Proton Mail display name",
-      "show_notes": [
-        {
-          "heading": "ScreenConnect Client (Ab)used by Attackers",
-          "links": [
-            "https://isc.sans.edu/diary/ScreenConnect+Client+Abused+by+Attackers/33388/#comments"
-          ]
-        },
-        {
-          "heading": "Attackers abuse ChatGPT to deliver RAT via ClickFix",
-          "links": [
-            "https://www.huntress.com/blog/chatgpt-custom-gpts-clickfix-rat?_sp=51406044-aa1d-4278-a4e7-adb5b8ef84b2.1790890760100"
-          ]
-        },
-        {
-          "heading": "Spoofing iCloud From Address",
-          "links": [
-            "https://sec-consult.com/blog/detail/from-anyoneicloudcom-spoofing-arbitrary-apple-icloud-identities/"
-          ]
-        },
-        {
-          "heading": "Sender spoofing in Proton Mail via display-name homograph",
-          "links": [
-            "https://alonsovidales.github.io/protonmail-sender-spoofing/"
-          ]
-        },
-        {
-          "heading": "My Upcoming Classes",
-          "links": [
-            "https://www.sans.org/profiles/dr-johannes-ullrich"
-          ]
-        }
-      ],
-      "published": "2026-10-02T02:00:02+00:00",
-      "duration_seconds": 396,
-      "audio_url": "https://traffic.libsyn.com/securitypodcast/10120.mp3",
-      "audio_length_bytes": 5552813,
-      "episode_link": "https://isc.sans.edu/podcastdetail/10120",
-      "categories": [
-        "icloud",
-        "proton",
-        "mail",
-        "email",
-        "from",
-        "chatgpt",
-        "clickfix",
-        "screenconnect"
-      ],
-      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
-      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10120",
-      "transcript_format": "text",
-      "transcript": "Hello and welcome to the Friday, October 2nd, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Graduate Certificate Program in\n Incident Response. Xavier today is walking us through a\n real simple attack that doesn't require any malware\n and will actually use a legitimate remote admin tool,\n not one of the malicious ones that we often see. In this\n particular case, it uses Screen Connect and this is not\n really a problem with Screen Connect itself. It could have\n been done with many similar tools. So the way these tools\n are often used is to provide remote assistance to users,\n users that are often not very technically versed. And as a\n result, it's easy to set up these tools. So what the\n attacker does here is that they email you a copy of\n Screen Connect, again, a legitimate copy of Screen\n Connect, that includes a configuration that once Screen\n Connect is started will immediately connect with the\n attacker and provide the attacker with remote access to\n the system. So here, replace attacker with tech support,\n and you kind of can see how this is a legitimate feature\n that is quite useful. I've mentioned this before here in\n this podcast, but you must control these remote admin\n tools. Many, many attacks are using legitimate remote admin\n tools. Sometimes they install them on your system. Sometimes\n they do use remote admin tools that they may already find\n installed on your system. So it's not always the ones that\n the attacker installed, but maybe some that you installed\n to help instrument the network for the attacker. And Huntress\n is observing the abuse of OpenAI's custom GPT feature in\n order to deliver phishing messages and essentially\n directing users to click-fix attack. The way this works is\n that OpenAI, at least up to now, has a feature that allows\n you to create what they're calling custom GPTs. So\n instead of sending a user to the default ChatGPT website,\n you send them to a custom version of yours, which is\n still a valid, it's still ChatGPT you're sending them\n to, but this version now comes with a number of additional\n instructions, often used to tailor responses for a\n specific audience or to solve specific types of problems. So\n you can include essentially special prompts and documents\n and such that are being used to create the answer. And\n hackers are using this feature to then deliver back a link to\n the click-fix page, which will then attack the user, well,\n the way click-fix does attack users by making them copy\n -paste strings into the terminal. So from a user point\n of view, that's really hard to detect because you're going to\n a legitimate ChatGPT website. Also sort of from an automatic\n defense point of view, that's also not that easy to figure\n out that you're not going to the default page, but to a\n user-created page. And many of these custom GPTs are useful\n and are definitely something that your users may want to\n experiment with occasionally. Now, I believe that this\n custom GPT feature is actually going away in ChatGPT. So this\n may just be a temporary problem now, but definitely\n something to keep on the radar. And SecConsult did\n publish an interesting blog post with details how it was\n possible to spoof Apple iCloud identities. It's a problem\n that many sort of cloud providers have that they are\n delivering emails for a wide range of users. So they all\n have their own mechanism that you're only able to send email\n for email addresses that are actually assigned to you.\n Similar with iCloud. Now, the other problem, of course,\n then, is that SMTP is, as so many protocols, a little bit\n more flexible than some people sometimes imagine. And one\n feature that's particularly causing issues here is how\n lines are terminated. The standard requires carriage\n return line feed, but by creatively injecting some\n carriage returns without a line feed, you can confuse\n Apple iCloud, or you were able to confuse Apple iCloud as to\n what the actual from header is. And with this, you were\n able to then spoof the from address, essentially send\n email from another iCloud identity than the one assigned\n to you. Another notable issue here, and part of the reason\n why I did mention this particular story is that\n SecConsult was amazingly patient in actually releasing\n the details about this vulnerability. They originally\n reported it to Apple back in 2024, and then after a lot of\n forth and back, well, finally, this issue is now patched.\n There was a similar issue here with ProtonMail. Well, not\n quite sure if it's really similar, but in that case, the\n email spoofing actually used homographs, so basically\n letters that look alike, in particular Unicode letters\n that look alike, in order to impersonate others' names.\n That has not been patched yet, and in my opinion, it's a\n lesser issue in some ways, because while you're still\n presenting what was supposed to show up there, it's just\n sort of the nature of Unicode that you have multiple letters\n that look alike. Well, and that's it for today. Any CRDs\n can wait till Monday, turn off your IDS alerts on the\n weekend, so you won't get bothered by any of them, and\n we'll talk to you again on Monday. Bye.",
       "transcript_checked": true
     }
   ]

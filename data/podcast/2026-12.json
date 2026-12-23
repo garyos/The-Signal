@@ -2,6 +2,88 @@
   "month": "2026-12",
   "episodes": [
     {
+      "id": "stormcast-10230",
+      "show": "stormcast",
+      "show_name": "SANS Stormcast",
+      "episode_number": "10230",
+      "guid": "https://traffic.libsyn.com/securitypodcast/10230.mp3",
+      "title": "1.1.1.1 Blocked in Belgium; Apple Emergency Patch; skills.sh Infostealer; Good Bye (Dec 23rd, 2026)",
+      "summary": "Daily 5 min cyber security news summary. News, patches, vulnerabilities and trends in information and network security. 1.1.1.1 Blocked in Belgium; Apple Emergency Patch; skills.sh Infostealer; Good Bye (Dec 23rd, 2026)",
+      "show_notes": [
+        {
+          "heading": "In this episode of the SANS Internet Storm Center Stormcast, we cover Cloudflare's 1.1.1.1 DNS resolver being blocked in Belgium and the impact on IoT devices, Apple's emergency updates for an exploited MobileBackup flaw, BoringSSL, and WebKit, thousands of malicious AI skills on skills.sh delivering a Windows infostealer, shutting down non-critical systems over the holidays as Signal Iduna did, and a farewell from Johannes.",
+          "links": []
+        },
+        {
+          "heading": "1.1.1.1 Leaves Belgium: What About Your IoT Devices?",
+          "links": []
+        },
+        {
+          "heading": "From January 9, 2027, Cloudflare's public DNS resolver 1.1.1.1 will stop answering Belgian IP addresses after a Brussels court ordered Cloudflare, Google, and Cisco to block illegal sports streaming sites. IoT devices with hard-coded DNS servers may not pick up a new resolver from DHCP, so Xavier Mertens shows how to find affected devices and redirect their DNS queries with network address translation (NAT).",
+          "links": [
+            "https://isc.sans.edu/diary/1111+Leaves+Belgium+What+About+Your+IoT+Devices/33648/"
+          ]
+        },
+        {
+          "heading": "Apple Emergency Updates (CVE-2026-114015, CVE-2026-145459, CVE-2026-145443)",
+          "links": []
+        },
+        {
+          "heading": "On Monday, December 21, Apple released emergency updates for all of its operating systems, fixing three vulnerabilities. The MobileBackup flaw (CVE-2026-145459), which affects mobile operating systems and can lead to arbitrary code execution through a crafted SQLite database, is already being exploited, while the BoringSSL certificate validation issue (CVE-2026-114015) and the WebKit Private Relay IP address leak (CVE-2026-145443) were publicly known.",
+          "links": [
+            "https://support.apple.com/en-us/150281"
+          ]
+        },
+        {
+          "heading": "Malicious Top Rated Skills on skills.sh",
+          "links": []
+        },
+        {
+          "heading": "JFrog found more than 8,000 malicious AI skills on skills.sh, manipulated to the top of its leaderboards and using name confusion, that deliver a Windows information stealer. Many of the skills have been removed or blocked, but the attack appears to be ongoing, with JFrog reporting newly published skills following the same pattern.",
+          "links": [
+            "https://research.jfrog.com/post/leaderboardcoup-skills-sh-campaign-windows-infostealer/"
+          ]
+        },
+        {
+          "heading": "Protect against cyberattacks: Shut down systems, as Signal Iduna does",
+          "links": []
+        },
+        {
+          "heading": "Ahead of the holidays, consider shutting down non-critical systems to reduce your attack surface. German insurer Signal Iduna is doing just that, taking its mobile app, customer portal, and other online services offline from December 22, 2026, through January 4, 2027, as a preventive measure.",
+          "links": [
+            "https://www.heise.de/en/news/Protect-against-cyberattacks-Shut-down-systems-as-Signal-Iduna-does-11568969.html"
+          ]
+        },
+        {
+          "heading": "My Upcoming Classes",
+          "links": [
+            "https://www.sans.org/profiles/dr-johannes-ullrich"
+          ]
+        }
+      ],
+      "published": "2026-12-23T02:00:02+00:00",
+      "duration_seconds": 565,
+      "audio_url": "https://traffic.libsyn.com/securitypodcast/10230.mp3",
+      "audio_length_bytes": 7917318,
+      "episode_link": "https://isc.sans.edu/podcastdetail/10230",
+      "categories": [
+        "cloudflare 1.1.1.1",
+        "belgium",
+        "iot",
+        "apple",
+        "cve-2026-145459",
+        "boringssl",
+        "webkit",
+        "skills.sh",
+        "infostealer"
+      ],
+      "artwork_url": "https://isc.sans.edu/images/podcast3000.jpg",
+      "transcript_url": "https://isc.sans.edu/podcasttranscript.html?id=10230",
+      "transcript_format": "text",
+      "transcript": "Hello and welcome to the Wednesday, December 23rd, 2026\n edition of the SANS Internet Storm Center's Stormcast. My\n name is Johannes Ullrich, recording today from\n Jacksonville, Florida. And this episode is brought to you\n by the SANS.edu Bachelor's Degree Program in Applied\n Cybersecurity. In Diaries today we have Xavier talk\n about how Cloudflare's DNS resolvers will soon no longer\n be able to be used in Belgium. Xavier of course is from\n Belgium so he's somewhat affected by that decision. Of\n course this is in part a political problem. Cloudflare\n did not want to comply with regulations that Belgium\n enacted that should help the blocking of some illegal\n streaming services, in particular services that\n streamed soccer games. Spain also has a similar debate\n coming up. But there is a technical perspective to this\n of course and that's the fact that many users are trusting\n Cloudflare's DNS resolvers and may have them used as part of\n their network configuration. Now for the most part this\n should be an easy fix. You basically just adjust whatever\n DNS servers you advertise in your network. But there are a\n few exceptions. There are some IoT devices for example that\n use hard-coded DNS servers and they don't necessarily pick up\n the DNS server from your DHCP advertisements. That's sort of\n something that Xavier is focusing on here. How to\n basically make those devices then use other DNS servers. In\n part you can do that by just basically redirecting your DNS\n queries, basically doing network address translation.\n And that typically should work for you. Some of these IoT\n devices also have two different providers hard\n -coded. So Cloudflare and then someone else like Google. Of\n course there's a chance that those other providers like\n Google with its Quad Eight and Quad Nine and all these other\n providers offering DNS servers for free Well, will run into\n the same problem Cloudflare ran into. The main IP address\n you have to worry about here with Cloudflare is this 1.1.1\n .1 or Quad 1 address. But Cloudflare uses a number of\n other IPv4 and IPv6 addresses. We do have a comment from Jim\n to the diary that lists those addresses. So double check\n that like 1.0.0.1 is the secondary DNS server. And then\n there are a couple others which have some specific\n filtering rules. And Apple yesterday on Monday did\n release emergency updates for all of its operating systems.\n There are three vulnerabilities being\n addressed in this update across these operating systems\n where one of them only applies to the mobile operating\n systems. Now the headline vulnerability here was a\n vulnerability in mobile backup. And as the name\n implies, this affects the mobile operating systems. This\n particular vulnerability is already being exploited. A\n crafted SQLite database may lead to arbitrary code\n execution here. SQLite vulnerabilities aren't\n anything terribly new. So no surprise that someone found\n this, started to exploit this. They say in more sort of\n highly skilled attacks, this is showing up. So nothing the\n average user should worry about too much. And one of the\n institutions that's been credited here is also the\n Citizen Lab. Which often does deal with some of these nation\n state attacks. Now the other two vulnerabilities aren't\n really all that unimportant either. Both are well known.\n Now it doesn't say they are exploited yet. And in particular\n with the last one, the WebKit vulnerability, that's slightly\n questionable. The WebKit vulnerability is the private\n relay leak vulnerability that we talked about a couple of\n weeks ago when 27.3 came out because it's a regression.\n This was a vulnerability. It was fixed before and then came\n back in 27.3. The BoringSSL vulnerability. That's a\n certificate validation issue. BoringSSL is a commonly used\n open source SSL library. It was originally kind of\n developed as an alternative to the OpenSSL library,\n which is often considered kind of bloated. So BoringSSL\n tried to basically minimize the code base here. But yes,\n this vulnerability, it's a certificate validation issue,\n has been known for a while. Let's call it this. And as a\n result, yes, haven't seen it exploited. But both the BoringSSL\n vulnerability as well as the WebKit vulnerability have\n been publicly known. Exploits have been available for the\n WebKit. You don't really need an exploit. And as such,\n definitely all three are important, should be fixed\n quickly. So don't just focus on iOS, iPadOS, but also fix\n your macOS system. And Apple provided these updates for\n older versions of these operating systems as well. On\n Monday, JFrog found over 8000 malicious skills on skills.sh.\n So skills in this context are AI helper files that basically\n describe how to do a certain thing. They're usually written\n in normal English language and in the form of markdown files.\n Well, it turns out that this particular attacker then added\n malicious instructions, essentially add malicious\n instructions.\n And then the other one is that this attacker has been able to\n get their skills rated at the top of the list on skills.sh.\n A website used by Anthropic users to install skills.\n Also using name confusion that also helped them kind of find\n victims that installed these skills. Now, by now, many of\n these original skills have been removed, have been\n blocked. The attack itself appears to be, however, still\n ongoing. And JFrog today updated their blog post\n stating that they found, I believe it was another 800 or\n so, newly published skills that followed the same\n pattern. Most worried should be any Windows users because\n the malware installed is specific for Windows right\n now. macOS appears to be not affected just because the\n malware won't run on macOS systems. But of course, just a\n matter of time for this to change. And I would definitely\n be careful as a macOS user if you installed skills from\n skills.sh in the last couple of days. And as this is the\n last podcast before the holidays, I was thinking about\n suggesting that maybe before going home for the holidays,\n you may want to consider shutting down some not so\n critical systems to basically just reduce your attack\n surface. Well, I wasn't really sure whether or not I should\n do that or I should cover that. But then I saw that a\n big insurance in Germany, Signal Iduna, actually just\n did that. So they found it prudent to do so. It really\n depends on your business, depends on what you're worried\n about, whether or not it makes sense to shut down some\n systems. Maybe those are like the less important, less\n sensitive systems anyway that you would consider shutting\n down. But certainly something to think about maybe a little\n bit too late now to think about it. But bring it up\n today and maybe there are some things that can be made easier\n across the holidays. And talking about the holidays,\n this is not just the last podcast ahead of the holidays,\n but it's also my last podcast for good. So thanks to\n everybody who listened. Next week, we may have one special\n podcast still working on that, where I'll introduce Jesse,\n who will take over for me here at the Internet Storm Center\n and maybe talk a little bit about his plans for this\n podcast. So thanks, everybody who listened over the years\n and well, maybe see you again sort of next week. But thanks.\n Thank you.",
+      "transcript_checked": true
+    },
+    {
       "id": "stormcast-10228",
       "show": "stormcast",
       "show_name": "SANS Stormcast",
