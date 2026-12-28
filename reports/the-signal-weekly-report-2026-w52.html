@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>THE SIGNAL — Weekly Report 2026-W52</title>
+<style>
+  :root {
+    --ink: #0a0e14; --ink-raised: #10151d; --ink-input: #0d1219; --line: #1e2733;
+    --text: #d7dde5; --text-dim: #7d8998;
+    --amber: #ffb020; --red: #ff5c5c; --blue: #5ac8ff; --green: #4fd58a;
+    --purple: #c792ea; --teal: #2dd4bf; --orange: #ff9f4a; --indigo: #7c8cff;
+    --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+    --font-sans: "Space Grotesk", "Inter", system-ui, sans-serif;
+  }
+  * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  @page { size: A4; margin: 14mm 12mm; }
+  html, body { margin: 0; padding: 0; background: var(--ink); color: var(--text); font-family: var(--font-sans); }
+  .frame { max-width: 960px; margin: 0 auto; padding: 28px 24px 60px; }
+  header.masthead { border-bottom: 2px solid var(--indigo); padding-bottom: 16px; margin-bottom: 20px; }
+  header.masthead .kicker { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em; color: var(--indigo); text-transform: uppercase; margin-bottom: 6px; }
+  header.masthead h1 { font-size: 26px; font-weight: 700; margin: 0 0 6px; letter-spacing: 0.01em; }
+  header.masthead .range { font-family: var(--font-mono); font-size: 12.5px; color: var(--text-dim); }
+  .version-badge { display: inline-block; font-family: var(--font-mono); font-size: 10px; color: var(--indigo); border: 1px solid var(--indigo); padding: 2px 8px; margin-left: 8px; letter-spacing: 0.04em; }
+  .top-nav { font-family: var(--font-mono); font-size: 11px; margin-top: 10px; }
+  .top-nav a { color: var(--text-dim); text-decoration: none; margin-right: 14px; }
+  .top-nav a:hover { color: var(--indigo); }
+
+  .section { margin: 30px 0; }
+  .section-title { font-size: 16px; font-weight: 700; letter-spacing: 0.01em; margin: 0 0 4px; border-left: 3px solid var(--indigo); padding-left: 10px; }
+  .subsection-title { font-size: 13.5px; font-weight: 700; margin: 18px 0 2px; color: var(--text); }
+  .panel-sub { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); margin: 4px 0 14px; line-height: 1.5; }
+
+  .exec-summary { font-size: 14px; line-height: 1.7; background: var(--ink-raised); border: 1px solid var(--line); border-left: 3px solid var(--indigo); padding: 16px 18px; }
+
+  .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); margin-bottom: 16px; }
+  .stat-card { background: var(--ink-raised); padding: 14px 12px; text-align: center; }
+  .sc-value { font-family: var(--font-sans); font-size: 22px; font-weight: 700; }
+  .sc-label { font-family: var(--font-mono); font-size: 9.5px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.06em; margin-top: 4px; }
+
+  .panel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
+  .panel { background: var(--ink-raised); padding: 14px 16px; page-break-inside: avoid; }
+  .panel h3 { font-family: var(--font-mono); font-size: 10.5px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-dim); margin: 0 0 4px; font-weight: 500; }
+  .bar-row { font-family: var(--font-mono); font-size: 10.5px; margin: 8px 0; }
+  .bar-row-top { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; margin-bottom: 3px; }
+  .bl-label { color: var(--text-dim); line-height: 1.35; }
+  .bl-count { color: var(--text-dim); white-space: nowrap; flex: 0 0 auto; }
+  .bl-track { height: 6px; background: rgba(255,255,255,0.06); }
+  .bl-fill { height: 100%; }
+  .empty-note, .more-note { font-family: var(--font-mono); font-size: 11px; color: var(--text-dim); padding: 6px 0; }
+
+  .entry-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; align-items: start; }
+  .entry-grid.single-col { grid-template-columns: 1fr; }
+  .entry-card { border: 1px solid var(--line); border-left: 3px solid var(--indigo); background: var(--ink-raised); padding: 12px 14px; page-break-inside: avoid; }
+  .entry-card h4 { margin: 4px 0 6px; font-size: 13px; font-weight: 600; line-height: 1.35; }
+  .entry-card h4 a { color: var(--text); text-decoration: none; }
+  .entry-card p { margin: 0; font-size: 11.5px; line-height: 1.5; color: var(--text-dim); }
+  .ec-meta { display: flex; gap: 10px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 0.03em; align-items: center; }
+  .ec-sub { font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); margin-top: 6px; }
+  .ec-refs { margin-top: 6px; font-family: var(--font-mono); font-size: 10.5px; }
+  .ec-refs a { color: var(--blue); text-decoration: none; margin-right: 10px; }
+
+  .badge { font-size: 9.5px; font-weight: 700; padding: 2px 7px; border-radius: 2px; letter-spacing: 0.04em; }
+  .badge.critical { background: rgba(255,92,92,0.16); color: var(--red); }
+  .badge.high { background: rgba(255,176,32,0.16); color: var(--amber); }
+  .badge.medium { background: rgba(90,200,255,0.16); color: var(--blue); }
+  .badge.low, .badge.info, .badge.unrated { background: rgba(125,137,152,0.16); color: var(--text-dim); }
+  .badge.kev { background: rgba(255,92,92,0.22); color: var(--red); border: 1px solid var(--red); }
+  .badge.epss { background: rgba(255,159,74,0.18); color: var(--orange); border: 1px solid var(--orange); }
+  .badge.news { background: rgba(45,212,191,0.16); color: var(--teal); border: 1px solid var(--teal); }
+  .badge.source { background: rgba(124,140,255,0.16); color: var(--indigo); }
+  .badge.group { background: rgba(199,146,234,0.16); color: var(--purple); }
+
+  table.changelog { width: 100%; border-collapse: collapse; font-size: 11.5px; margin-top: 10px; }
+  table.changelog th, table.changelog td { border: 1px solid var(--line); padding: 7px 10px; text-align: left; vertical-align: top; }
+  table.changelog th { font-family: var(--font-mono); font-size: 10px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-dim); background: var(--ink-raised); }
+
+  footer { margin-top: 36px; border-top: 1px solid var(--line); padding-top: 14px; font-family: var(--font-mono); font-size: 10.5px; color: var(--text-dim); line-height: 1.7; }
+  footer a { color: var(--text-dim); }
+
+  @media (max-width: 680px) { .panel-grid, .stat-grid { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+  <div class="frame">
+    <header class="masthead">
+      <div class="kicker">THE SIGNAL // WEEKLY INTELLIGENCE REPORT</div>
+      <h1>Week 2026-W52<span class="version-badge">template v1.2</span></h1>
+      <div class="range">21 Dec 2026 – 27 Dec 2026 (UTC) · generated 28 Dec 2026, 03:32 UTC</div>
+      <div class="top-nav"><a href="../reports.html">‹ Reports Archive</a><a href="../index.html">‹ Home</a></div>
+    </header>
+
+    <section class="section">
+      <h2 class="section-title">Executive Summary</h2>
+      <div class="exec-summary">Between 21 December and 27 December 2026, THE SIGNAL captured 172 threat-feed articles across 9 sources, 23 tagged Critical and 31 tagged High severity. 1154 new CVE records were published, including 213 Critical and 941 High severity, with 4 listed in CISA's Known Exploited Vulnerabilities catalog. The ransomware tracker logged 339 new victim postings across 59 active groups. 2 newly disclosed breaches were added, covering approximately 4,656,147 exposed records. Research coverage added 10 deep-dive write-ups across 3 specialist publications.</div>
+    </section>
+
+    
+    <section class="section">
+      <h2 class="section-title">Dashboard View</h2>
+      <div class="stat-grid"><div class="stat-card"><div class="sc-value">172</div><div class="sc-label">Feed articles</div></div><div class="stat-card"><div class="sc-value">1,154</div><div class="sc-label">CVEs published</div></div><div class="stat-card"><div class="sc-value">4</div><div class="sc-label">KEV CVEs</div></div><div class="stat-card"><div class="sc-value">10</div><div class="sc-label">Research write-ups</div></div><div class="stat-card"><div class="sc-value">339</div><div class="sc-label">Ransomware victims</div></div><div class="stat-card"><div class="sc-value">2</div><div class="sc-label">Breaches disclosed</div></div></div>
+      <div class="panel-grid"><div class="panel"><h3>Feed severity breakdown</h3><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Critical</span><span class="bl-count">23</span></div><div class="bl-track"><div class="bl-fill" style="width:21%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">High</span><span class="bl-count">31</span></div><div class="bl-track"><div class="bl-fill" style="width:28%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Medium</span><span class="bl-count">9</span></div><div class="bl-track"><div class="bl-fill" style="width:8%;background:var(--blue)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Info</span><span class="bl-count">109</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--text-dim)"></div></div></div></div><div class="panel"><h3>Volume by feed source</h3><div class="bar-row"><div class="bar-row-top"><span class="bl-label">The Hacker News</span><span class="bl-count">51</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">BleepingComputer</span><span class="bl-count">38</span></div><div class="bl-track"><div class="bl-fill" style="width:75%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">SecurityWeek</span><span class="bl-count">30</span></div><div class="bl-track"><div class="bl-fill" style="width:59%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">The Record</span><span class="bl-count">19</span></div><div class="bl-track"><div class="bl-fill" style="width:37%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Dark Reading</span><span class="bl-count">17</span></div><div class="bl-track"><div class="bl-fill" style="width:33%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">SANS ISC</span><span class="bl-count">8</span></div><div class="bl-track"><div class="bl-fill" style="width:16%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Microsoft Security Blog</span><span class="bl-count">5</span></div><div class="bl-track"><div class="bl-fill" style="width:10%;background:var(--amber)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Unit 42</span><span class="bl-count">3</span></div><div class="bl-track"><div class="bl-fill" style="width:6%;background:var(--amber)"></div></div></div><div class="more-note">+ 1 more source(s) (1 article(s) not shown)</div></div><div class="panel"><h3>Top CVE categories (CWE)</h3><div class="bar-row"><div class="bar-row-top"><span class="bl-label">OS Command Injection</span><span class="bl-count">37</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Command Injection</span><span class="bl-count">26</span></div><div class="bl-track"><div class="bl-fill" style="width:70%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">CWE-121</span><span class="bl-count">23</span></div><div class="bl-track"><div class="bl-fill" style="width:62%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Missing Authentication for Critical Function</span><span class="bl-count">22</span></div><div class="bl-track"><div class="bl-fill" style="width:59%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Improper Authentication</span><span class="bl-count">17</span></div><div class="bl-track"><div class="bl-fill" style="width:46%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Memory Buffer Boundary Violation</span><span class="bl-count">17</span></div><div class="bl-track"><div class="bl-fill" style="width:46%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Path Traversal</span><span class="bl-count">13</span></div><div class="bl-track"><div class="bl-fill" style="width:35%;background:var(--red)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">SQL Injection</span><span class="bl-count">8</span></div><div class="bl-track"><div class="bl-fill" style="width:22%;background:var(--red)"></div></div></div><div class="more-note">+ 58 more CWE categor(ies) (118 occurrence(s) not shown)</div></div><div class="panel"><h3>Top research categories</h3><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Security technologies</span><span class="bl-count">4</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Microsoft Windows</span><span class="bl-count">4</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Linux</span><span class="bl-count">4</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">SOC, TI and IR posts</span><span class="bl-count">4</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Vulnerabilities</span><span class="bl-count">2</span></div><div class="bl-track"><div class="bl-fill" style="width:50%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Vulnerability management</span><span class="bl-count">2</span></div><div class="bl-track"><div class="bl-fill" style="width:50%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Ubuntu</span><span class="bl-count">2</span></div><div class="bl-track"><div class="bl-fill" style="width:50%;background:var(--teal)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">RedHat</span><span class="bl-count">2</span></div><div class="bl-track"><div class="bl-fill" style="width:50%;background:var(--teal)"></div></div></div><div class="more-note">+ 23 more categor(ies) (43 occurrence(s) not shown)</div></div><div class="panel"><h3>Most active ransomware groups</h3><div class="bar-row"><div class="bar-row-top"><span class="bl-label">thegentlemen</span><span class="bl-count">44</span></div><div class="bl-track"><div class="bl-fill" style="width:100%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">2027 Dataleaks</span><span class="bl-count">30</span></div><div class="bl-track"><div class="bl-fill" style="width:68%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Redwire</span><span class="bl-count">22</span></div><div class="bl-track"><div class="bl-fill" style="width:50%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">N0n</span><span class="bl-count">22</span></div><div class="bl-track"><div class="bl-fill" style="width:50%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">qilin</span><span class="bl-count">20</span></div><div class="bl-track"><div class="bl-fill" style="width:45%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">everest</span><span class="bl-count">17</span></div><div class="bl-track"><div class="bl-fill" style="width:39%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">rhysida</span><span class="bl-count">11</span></div><div class="bl-track"><div class="bl-fill" style="width:25%;background:var(--purple)"></div></div></div><div class="bar-row"><div class="bar-row-top"><span class="bl-label">Exodus</span><span class="bl-count">11</span></div><div class="bl-track"><div class="bl-fill" style="width:25%;background:var(--purple)"></div></div></div><div class="more-note">+ 51 more group(s) (162 victim posting(s) not shown)</div></div></div>
+    </section>
+    
+    
+    <section class="section">
+      <h2 class="section-title">CVE Detail — Critical &amp; Known-Exploited</h2>
+      <div class="panel-sub">Source: NVD (nvd.nist.gov), cross-referenced against CISA's Known Exploited Vulnerabilities catalog.</div>
+      <div class="entry-grid">
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.1</span>
+            <span class="badge kev">KEV</span>
+            <span class="badge epss">EPSS 2%</span>
+            <span class="badge news">IN THE NEWS</span>
+            <span>2026-12-21</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156441" target="_blank" rel="noopener noreferrer">CVE-2026-156441</a></h4>
+          <p>Quantum CatDV Server before 10.8.1 does not properly restrict creation of user accounts. A remote attacker can create an account (e.g., an administrator user account) and use it to obtain authenticate…</p>
+          <div class="ec-sub">CWE: Missing Authentication for Critical Function</div>
+          <div class="ec-sub">Vendors: Quantum CatDV</div>
+          <div class="ec-refs"><a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.quantum.com/en/service-support/security-bulletins/" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156441" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge high">HIGH</span>
+            <span>CVSS 7.0</span>
+            <span class="badge kev">KEV</span>
+            <span class="badge epss">EPSS 2%</span>
+            <span class="badge news">IN THE NEWS</span>
+            <span>2026-12-21</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-145459" target="_blank" rel="noopener noreferrer">CVE-2026-145459</a></h4>
+          <p>The issue was addressed by restricting folders where SQLite databases are processed during backup. This issue is fixed in iOS 27.3.1 and iPadOS 27.3.1. Processing a maliciously crafted SQLite database…</p>
+          <div class="ec-sub">CWE: SQL Injection</div>
+          <div class="ec-sub">Vendors: Apple iOS and iPadOS</div>
+          <div class="ec-refs"><a href="https://support.apple.com/en-us/150281" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-145459" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge high">HIGH</span>
+            <span>CVSS 7.5</span>
+            <span class="badge kev">KEV</span>
+            <span class="badge epss">EPSS 1%</span>
+            
+            <span>2026-12-23</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-144980" target="_blank" rel="noopener noreferrer">CVE-2026-144980</a></h4>
+          <p>Movable Type contains an observable discrepancy vulnerability, which may allow a remote unauthenticated attacker to obtain sensitive information.</p>
+          <div class="ec-sub">CWE: CWE-203</div>
+          <div class="ec-sub">Vendors: Six Apart Ltd. Movable Type, Six Apart Ltd. Movable Type Advanced, Six Apart Ltd. Movable Type Premium</div>
+          <div class="ec-refs"><a href="https://jvn.jp/en/jp/JVN87281170/" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://movabletype.org/news/2026/12/mt-933-released.html" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.sixapart.jp/movabletype/news/2026/12/22-1100.html" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge high">HIGH</span>
+            <span>CVSS 8.1</span>
+            <span class="badge kev">KEV</span>
+            <span class="badge epss">EPSS 1%</span>
+            
+            <span>2026-12-21</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156442" target="_blank" rel="noopener noreferrer">CVE-2026-156442</a></h4>
+          <p>Quantum CatDV Server before 10.8.1 allows authenticated users to degrade confidentiality and integrity via the network, as exploited in the wild in December 2026. This product was formerly named Squar…</p>
+          <div class="ec-sub">CWE: SQL Injection</div>
+          <div class="ec-sub">Vendors: Quantum CatDV</div>
+          <div class="ec-refs"><a href="https://www.quantum.com/en/service-support/downloads-and-firmware/catdv/" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.quantum.com/en/service-support/security-bulletins/" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.cisa.gov/known-exploited-vulnerabilities-catalog?field_cve=CVE-2026-156442" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.8</span>
+            
+            <span class="badge epss">EPSS 9%</span>
+            
+            <span>2026-12-21</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156569" target="_blank" rel="noopener noreferrer">CVE-2026-156569</a></h4>
+          <p>Webmin through 2.680 contains an authentication bypass vulnerability in miniserv&#x27;s full PAM conversation login that allows unauthenticated attackers to forge successful logins via whitespace field inj…</p>
+          <div class="ec-sub">CWE: Improper Authentication</div>
+          <div class="ec-sub">Vendors: webmin webmin</div>
+          <div class="ec-refs"><a href="https://github.com/webmin/webmin/blob/2.680/miniserv-lib.pl#L305-L314" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://github.com/webmin/webmin/blob/2.680/miniserv-lib.pl#L743-L752" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://github.com/webmin/webmin/blob/2.680/miniserv-lib.pl#L782-L790" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.8</span>
+            
+            <span class="badge epss">EPSS 9%</span>
+            <span class="badge news">IN THE NEWS</span>
+            <span>2026-12-22</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-155101" target="_blank" rel="noopener noreferrer">CVE-2026-155101</a></h4>
+          <p>A Unicode case-handling mismatch in the password reset feature of MongoDB Ops Manager lets an unauthenticated party, on installations where self-registration is enabled (the default), set the password…</p>
+          <div class="ec-sub">CWE: CWE-178</div>
+          <div class="ec-sub">Vendors: MongoDB Ops Manager</div>
+          <div class="ec-refs"><a href="https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-8029" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://www.mongodb.com/docs/ops-manager/current/release-notes/application/#ops-manager-server-903" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.8</span>
+            
+            <span class="badge epss">EPSS 6%</span>
+            
+            <span>2026-12-22</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157914" target="_blank" rel="noopener noreferrer">CVE-2026-157914</a></h4>
+          <p>Lucee before 5.4.4.22 and 6.0 before 6.0.1.1 contains a missing authentication vulnerability in the Admin.cfc invoke() method that lets unauthenticated attackers reach the cfadmin schedule action befo…</p>
+          <div class="ec-sub">CWE: Missing Authentication for Critical Function</div>
+          <div class="ec-sub">Vendors: lucee Lucee</div>
+          <div class="ec-refs"><a href="https://gist.github.com/0xad3n/ae6d6033a90877e3ac2391cd58765f41" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://github.com/lucee/Lucee/blob/5.4.3.16/core/src/main/cfml/context/Admin.cfc#L18-L36" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://github.com/lucee/Lucee/blob/5.4.3.16/core/src/main/java/lucee/runtime/tag/Admin.java#L549-L553" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 10.0</span>
+            
+            <span class="badge epss">EPSS 6%</span>
+            
+            <span>2026-12-23</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158921" target="_blank" rel="noopener noreferrer">CVE-2026-158921</a></h4>
+          <p>A command injection vulnerability, MTLVULN-1666, has been identified in the Feedback Module of the MiCollab Client Service component of Mitel MiCollab and MiVoice Business Solution Virtual Instance (M…</p>
+          <div class="ec-sub">CWE: Command Injection</div>
+          <div class="ec-sub">Vendors: Mitel MiCollab, MItel MiVoice Business Solution Virtual Instance (MiVB SVI)</div>
+          <div class="ec-refs"><a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.8</span>
+            
+            <span class="badge epss">EPSS 6%</span>
+            
+            <span>2026-12-23</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158924" target="_blank" rel="noopener noreferrer">CVE-2026-158924</a></h4>
+          <p>A command injection vulnerability, MTLVULN-1694, has been identified in the Audio, Web, and Video Conferencing (AWV) component of Mitel MiCollab which, if successfully exploited, could allow an unauth…</p>
+          <div class="ec-sub">CWE: Command Injection</div>
+          <div class="ec-sub">Vendors: Mitel MiCollab</div>
+          <div class="ec-refs"><a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0006" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 10.0</span>
+            
+            <span class="badge epss">EPSS 6%</span>
+            
+            <span>2026-12-23</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-158912" target="_blank" rel="noopener noreferrer">CVE-2026-158912</a></h4>
+          <p>A command injection vulnerability, MTLVULN-1631, has been identified in the NuPoint Unified Messaging (NPM) component of Mitel MiCollab which, if successfully exploited, could allow an unauthenticated…</p>
+          <div class="ec-sub">CWE: Command Injection</div>
+          <div class="ec-sub">Vendors: Mitel MiCollab</div>
+          <div class="ec-refs"><a href="https://www.mitel.com/support/security-advisories/mitel-product-security-advisory-misa-2026-0005" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.1</span>
+            
+            <span class="badge epss">EPSS 5%</span>
+            
+            <span>2026-12-22</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-156583" target="_blank" rel="noopener noreferrer">CVE-2026-156583</a></h4>
+          <p>A flaw has been found in TOTOLINK A3700R 9.1.2u.6322_20220609. Impacted is the function setStaticDhcpRules of the file /www/cgi-bin/cstecgi.cgi. Executing a manipulation of the argument mac can lead t…</p>
+          <div class="ec-sub">CWE: Command Injection, OS Command Injection</div>
+          <div class="ec-sub">Vendors: TOTOLINK A3700R</div>
+          <div class="ec-refs"><a href="https://hackmd.io/RatEQrZ3RNixYRpp8OwNfQ" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://vuldb.com/cve/CVE-2026-156583" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://vuldb.com/submit/1143181" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta">
+            <span class="badge critical">CRITICAL</span>
+            <span>CVSS 9.8</span>
+            
+            <span class="badge epss">EPSS 5%</span>
+            
+            <span>2026-12-22</span>
+          </div>
+          <h4><a href="https://nvd.nist.gov/vuln/detail/CVE-2026-157272" target="_blank" rel="noopener noreferrer">CVE-2026-157272</a></h4>
+          <p>CMSSW through CMSSW_20_0_0_patch2 contains an OS command injection vulnerability in the ECAL CondDB web application&#x27;s plot.php via the run parameter. Unauthenticated attackers can inject shell metacha…</p>
+          <div class="ec-sub">CWE: OS Command Injection</div>
+          <div class="ec-sub">Vendors: cms-sw cmssw</div>
+          <div class="ec-refs"><a href="https://github.com/cms-sw/cmssw/blob/CMSSW_20_0_0_patch2/OnlineDB/EcalCondDB/webapp/common.php#L87-L93" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://github.com/cms-sw/cmssw/blob/CMSSW_20_0_0_patch2/OnlineDB/EcalCondDB/webapp/db_functions.php#L650-L677" target="_blank" rel="noopener noreferrer">reference ↗</a> · <a href="https://github.com/cms-sw/cmssw/blob/CMSSW_20_0_0_patch2/OnlineDB/EcalCondDB/webapp/plot.php#L97-L109" target="_blank" rel="noopener noreferrer">reference ↗</a></div>
+        </div></div>
+      <div class="more-note">+ 204 more Critical/KEV/high-EPSS CVE(s) not shown — see cve.html for the full list.</div>
+    </section>
+    
+    
+    <section class="section">
+      <h2 class="section-title">Research Detail</h2>
+      <div class="panel-sub">Every deep-dive write-up published this week — credited to its originating publication, linking straight through.</div>
+      <div class="entry-grid">
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Thu, 24 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/operation-system-vulnerability-management/122477/" target="_blank" rel="noopener noreferrer">Detecting OS vulnerabilities: the problems we faced and how we solved them in Kaspersky VM</a></h4>
+          <p>Here&#x27;s how we built the logic that lets Kaspersky Vulnerability Management detect Windows and Linux vulnerabilities, and the challenges we ran into.</p>
+          <div class="ec-sub">Security technologies, Vulnerabilities, Vulnerability management, Ubuntu</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Thu, 24 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/operation-system-vulnerability-management/122477/" target="_blank" rel="noopener noreferrer">Detecting OS vulnerabilities: the problems we faced and how we solved them in Kaspersky VM</a></h4>
+          <p>Here&#x27;s how we built the logic that lets Kaspersky Vulnerability Management detect Windows and Linux vulnerabilities, and the challenges we ran into.</p>
+          <div class="ec-sub">Security technologies, Vulnerabilities, Vulnerability management, Ubuntu</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Wed, 23 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/" target="_blank" rel="noopener noreferrer">The signed checkpoint that told two different stories: the Verus-Ethereum incident</a></h4>
+          <p>A Kaspersky GERT expert describes the Web3 incident: how valid notary signatures, different parsers, and weak value checks in the Verus-Ethereum bridge led to millions in losses.</p>
+          <div class="ec-sub">SOC, TI and IR posts, Incidents, Web3, Ethereum</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Wed, 23 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/a-dfir-look-on-the-verus-ethereum-cross-chain-incident/122509/" target="_blank" rel="noopener noreferrer">The signed checkpoint that told two different stories: the Verus-Ethereum incident</a></h4>
+          <p>A Kaspersky GERT expert describes the Web3 incident: how valid notary signatures, different parsers, and weak value checks in the Verus-Ethereum bridge led to millions in losses.</p>
+          <div class="ec-sub">SOC, TI and IR posts, Incidents, Web3, Ethereum</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Elastic Security Labs</span><span>Tue, 22 Dec 2026</span></div>
+          <h4><a href="https://www.elastic.co/security-labs/threat-command/nvidia-openshell-ai-agent-abuse" target="_blank" rel="noopener noreferrer">Hunting AI agent abuse with NVIDIA OpenShell and Elastic Security</a></h4>
+          <p>Follow an AI agent request through NVIDIA OpenShell policy and see which audit fields Elastic Security uses to detect signs of AI agent abuse, including blocked API writes and suspicious egress.</p>
+          <div class="ec-sub">Detection Engineering, AI Security</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Tue, 22 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/fruit-fly-connectome-versus-vishing-emails/122441/" target="_blank" rel="noopener noreferrer">How I taught a fly to detect vishing emails</a></h4>
+          <p>A Kaspersky expert has built an algorithm that detects TOAD attacks using the Drosophila connectome. We&#x27;re testing whether a neural map of a fly&#x27;s brain can spot vishing.</p>
+          <div class="ec-sub">Spam and phishing, Research, Scam, neural networks</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Tue, 22 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/fruit-fly-connectome-versus-vishing-emails/122441/" target="_blank" rel="noopener noreferrer">How I taught a fly to detect vishing emails</a></h4>
+          <p>A Kaspersky expert has built an algorithm that detects TOAD attacks using the Drosophila connectome. We&#x27;re testing whether a neural map of a fly&#x27;s brain can spot vishing.</p>
+          <div class="ec-sub">Spam and phishing, Research, Scam, neural networks</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Check Point Research</span><span>Mon, 21 Dec 2026</span></div>
+          <h4><a href="https://research.checkpoint.com/2026/21st-december-threat-intelligence-report/" target="_blank" rel="noopener noreferrer">21st December– Threat Intelligence Report</a></h4>
+          <p>For the latest discoveries in cyber research for the week of 21st December, please download our Threat Intelligence Bulletin .</p>
+          <div class="ec-sub">Global Cyber Attack Reports</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Mon, 21 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/structured-approach-to-siem-operations/122372/" target="_blank" rel="noopener noreferrer">A structured approach to SIEM operations: from onboarding log sources to detecting incidents</a></h4>
+          <p>Kaspersky&#x27;s hands-on experience deploying and evolving a SIEM: how to choose log sources, set up correlation rules, and keep quality in check. At the end of this post, you&#x27;ll find an operations checkl…</p>
+          <div class="ec-sub">SOC, TI and IR posts, Security technologies, Linux, SIEM</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge source">Securelist</span><span>Mon, 21 Dec 2026</span></div>
+          <h4><a href="https://securelist.com/structured-approach-to-siem-operations/122372/" target="_blank" rel="noopener noreferrer">A structured approach to SIEM operations: from onboarding log sources to detecting incidents</a></h4>
+          <p>Kaspersky&#x27;s hands-on experience deploying and evolving a SIEM: how to choose log sources, set up correlation rules, and keep quality in check. At the end of this post, you&#x27;ll find an operations checkl…</p>
+          <div class="ec-sub">SOC, TI and IR posts, Security technologies, Linux, Microsoft Windows</div>
+        </div></div>
+    </section>
+    
+    
+    <section class="section">
+      <h2 class="section-title">Notable Feed Items</h2>
+      <div class="panel-sub">Critical and High severity news items from this week, credited to their publisher.</div>
+      <div class="entry-grid">
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">BleepingComputer</span><span>Sat, 26 Dec 2026 11:49:38 -0500</span></div>
+          <h4><a href="https://www.bleepingcomputer.com/news/security/orlando-health-confirms-ai-powered-artex-cyberattack/" target="_blank" rel="noopener noreferrer">Orlando Health confirms disruption caused by AI-powered ARTEX cyberattack</a></h4>
+          <p>Florida healthcare system Orlando Health has confirmed that it&#x27;s recent disruptions were caused by an ARTEX AI-powered cyberattack that forced the organization to take IT systems offline. [...]</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">BleepingComputer</span><span>Sat, 26 Dec 2026 10:32:34 -0500</span></div>
+          <h4><a href="https://www.bleepingcomputer.com/news/security/coinbase-confirms-christmas-day-exploit-after-80-million-in-crypto-withdrawals/" target="_blank" rel="noopener noreferrer">Coinbase confirms Christmas Day exploit after $80 million in crypto withdrawals</a></h4>
+          <p>Cryptocurrency exchange Coinbase has confirmed that threat actors exploited a vulnerability in its platform on Christmas Day to steal corporate funds, following reports of over $86 million in suspicio…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">The Hacker News</span><span>Sat, 26 Dec 2026 03:40:54 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/interpol-led-cyber-fraud-operation.html" target="_blank" rel="noopener noreferrer">INTERPOL-Led Cyber Fraud Operation Seizes $142 Million, Identifies 5,760 Suspects</a></h4>
+          <p>A global law enforcement operation has led to the identification of 5,760 suspects and the seizure of about $142 million in assets as part of ongoing efforts to tackle cyber-enabled financial crime. T…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">The Hacker News</span><span>Fri, 25 Dec 2026 22:49:21 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/hackers-exploit-coinbase-deposit.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Coinbase Deposit Processing Bug to Steal Corporate Funds</a></h4>
+          <p>Attackers exploited a bug in Coinbase&#x27;s deposit processing today to steal the cryptocurrency exchange&#x27;s own money, the company said. It called the loss &quot;a small amount&quot; of corporate cash and said the …</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Hacker News</span><span>Fri, 25 Dec 2026 21:23:47 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/adminer-fixes-critical-pre-auth-rce.html" target="_blank" rel="noopener noreferrer">Adminer Fixes Critical Pre-Auth RCE Flaw, But Official Docker Image Still Ships Vulnerable Version</a></h4>
+          <p>Adminer has released version 6.3.4 to close a critical flaw that allowed a visitor without an account to run code on the web server via the login page. The attack goes through the database management …</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">SecurityWeek</span><span>Fri, 25 Dec 2026 12:33:46 +0000</span></div>
+          <h4><a href="https://www.securityweek.com/in-other-news-rsa-quantum-research-polish-energy-firms-hacked-unpatched-windows-smb-flaw/" target="_blank" rel="noopener noreferrer">In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw</a></h4>
+          <p>Other noteworthy stories that might have slipped under the radar: USPS cyber incident, Chinese espionage targets The Intercept, MOTT.ADB botnet targets Android devices.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">The Hacker News</span><span>Fri, 25 Dec 2026 12:23:34 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/researchers-exploit-ios-certificate.html" target="_blank" rel="noopener noreferrer">iOS Certificate Flaw Could Let Nearby Attackers Force iPhones to Open AirDrop PDFs Without a Tap</a></h4>
+          <p>A certificate flaw in iOS let a nearby attacker pose as an iPhone&#x27;s owner via AirDrop and push a file that opened without a tap, even on phones set to receive only from contacts, security firm Calif r…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Hacker News</span><span>Thu, 24 Dec 2026 21:32:30 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/papercut-warns-of-ai-generated-attacks.html" target="_blank" rel="noopener noreferrer">PaperCut Warns of Active Exploitation of Multiple Unpatched Flaws in Internet-Facing NG/MF Servers</a></h4>
+          <p>PaperCut has warned that threat actors are actively exploiting multiple zero-day vulnerabilities in internet-facing instances of its NG/MF print management software through what it describes as artifi…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">BleepingComputer</span><span>Thu, 24 Dec 2026 08:02:50 -0500</span></div>
+          <h4><a href="https://www.bleepingcomputer.com/news/security/papercut-ng-mf-servers-targeted-in-ai-assisted-zero-day-attacks/" target="_blank" rel="noopener noreferrer">PaperCut NG, MF servers targeted in AI-assisted zero-day attacks</a></h4>
+          <p>Printing software company PaperCut is warning that hackers are using AI tools to exploit complex chains of vulnerabilities in internet-facing NG and MF servers. [...]</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">SecurityWeek</span><span>Thu, 24 Dec 2026 12:34:14 +0000</span></div>
+          <h4><a href="https://www.securityweek.com/cisa-orders-urgent-fixes-for-two-quantum-catdv-zero-days/" target="_blank" rel="noopener noreferrer">CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days</a></h4>
+          <p>The vulnerabilities could allow attackers to create administrator accounts and use them to access the application.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">SecurityWeek</span><span>Thu, 24 Dec 2026 12:25:47 +0000</span></div>
+          <h4><a href="https://www.securityweek.com/three-movable-type-vulnerabilities-exploited-in-attacks/" target="_blank" rel="noopener noreferrer">Three Movable Type Vulnerabilities Exploited in Attacks</a></h4>
+          <p>The vulnerabilities allow attackers to execute OS commands and obtain sensitive information.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">SecurityWeek</span><span>Thu, 24 Dec 2026 12:19:04 +0000</span></div>
+          <h4><a href="https://www.securityweek.com/scylladb-cloud-breach-exposes-customer-data-and-source-code/" target="_blank" rel="noopener noreferrer">ScyllaDB Cloud Breach Exposes Customer Data and Source Code</a></h4>
+          <p>A threat actor exploited a zero-day vulnerability and gained access to ScyllaDB’s development, CI/CD, and production environments.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">BleepingComputer</span><span>Thu, 24 Dec 2026 04:49:51 -0500</span></div>
+          <h4><a href="https://www.bleepingcomputer.com/news/security/critical-mongodb-ops-manager-flaw-lets-hackers-reset-admin-passwords/" target="_blank" rel="noopener noreferrer">MongoDB warns of critical flaw enabling admin password resets</a></h4>
+          <p>MongoDB warned of a critical Ops Manager vulnerability that could let attackers reset the Global Owner account password and gain full admin privileges. [...]</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Hacker News</span><span>Thu, 24 Dec 2026 14:54:16 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/attackers-exploit-3-critical-trellix-hx.html" target="_blank" rel="noopener noreferrer">Attackers Exploit 3 Critical Trellix HX Flaws, Including a CVSS 10.0 Command Execution Flaw</a></h4>
+          <p>Multiple security vulnerabilities impacting Trellix HX appliances have come under active exploitation, European cybersecurity agencies have warned. The three critical-severity security flaws are liste…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">The Hacker News</span><span>Thu, 24 Dec 2026 12:02:03 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/microsoft-warns-of-unpatched-smb-flaw.html" target="_blank" rel="noopener noreferrer">Microsoft Warns of Unpatched SMB Flaw That Defeats Signing in Windows 11 and Windows Server</a></h4>
+          <p>Windows 11 and Windows Server carry an unpatched flaw in SMB signing, the protection meant to stop file-sharing traffic from being tampered with in transit, Microsoft warned yesterday. An attacker who…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">SecurityWeek</span><span>Thu, 24 Dec 2026 06:29:15 +0000</span></div>
+          <h4><a href="https://www.securityweek.com/open-source-projects-fix-21000-issues-reported-by-anthropics-ai-scanner/" target="_blank" rel="noopener noreferrer">Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner</a></h4>
+          <p>Open source maintainers have patched roughly a quarter of the 85,000-plus reports sent by Anthropic’s OSS Scanner since October.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Hacker News</span><span>Thu, 24 Dec 2026 11:18:28 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/hackers-exploit-two-quantum-catdv-zero.html" target="_blank" rel="noopener noreferrer">Hackers Exploit Two Quantum CatDV Zero-Days to Create Admin Accounts and Write Files</a></h4>
+          <p>The U.S. Cybersecurity and Infrastructure Security Agency (CISA) on Wednesday added four vulnerabilities impacting Six Apart Movable Type and Quantum CatDV Server to its Known Exploited Vulnerabilitie…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">Dark Reading</span><span>Wed, 23 Dec 2026 22:51:14 GMT</span></div>
+          <h4><a href="https://www.darkreading.com/identity-access-management-security/f5-ai-agent-intent-critical-cybersecurity-control" target="_blank" rel="noopener noreferrer">F5 Bets Agent Intent Will Become a Critical Security Control</a></h4>
+          <p>While rivals have been acquiring companies with tools that control AI agent permissions, F5 is paying a steep premium for startup Zenity to govern AI agent intent.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">Dark Reading</span><span>Wed, 23 Dec 2026 20:00:16 GMT</span></div>
+          <h4><a href="https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks" target="_blank" rel="noopener noreferrer">Carnegie Mellon, Duke Face AI-Assisted Cyberattacks</a></h4>
+          <p>The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Record</span><span>Wed, 23 Dec 2026 20:00:00 GMT</span></div>
+          <h4><a href="https://therecord.media/omaha-cyberattack-ransomware-nebraska" target="_blank" rel="noopener noreferrer">City of Omaha confirms ransomware attack as states declare cyber emergencies</a></h4>
+          <p>The government of Omaha, Nebraska, confirmed it is being extorted by hackers who stole data related to the city’s nearly 500,000 residents amid a raft of incidents affecting local governments across t…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">The Hacker News</span><span>Thu, 24 Dec 2026 01:06:16 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/anthropic-says-open-source-maintainers.html" target="_blank" rel="noopener noreferrer">Anthropic Says Open-Source Maintainers Patched 21,337 Flaws Found by Its AI Scanner</a></h4>
+          <p>Anthropic on Tuesday released an updated version of its OSS Scanner tool, stating open-source maintainers fixed 21,337 vulnerabilities reported using the opt-in vulnerability scanner since it was laun…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">BleepingComputer</span><span>Wed, 23 Dec 2026 13:33:14 -0500</span></div>
+          <h4><a href="https://www.bleepingcomputer.com/news/security/w3c-resets-all-account-passwords-after-hackers-breach-its-systems/" target="_blank" rel="noopener noreferrer">W3C resets all account passwords after hackers breach its systems</a></h4>
+          <p>The World Wide Web Consortium (W3C) disclosed a security breach that exposed account credentials, internal databases, emails, confidential documents, and source code. [...]</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Hacker News</span><span>Wed, 23 Dec 2026 21:39:00 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/critical-mongodb-ops-manager-flaw-lets.html" target="_blank" rel="noopener noreferrer">Critical MongoDB Ops Manager Flaw Lets Unauthenticated Attackers Reset Admin Passwords</a></h4>
+          <p>A critical flaw in MongoDB Ops Manager lets an attacker without a login set the password of another local user account, including the Global Owner, the management console&#x27;s most privileged account. Mo…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge critical">CRITICAL</span><span class="badge source">The Hacker News</span><span>Wed, 23 Dec 2026 21:13:25 +0530</span></div>
+          <h4><a href="https://thehackernews.com/2026/12/grafana-patches-critical-sql.html" target="_blank" rel="noopener noreferrer">Grafana Patches Critical SQL Expressions Flaw That Could Let Viewers Execute Arbitrary Code</a></h4>
+          <p>Grafana Labs has patched a critical vulnerability in Grafana, its monitoring and dashboard software, that could crash a server and &quot;could be used to execute arbitrary code as the Grafana process,&quot; the…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge high">HIGH</span><span class="badge source">BleepingComputer</span><span>Wed, 23 Dec 2026 10:00:10 -0500</span></div>
+          <h4><a href="https://www.bleepingcomputer.com/news/security/infratrust-warns-of-exploited-network-device-flaws-ai-powered-attacks/" target="_blank" rel="noopener noreferrer">InfraTrust warns of exploited network device flaws, AI-powered attacks</a></h4>
+          <p>Eclypsium&#x27;s December InfraTrust report warns of attacks targeting network appliances from Fortinet, F5, Cisco, and Palo Alto Networks, as threat actors increasingly use AI agents to exploit vulnerabil…</p>
+        </div></div>
+    </section>
+    
+    
+    <section class="section">
+      <h2 class="section-title">Ransomware &amp; Breach Activity</h2>
+      <h3 class="subsection-title">Ransomware victim postings</h3><div class="panel-sub">Source: leak-site postings tracked via ransomware.live, linking to the original posting where captured.</div><div class="entry-grid">
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">rhysida</span><span>US</span><span>2026-12-27</span></div>
+          <h4>Carlisle High School</h4>
+          <div class="ec-sub">Education</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">everstake</span><span>—</span><span>2026-12-27</span></div>
+          <h4>aliribio.com</h4>
+          <div class="ec-sub">Healthcare</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">Ammit</span><span>IN</span><span>2026-12-27</span></div>
+          <h4>Ventura Securities Limited</h4>
+          <div class="ec-sub">Financial Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>KR</span><span>2026-12-27</span></div>
+          <h4>Careernet</h4>
+          <div class="ec-sub">Professional Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>KR</span><span>2026-12-27</span></div>
+          <h4>Lucinova</h4>
+          <div class="ec-sub">Manufacturing</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>HK</span><span>2026-12-27</span></div>
+          <h4>Winnitex</h4>
+          <div class="ec-sub">Manufacturing</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>KR</span><span>2026-12-27</span></div>
+          <h4>Uknowbooks</h4>
+          <div class="ec-sub">Education</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>DE</span><span>2026-12-27</span></div>
+          <h4>Teuto Bauelemente GmbH</h4>
+          <div class="ec-sub">Manufacturing</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>NL</span><span>2026-12-27</span></div>
+          <h4>Blokland Coldstores</h4>
+          <div class="ec-sub">Transportation</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>IN</span><span>2026-12-27</span></div>
+          <h4>AMBASSADOR TOURS &amp; TRAVELS</h4>
+          <div class="ec-sub">Transportation</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">gunra</span><span>TW</span><span>2026-12-27</span></div>
+          <h4>W&amp;B Technology Ltd.</h4>
+          <div class="ec-sub">Manufacturing</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">rhysida</span><span>US</span><span>2026-12-27</span></div>
+          <h4>St Cecelia Interparochial Catholic School</h4>
+          <div class="ec-sub">Education</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">anubis</span><span>US</span><span>2026-12-27</span></div>
+          <h4>Conrad, Burnett, Norris, &amp; Gordon, LLC</h4>
+          <div class="ec-sub">Professional Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">anubis</span><span>FR</span><span>2026-12-27</span></div>
+          <h4>Darrois Villey Maillot Brochier</h4>
+          <div class="ec-sub">Professional Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">Paradox</span><span>—</span><span>2026-12-27</span></div>
+          <h4>T** G****</h4>
+          <div class="ec-sub">Not Found</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">RX00RX</span><span>US</span><span>2026-12-27</span></div>
+          <h4>Dentons Sirote</h4>
+          <div class="ec-sub">Professional Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">EXFS</span><span>KR</span><span>2026-12-27</span></div>
+          <h4>굿닥</h4>
+          <div class="ec-sub">Healthcare</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">EXFS</span><span>KR</span><span>2026-12-27</span></div>
+          <h4>법무법인(유한) 현</h4>
+          <div class="ec-sub">Professional Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">EXFS</span><span>KR</span><span>2026-12-27</span></div>
+          <h4>신영</h4>
+          <div class="ec-sub">Manufacturing</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">Team13</span><span>HK</span><span>2026-12-27</span></div>
+          <h4>ORIX Asia Capital Limited</h4>
+          <div class="ec-sub">Financial Services</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">Team13</span><span>CN</span><span>2026-12-27</span></div>
+          <h4>Shanghai EZI Information System</h4>
+          <div class="ec-sub">Technology</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">Team13</span><span>CN</span><span>2026-12-27</span></div>
+          <h4>HBN</h4>
+          <div class="ec-sub">Retail &amp; E-Commerce</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">Team13</span><span>CN</span><span>2026-12-27</span></div>
+          <h4>ChemPartner</h4>
+          <div class="ec-sub">Healthcare</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">qilin</span><span>—</span><span>2026-12-27</span></div>
+          <h4>Onefield</h4>
+          <div class="ec-sub">Technology</div>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span class="badge group">qilin</span><span>US</span><span>2026-12-27</span></div>
+          <h4>Premier Stoneworks</h4>
+          <div class="ec-sub">Manufacturing</div>
+        </div></div><div class="more-note">+ 314 more victim posting(s) not shown — see leaktracker.html for the full list.</div>
+      <h3 class="subsection-title">Disclosed breaches</h3><div class="panel-sub">Source: Have I Been Pwned.</div><div class="entry-grid">
+        <div class="entry-card">
+          <div class="ec-meta"><span>ccijp.fr</span><span>84,944 records</span></div>
+          <h4><a href="https://haveibeenpwned.com/PwnedWebsites#CCIJP" target="_blank" rel="noopener noreferrer">CCIJP</a></h4>
+          <p>In December 2026, data from the Commission de la carte d&#x27;identité des journalistes professionnels (CCIJP) was published to a hacking forum . Responsible for issuing press cards to professional journal…</p>
+        </div>
+        <div class="entry-card">
+          <div class="ec-meta"><span>stanleyblackanddecker.com</span><span>4,571,203 records</span></div>
+          <h4><a href="https://haveibeenpwned.com/PwnedWebsites#StanleyBlackAndDecker" target="_blank" rel="noopener noreferrer">Stanley Black &amp; Decker</a></h4>
+          <p>In December 2026, the Redwire extortion group claimed to have breached tool manufacturer Stanley Black &amp; Decker , the parent company of brands including DeWalt, Craftsman and Black+Decker. Redwire sub…</p>
+        </div></div>
+    </section>
+    
+    
+    <section class="section">
+      <h2 class="section-title">Report Versioning</h2>
+      <div class="panel-sub">
+        This report format is under active development and is expected to change between editions —
+        new sections, refined statistics, and better attribution as the underlying data pipeline improves.
+        This edition was generated using <b>template v1.2</b>.
+      </div>
+      <table class="changelog"><thead><tr><th>Version</th><th>Date</th><th>Notes</th></tr></thead><tbody><tr><td>v1.2</td><td>2026-09-08</td><td>Every page of the PDF now has a real, colored top/bottom margin — including where a table or paragraph continues right after a page break, not just the first page — via a blank (no title, no page numbers) header/footer used solely to paint that space; report files renamed to a descriptive the-signal-weekly-report-&lt;week&gt; pattern instead of the bare ISO week code. Fixed a real stats bug: breakdown tables (sources, CWEs, vendors, categories, ransomware groups) now disclose &quot;+N more&quot; when capped at their top-8 display instead of silently truncating, after one shipped with a total that didn&#x27;t reconcile. Ransomware victim postings are no longer linked (their source is a Tor .onion address, unsuitable for this report). The full report layout is now also published as its own HTML page, not just as a PDF-conversion input.</td></tr><tr><td>v1.1</td><td>2026-09-08</td><td>PDF is now a purpose-built print document (cover page, table of contents, numbered sections, real data tables with repeating headers, narrative analysis paragraphs) rendered from its own layout, not a screenshot of the web-view report — full-bleed dark theme to every page edge. Web-view dashboard panels no longer truncate long category/vendor names.</td></tr><tr><td>v1.0</td><td>2026-09-08</td><td>Initial report format: executive summary, dashboard view, and detail sections for CVEs, research articles, notable feed items, and ransomware/breach activity.</td></tr></tbody></table>
+    </section>
+    
+
+    <footer>
+      <div>Sources: NVD &amp; CISA KEV (CVE Detail) · publisher sites (Research Detail, Notable Feed Items) ·
+      ransomware.live (Ransomware) · Have I Been Pwned (Breaches). Every headline above links to its original source.</div>
+      <div style="margin-top:6px">THE SIGNAL is a static threat-intelligence console — this report is generated automatically from its accumulating datasets and is not independently verified analysis.</div>
+    </footer>
+  </div>
+</body>
+</html>
