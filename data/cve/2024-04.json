@@ -891,7 +891,7 @@
     {
       "id": "CVE-2024-26852",
       "published": "2024-04-17T11:15:08.530",
-      "lastModified": "2026-10-15T01:17:25.643",
+      "lastModified": "2026-12-29T17:18:21.440",
       "vulnStatus": "Modified",
       "description": "In the Linux kernel, the following vulnerability has been resolved: net/ipv6: avoid possible UAF in ip6_route_mpath_notify() syzbot found another use-after-free in ip6_route_mpath_notify() [1] Commit f7225172f25a (\"net/ipv6: prevent use after free in ip6_route_mpath_notify\") was not able to fix the root cause. We need to defer the fib6_info_release() calls after ip6_route_mpath_notify(), in the cleanup phase. [1] BUG: KASAN: slab-use-after-free in rt6_fill_node+0x1460/0x1ac0 Read of size 4 at ad",
       "cvss": {
@@ -1828,6 +1828,47 @@
       }
     },
     {
+      "id": "CVE-2024-26797",
+      "published": "2024-04-04T09:15:08.843",
+      "lastModified": "2026-12-29T17:18:21.170",
+      "vulnStatus": "Analyzed",
+      "description": "In the Linux kernel, the following vulnerability has been resolved: drm/amd/display: Prevent potential buffer overflow in map_hw_resources Adds a check in the map_hw_resources function to prevent a potential buffer overflow. The function was accessing arrays using an index that could potentially be greater than the size of the arrays, leading to a buffer overflow. Adds a check to ensure that the index is within the bounds of the arrays. If the index is out of bounds, an error message is printed ",
+      "cvss": {
+        "score": 7.8,
+        "version": "3.1",
+        "severity": "HIGH"
+      },
+      "cwes": [
+        {
+          "id": "CWE-120",
+          "name": "Buffer Overflow"
+        }
+      ],
+      "vendors": [
+        "Linux Linux",
+        "linux linux_kernel"
+      ],
+      "references": [
+        "https://git.kernel.org/stable/c/0f8ca019544a252d1afb468ce840c6dcbac73af4",
+        "https://git.kernel.org/stable/c/50a6302cf881f67f1410461a68fe9eabd00ff31d"
+      ],
+      "kev": {
+        "in_kev": false
+      },
+      "epss": {
+        "score": 0.00252,
+        "percentile": 0.17146,
+        "date": "2026-12-29"
+      },
+      "media": {
+        "in_news": false,
+        "mention_count": 0,
+        "sources": [],
+        "first_seen": null,
+        "last_seen": null
+      }
+    },
+    {
       "id": "CVE-2024-30330",
       "published": "2024-04-03T17:15:57.450",
       "lastModified": "2026-12-22T00:19:48.880",
@@ -2119,5 +2160,5 @@
       }
     }
   ],
-  "updated_at": "2026-12-29T13:52:40.497611+00:00"
+  "updated_at": "2026-12-30T13:04:46.321649+00:00"
 }
